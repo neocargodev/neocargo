@@ -1,0 +1,88 @@
+@reference "../../../../app/globals.css";
+
+.add-quote-button {
+    height: var(--control-height);
+    /* 40px */
+    padding: 0 var(--control-px-lg);
+    /* 0 16px */
+    border-radius: var(--radius-btn);
+    /* pill */
+    font-size: var(--text-base);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: white;
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--easing-default);
+    border: none;
+    white-space: nowrap;
+    overflow: hidden;
+    min-width: var(--control-height);
+}
+
+.add-quote-button--primary {
+    background-color: var(--primary);
+}
+
+.add-quote-button--secondary {
+    background-color: var(--label-primary);
+    color: var(--bg-primary);
+}
+
+.add-quote-button--primary:hover {
+    background-color: var(--primary-600);
+    transform: translateY(-1px);
+}
+
+.add-quote-button--primary:active {
+    background-color: var(--primary-700);
+    transform: translateY(0);
+}
+
+.add-quote-button--secondary:hover {
+    background-color: color-mix(in srgb, var(--label-primary) 85%, white);
+    transform: translateY(-1px);
+}
+
+.add-quote-button--secondary:active {
+    background-color: color-mix(in srgb, var(--label-primary) 70%, white);
+    transform: translateY(0);
+}
+
+.add-quote-icon {
+    flex-shrink: 0;
+    display: none;
+}
+
+.add-quote-text {
+    display: inline-block;
+    max-width: 200px;
+    opacity: 1;
+    transition: all var(--duration-normal) var(--easing-default);
+}
+
+@media (max-width: 1200px) {
+    .add-quote-button {
+        padding: 0;
+        width: var(--control-height);
+        border-radius: 999px;
+    }
+
+    .add-quote-icon {
+        display: block;
+    }
+
+    .add-quote-text {
+        max-width: 0;
+        opacity: 0;
+        margin: 0;
+        padding: 0;
+        pointer-events: none;
+    }
+
+    .add-quote-button {
+        gap: 0;
+    }
+}

@@ -1,0 +1,165 @@
+/* Reusing styles from DashboardScreen but scoped */
+@reference "../../../../app/globals.css";
+
+.seasonality-card.ui-card {
+    min-height: 320px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.seasonality-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    margin-bottom: 16px;
+}
+
+.seasonality-card-header h3 {
+    font-size: var(--text-base);
+    line-height: 1.2;
+    font-weight: var(--font-weight-semibold);
+    color: var(--label-primary);
+}
+
+.chart-area {
+    position: relative;
+    flex: 1;
+    min-height: 260px;
+    height: 300px;
+    /* Definitive height required for percentage bars */
+    padding: 4px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    cursor: grab;
+    user-select: none;
+}
+
+.chart-area::-webkit-scrollbar {
+    display: none;
+}
+
+/* Background track as container for diagonal stripes */
+.bar-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    /* Requested 24px on all corners */
+    background: transparent;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.bar-track::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    /* Reduced for subtlety */
+    background-image: repeating-linear-gradient(45deg,
+            transparent,
+            transparent 6px,
+            /* Requested 6px gap */
+            var(--label-primary) 6px,
+            var(--label-primary) 7px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+[data-theme="dark"] .bar-track::before {
+    background-image: repeating-linear-gradient(45deg,
+            transparent,
+            transparent 6px,
+            #FFFFFF 6px,
+            #FFFFFF 7px);
+}
+
+.bar-fill {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 24px;
+    /* Requested 24px on all corners */
+    transition: background-color var(--duration-fast) var(--easing-default), height var(--duration-normal) var(--easing-default);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6px 4px;
+    min-height: 52px;
+    /* Ensures space for the value pill */
+    min-width: 100%;
+    width: fit-content;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+/* Consistent hover overlay for all bars - Disabled on mobile */
+.bar-fill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: transparent;
+    transition: background-color var(--duration-fast) var(--easing-default);
+    pointer-events: none;
+    z-index: 3;
+}
+
+@media (hover: hover) {
+    .group:hover .bar-fill:not(.bar-fill--active)::after {
+        background-color: var(--overlay);
+    }
+}
+
+.bar-value-pill {
+    background: var(--fill-secondary);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: var(--text-sm);
+    color: white;
+    white-space: nowrap;
+    border: none;
+}
+
+
+
+.active-month-pill-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: 13px;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-glass-highlight);
+    box-shadow: var(--box-shadow-secondary);
+    transition: box-shadow var(--duration-fast) var(--easing-default);
+}
+
+.group:hover .active-month-pill-bg {
+    box-shadow: var(--box-shadow-secondary-hover);
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+    .seasonality-card.ui-card {
+        min-height: 280px;
+    }
+
+    .chart-area {
+        height: 220px;
+    }
+}

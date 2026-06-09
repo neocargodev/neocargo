@@ -1,0 +1,45 @@
+@reference "../../../../app/globals.css";
+
+.directory-header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    /* 8pt x 2 */
+    padding: 16px;
+    /* 8pt x 2 */
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid var(--separator);
+    position: relative;
+    /* Adjust based on global navbar height if necessary */
+    z-index: 10;
+}
+
+.directory-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    /* 8pt x 2 */
+}
+
+/* Swiss-style precision for the search and segment layout */
+.search-wrapper {
+    width: 100%;
+}
+
+.segments-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+}
+
+/* Adjusting SegmentedControl for native-like feel in this context */
+.directory-segments {
+    background-color: var(--fill-secondary) !important;
+}
+
+@media (min-width: 768px) {
+    .directory-header {
+        padding: 24px 32px;
+        /* 8pt x 3, 8pt x 4 */
+    }
+}

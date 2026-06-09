@@ -1,0 +1,183 @@
+@reference "../../../../app/globals.css";
+
+/* Hereda estructura del template .badge en globals.css */
+.quote-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: var(--text-xs);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    flex-shrink: 0;
+    width: 120px;
+    /* Fixed width for uniformity */
+}
+
+.quote-status-badge svg {
+    flex-shrink: 0;
+}
+
+.quote-status-badge__label {
+    flex: 1;
+    text-align: left;
+}
+
+.quote-status-badge--draft {
+    background-color: var(--fill-secondary);
+    color: var(--label-secondary);
+}
+
+.quote-status-badge--sent {
+    background-color: var(--state-blue-bg);
+    color: var(--state-blue-fg);
+}
+
+.quote-status-badge--opened {
+    background-color: var(--state-violet-bg);
+    color: var(--state-violet-fg);
+}
+
+.quote-status-badge--accepted {
+    background-color: var(--state-emerald-bg);
+    color: var(--state-emerald-fg);
+}
+
+.quote-status-badge--rejected {
+    background-color: var(--state-rose-bg);
+    color: var(--state-rose-fg);
+}
+
+[data-theme="dark"] .quote-status-badge--draft {
+    background-color: var(--fill-primary);
+    color: var(--label-primary);
+}
+
+/* ─── Interactive Badge ─── */
+
+.quote-status-badge__wrapper {
+    position: relative;
+    display: inline-flex;
+}
+
+.quote-status-badge--interactive {
+    cursor: pointer;
+    border: none;
+    transition: all var(--duration-fast) var(--easing-default);
+}
+
+.quote-status-badge--interactive:hover {
+    filter: brightness(0.95);
+}
+
+.quote-status-badge__chevron {
+    flex-shrink: 0;
+    opacity: 0.5;
+    transition: transform var(--duration-fast) var(--easing-default);
+}
+
+.quote-status-badge__chevron--open {
+    transform: rotate(180deg);
+}
+
+/* ─── Status Dropdown ─── */
+
+.quote-status-badge__dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 180px;
+    padding: var(--spacing-2);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-tertiary);
+    border: var(--border-glass-highlight);
+    box-shadow: var(--elevation-3, 0 8px 24px rgba(0, 0, 0, 0.12));
+    z-index: 100;
+    animation: status-dropdown-in var(--duration-fast) var(--easing-default);
+}
+
+@keyframes status-dropdown-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.quote-status-badge__option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 14px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--label-primary);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--easing-default);
+    white-space: nowrap;
+}
+
+.quote-status-badge__option svg {
+    flex-shrink: 0;
+    color: currentColor;
+}
+
+/* Status specific styling for options */
+.quote-status-badge__option--active {
+    font-weight: 600;
+}
+
+.quote-status-badge__option--draft {
+    color: var(--label-secondary);
+}
+.quote-status-badge__option--draft:hover,
+.quote-status-badge__option--draft.quote-status-badge__option--active {
+    background-color: var(--fill-secondary);
+    color: var(--label-primary);
+}
+[data-theme="dark"] .quote-status-badge__option--draft:hover,
+[data-theme="dark"] .quote-status-badge__option--draft.quote-status-badge__option--active {
+    background-color: var(--fill-primary);
+}
+
+.quote-status-badge__option--sent {
+    color: var(--state-blue-fg);
+}
+.quote-status-badge__option--sent:hover,
+.quote-status-badge__option--sent.quote-status-badge__option--active {
+    background-color: var(--state-blue-bg);
+}
+
+.quote-status-badge__option--opened {
+    color: var(--state-violet-fg);
+}
+.quote-status-badge__option--opened:hover,
+.quote-status-badge__option--opened.quote-status-badge__option--active {
+    background-color: var(--state-violet-bg);
+}
+
+.quote-status-badge__option--accepted {
+    color: var(--state-emerald-fg);
+}
+.quote-status-badge__option--accepted:hover,
+.quote-status-badge__option--accepted.quote-status-badge__option--active {
+    background-color: var(--state-emerald-bg);
+}
+
+.quote-status-badge__option--rejected {
+    color: var(--state-rose-fg);
+}
+.quote-status-badge__option--rejected:hover,
+.quote-status-badge__option--rejected.quote-status-badge__option--active {
+    background-color: var(--state-rose-bg);
+}

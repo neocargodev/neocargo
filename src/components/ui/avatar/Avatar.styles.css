@@ -1,0 +1,50 @@
+@reference "../../../app/globals.css";
+
+.avatar {
+    @apply relative flex items-center justify-center shrink-0 overflow-hidden;
+    border-radius: 999px;
+    background-color: var(--fill-primary);
+    border: 1px solid var(--separator-opaque);
+    transition: all var(--duration-fast) var(--easing-default);
+}
+
+/* Tamaños */
+.avatar--sm {
+    width: 32px;
+    height: 32px;
+}
+
+.avatar--md {
+    width: 40px;
+    height: 40px;
+}
+
+.avatar--lg {
+    width: 48px;
+    height: 48px;
+}
+
+.avatar--xl {
+    width: 120px;
+    height: 120px;
+}
+
+.avatar-image {
+    @apply w-full h-full object-cover;
+}
+
+.avatar-initials {
+    @apply font-bold select-none;
+    font-size: var(--text-xs);
+    color: var(--label-secondary);
+}
+
+/* Variantes de color basadas en Sidebar/BrandsCard */
+.avatar--primary {
+    background-color: var(--primary);
+    border-color: transparent;
+}
+
+.avatar--primary .avatar-initials {
+    color: var(--bg-secondary);
+}

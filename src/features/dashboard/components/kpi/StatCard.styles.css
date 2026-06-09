@@ -1,0 +1,187 @@
+@reference "../../../../app/globals.css";
+
+/* Override Card defaults for StatCard */
+.stat-card.ui-card {
+    padding: var(--card-padding-level-1);
+    height: 100%;
+}
+
+.stat-card-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-6);
+    height: 100%;
+    justify-content: space-between;
+}
+
+.stat-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+}
+
+
+
+.stat-card-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    /* Usar variable de 4px, ya no 2px */
+}
+
+.stat-card-header h3 {
+    font-size: var(--text-base);
+    line-height: 1.2;
+    font-weight: var(--font-weight-semibold);
+    color: var(--label-primary);
+    margin-top: 0;
+}
+
+.stat-card-subtitle {
+    font-size: var(--text-xs);
+    color: var(--label-secondary);
+    font-weight: var(--font-weight-medium);
+}
+
+.stat-card-header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+}
+
+
+
+.stat-card-bottom {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-4);
+    margin-top: auto;
+}
+
+.stat-card-main p {
+    font-weight: var(--font-weight-medium);
+    /* Estilo UI sólido/elegante para números gigantes */
+    color: var(--label-primary);
+}
+
+.stat-card-main p.text-3xl {
+    font-size: var(--text-3xl);
+    line-height: 1.1;
+}
+
+.stat-card-main p.text-5xl {
+    font-size: var(--text-5xl);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.1;
+}
+
+/* Usa template .icon-bg-1 de globals.css */
+.stat-card-icon-bg {
+    width: var(--control-height);
+    /* 40px */
+    height: var(--control-height);
+    border-radius: 999px;
+    /* Circular */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.stat-card-icon-bg--emerald {
+    background-color: var(--state-emerald-bg);
+    color: var(--state-emerald-fg);
+}
+
+.stat-card-icon-bg--blue {
+    background-color: var(--state-blue-bg);
+    color: var(--state-blue-fg);
+}
+
+.stat-card-icon-bg--amber {
+    background-color: var(--state-amber-bg);
+    color: var(--state-amber-fg);
+}
+
+.stat-card-icon-bg--violet {
+    background-color: var(--state-violet-bg);
+    color: var(--state-violet-fg);
+}
+
+/* Trend indicator — usa template .badge de globals.css */
+.stat-card-trend-group {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+.stat-card-trend-text {
+    font-size: var(--text-xs);
+    color: var(--label-secondary);
+    font-weight: var(--font-weight-medium);
+}
+
+.stat-card-trend {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-1);
+    font-size: var(--text-xs);
+    line-height: 1;
+    font-weight: var(--font-weight-medium);
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.stat-card-trend--up {
+    color: var(--state-emerald-fg);
+    background-color: var(--state-emerald-bg);
+}
+
+.stat-card-trend--down {
+    color: var(--state-rose-fg);
+    background-color: var(--state-rose-bg);
+}
+
+
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+    .stat-card.ui-card {
+        padding: var(--spacing-4);
+    }
+
+    .stat-card-main {
+        gap: var(--spacing-4);
+    }
+
+    .stat-card-main p {
+        font-size: var(--text-2xl);
+        line-height: 1.1;
+    }
+
+    .stat-card-trend {
+        font-size: var(--text-xs);
+        padding: var(--spacing-1) var(--spacing-2);
+    }
+
+    .stat-card-bottom {
+        flex-wrap: nowrap;
+        align-items: flex-end;
+    }
+
+    .stat-card--main .stat-card-bottom {
+        justify-content: space-between;
+    }
+
+    .stat-card--main .stat-card-trend-group {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: var(--spacing-2);
+        text-align: right;
+    }
+}

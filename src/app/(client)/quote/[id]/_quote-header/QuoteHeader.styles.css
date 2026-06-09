@@ -1,0 +1,124 @@
+@reference "../../../../globals.css";
+
+/* ── Hero ── */
+.cq-hero {
+    margin-bottom: 8rem;
+}
+
+.cq-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--color-glass-border);
+    margin-bottom: 6rem;
+}
+
+.cq-nav__logo-img {
+    height: var(--quote-client-logo-height);
+    width: auto;
+    object-fit: contain;
+}
+
+.cq-nav__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-transform: none;
+    letter-spacing: 0.1em;
+    font-size: var(--text-base);
+    color: #fff;
+    white-space: nowrap;
+}
+
+.cq-hero__title {
+    line-height: 0.95;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    margin-bottom: 2.5rem;
+    max-width: 80vw;
+    text-wrap: balance;
+}
+
+.cq-hero__title--short {
+    font-size: clamp(3rem, 8vw, 7.5rem);
+}
+
+.cq-hero__title--medium {
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.cq-hero__title--long {
+    font-size: clamp(2rem, 4vw, 4rem);
+}
+
+.cq-hero__desc {
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 300;
+    color: var(--color-text-muted);
+    max-width: 80%;
+    margin-bottom: 4rem;
+}
+
+/* ── Meta Info Grid ── */
+.cq-meta-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3rem;
+    margin-top: 2rem;
+}
+
+.cq-meta-block {
+    position: relative;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.cq-meta-block::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--meta-color) 0%, transparent 100%);
+    border-radius: 2px;
+}
+
+.cq-meta-block__header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+    text-transform: none;
+}
+
+.cq-meta-block__value {
+    font-size: var(--text-xl);
+    font-weight: 500;
+    color: #fff;
+}
+
+.text-accent {
+    color: var(--color-accent);
+}
+
+@media (max-width: 768px) {
+    .cq-nav__logo-img {
+        height: calc(var(--quote-client-logo-height) - var(--spacing-4));
+    }
+
+    .cq-nav__meta {
+        flex-direction: column-reverse;
+        align-items: flex-end;
+        gap: 0.15rem;
+    }
+
+    .cq-nav__meta span:nth-child(2) {
+        display: none;
+    }
+}

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mac Estudios | Productora Audiovisual</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&family=Outfit:wght@100..900&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            background-color: #080808;
+            color: #f3f4f6;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .font-mono-custom {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .text-brand-red {
+            color: #ff1a1a;
+        }
+
+        .bg-brand-red {
+            background-color: #ff1a1a;
+        }
+
+        .border-brand-red {
+            border-color: #ff1a1a;
+        }
+
+        /* Custom scrollbar for a polished look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #080808;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff1a1a;
+        }
+
+        /* Image hover effects for projects */
+        .project-card:hover .project-img {
+            transform: scale(1.05);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandDark: '#080808',
+                        brandGray: '#1a1a1a',
+                        brandRed: '#ff1a1a',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="flex items-center justify-between px-6 py-6 md:px-12 border-b border-white/10">
+        <div class="flex items-center gap-2">
+            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                class="text-brand-red w-8 h-8">
+                <line x1="12" y1="2" x2="12" y2="22" />
+                <line x1="3.34" y1="7" x2="20.66" y2="17" />
+                <line x1="3.34" y1="17" x2="20.66" y2="7" />
+            </svg>
+            <span class="text-xl tracking-widest font-semibold uppercase">Mac</span>
+        </div>
+
+        <div class="hidden md:flex items-center space-x-8 text-xs font-mono-custom tracking-widest uppercase">
+            <a href="#" class="hover:text-white flex items-center gap-1 text-white">INICIO <span
+                    class="text-[10px]">▼</span></a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">NOSOTROS</a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors flex items-center gap-1">SERVICIOS <span
+                    class="text-[10px]">▼</span></a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors flex items-center gap-1">PÁGINAS <span
+                    class="text-[10px]">▼</span></a>
+            <a href="#"
+                class="border border-white/20 px-6 py-3 rounded-sm hover:bg-white hover:text-black transition-all flex items-center gap-2 text-gray-400 hover:text-black">
+                CONTACTO <span class="text-brand-red font-bold">→</span>
+            </a>
+        </div>
+
+        <!-- Mobile Menu Icon -->
+        <div class="md:hidden text-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                </path>
+            </svg>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="px-6 md:px-12 py-12 relative">
+
+        <!-- Image Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 h-[50vh] md:h-[65vh] mb-16">
+            <div class="w-full h-full object-cover bg-gray-800"
+                style="background-image: url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center;">
+            </div>
+            <div class="w-full h-full object-cover bg-gray-800 md:mt-12"
+                style="background-image: url('https://images.unsplash.com/photo-1518131853613-259160533db6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center;">
+            </div>
+            <div class="w-full h-full object-cover bg-gray-800 md:-mt-8"
+                style="background-image: url('https://images.unsplash.com/photo-1614264624479-7f32924fb7f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center;">
+            </div>
+            <div class="w-full h-full object-cover bg-gray-800 md:mt-8"
+                style="background-image: url('https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center;">
+            </div>
+        </div>
+
+        <!-- Big Typography & Content -->
+        <div class="flex flex-col mb-24">
+            <h1
+                class="text-6xl md:text-[11vw] leading-none font-medium tracking-tighter uppercase flex items-center mb-8">
+                MAC ESTUDIOS
+                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1" stroke-linecap="round"
+                    class="text-brand-red w-16 h-16 md:w-[8vw] md:h-[8vw] ml-2 md:ml-6 mt-2 md:mt-6">
+                    <line x1="12" y1="2" x2="12" y2="22" />
+                    <line x1="3.34" y1="7" x2="20.66" y2="17" />
+                    <line x1="3.34" y1="17" x2="20.66" y2="7" />
+                </svg>
+            </h1>
+
+            <div class="md:w-1/3 space-y-8">
+                <p class="text-gray-400 text-lg leading-relaxed">
+                    Desde comerciales hasta largometrajes, Mac Estudios ofrece servicios profesionales de producción de
+                    audio y video que transforman grandes ideas en experiencias audiovisuales inmersivas.
+                </p>
+                <a href="#"
+                    class="inline-flex items-center gap-4 bg-white text-black px-6 py-4 font-mono-custom text-xs uppercase tracking-widest hover:bg-gray-200 transition-colors">
+                    COMENZAR PROYECTO <span class="text-brand-red font-bold text-lg leading-none">→</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Bottom Hero Links -->
+        <div
+            class="flex flex-col md:flex-row justify-between items-start md:items-center pt-8 border-t border-white/10 font-mono-custom text-xs text-gray-500 uppercase tracking-widest gap-6 md:gap-0">
+            <div class="flex gap-8">
+                <span class="hover:text-white cursor-pointer transition-colors">PRODUCCIÓN</span>
+                <span class="hover:text-white cursor-pointer transition-colors">POST-PRODUCCIÓN</span>
+                <span class="hover:text-white cursor-pointer transition-colors">DISEÑO SONORO</span>
+            </div>
+            <div class="flex gap-6 text-white">
+                <a href="#" class="hover:text-brand-red transition-colors"><svg class="w-4 h-4" fill="currentColor"
+                        viewBox="0 0 24 24">
+                        <path
+                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                    </svg></a>
+                <a href="#" class="hover:text-brand-red transition-colors"><svg class="w-4 h-4" fill="currentColor"
+                        viewBox="0 0 24 24">
+                        <path
+                            d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.951-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.367 18.633 0 12.017 0z" />
+                    </svg></a>
+                <a href="#" class="hover:text-brand-red transition-colors"><svg class="w-4 h-4" fill="currentColor"
+                        viewBox="0 0 24 24">
+                        <path
+                            d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+                    </svg></a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Services Section -->
+    <section class="px-6 md:px-12 py-24 border-t border-white/10">
+        <div class="flex justify-between items-end mb-24">
+            <div>
+                <p class="font-mono-custom text-xs text-gray-400 uppercase tracking-widest mb-4">/ EXPLORA NUESTROS /
+                </p>
+                <h2 class="text-5xl md:text-7xl font-medium tracking-tighter uppercase">SERVICIOS</h2>
+            </div>
+            <a href="#"
+                class="hidden md:inline-flex items-center gap-4 bg-white text-black px-6 py-3 font-mono-custom text-xs uppercase tracking-widest hover:bg-gray-200 transition-colors">
+                TODOS LOS SERVICIOS <span class="text-brand-red font-bold">→</span>
+            </a>
+        </div>
+
+        <div class="flex flex-col border-t border-white/10">
+            <!-- Service 01 -->
+            <div
+                class="flex flex-col md:flex-row py-12 md:py-20 border-b border-white/10 group hover:bg-white/[0.02] transition-colors">
+                <div class="md:w-1/4 font-mono-custom text-xs text-gray-500 mb-4 md:mb-0">01.</div>
+                <div class="md:w-1/3 text-3xl md:text-4xl mb-6 md:mb-0">Producción<br>Cinematográfica</div>
+                <div class="md:w-5/12 ml-auto">
+                    <p class="text-gray-400 mb-8 leading-relaxed">Producción de alto impacto diseñada para elevar
+                        narrativas, películas, comerciales y videos corporativos a un nivel cinematográfico.</p>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>
+                            Dirección de Arte y Fotografía</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>
+                            Equipos RED y ARRI Alexa</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>
+                            Iluminación Gaffer especializada</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>
+                            Coordinación de locaciones</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service 02 -->
+            <div
+                class="flex flex-col md:flex-row py-12 md:py-20 border-b border-white/10 group hover:bg-white/[0.02] transition-colors">
+                <div class="md:w-1/4 font-mono-custom text-xs text-gray-500 mb-4 md:mb-0">02.</div>
+                <div class="md:w-1/3 text-3xl md:text-4xl mb-6 md:mb-0">Post-Producción<br>& VFX</div>
+                <div class="md:w-5/12 ml-auto">
+                    <p class="text-gray-400 mb-8 leading-relaxed">Edición de precisión, corrección de color avanzada y
+                        efectos visuales integrados que dan el toque maestro final a tus proyectos.</p>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>
+                            Color Grading (DaVinci Resolve)</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>
+                            Motion Graphics y Animación 2D/3D</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>
+                            Compositing y Rotoscopia</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>
+                            Entregas optimizadas (Cine, Web, Broadcast)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service 03 -->
+            <div
+                class="flex flex-col md:flex-row py-12 md:py-20 border-b border-white/10 group hover:bg-white/[0.02] transition-colors">
+                <div class="md:w-1/4 font-mono-custom text-xs text-gray-500 mb-4 md:mb-0">03.</div>
+                <div class="md:w-1/3 text-3xl md:text-4xl mb-6 md:mb-0">Diseño Sonoro<br>& Mezcla</div>
+                <div class="md:w-5/12 ml-auto">
+                    <p class="text-gray-400 mb-8 leading-relaxed">Crea atmósferas envolventes con nuestro estudio de
+                        audio equipado. Desde diseño Foley hasta mezcla espacial 5.1 y Dolby Atmos.</p>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>
+                            Mezcla multicanal (5.1, 7.1, Atmos)</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>
+                            Efectos de Sala (Foley) y ADR</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>
+                            Limpieza y restauración de audio</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>
+                            Masterización para plataformas</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service 04 -->
+            <div
+                class="flex flex-col md:flex-row py-12 md:py-20 border-b border-white/10 group hover:bg-white/[0.02] transition-colors">
+                <div class="md:w-1/4 font-mono-custom text-xs text-gray-500 mb-4 md:mb-0">04.</div>
+                <div class="md:w-1/3 text-3xl md:text-4xl mb-6 md:mb-0">Producción<br>Musical Original</div>
+                <div class="md:w-5/12 ml-auto">
+                    <p class="text-gray-400 mb-8 leading-relaxed">Composición de bandas sonoras, scores originales y
+                        jingles publicitarios creados a medida para transmitir la emoción correcta.</p>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>
+                            Scoring original para cine y TV</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>
+                            Supervisión musical y licencias</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>
+                            Arreglos y Orquestación</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>
+                            Grabación de talentos vocales</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="mt-8 md:hidden">
+            <a href="#"
+                class="inline-flex items-center gap-4 bg-white text-black px-6 py-4 font-mono-custom text-xs uppercase tracking-widest hover:bg-gray-200 transition-colors w-full justify-center">
+                TODOS LOS SERVICIOS <span class="text-brand-red font-bold">→</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="py-24 border-t border-white/10">
+        <div class="text-center mb-16">
+            <p class="font-mono-custom text-xs text-gray-400 uppercase tracking-widest mb-4">/ DESTACADOS /</p>
+            <h2 class="text-5xl md:text-7xl font-medium tracking-tighter uppercase">PROYECTOS</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2">
+            <!-- Project 1 -->
+            <a href="#"
+                class="project-card relative h-[60vh] md:h-[80vh] overflow-hidden flex flex-col items-center justify-center text-center group cursor-pointer border-b md:border-b-0 md:border-r border-white/10">
+                <div class="absolute inset-0 bg-gray-900 z-0">
+                    <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                        alt="Ecos de la Ciudad"
+                        class="project-img w-full h-full object-cover opacity-60 transition-transform duration-700 ease-out">
+                </div>
+                <div class="relative z-10 flex flex-col items-center">
+                    <h3 class="text-4xl md:text-5xl mb-6">Ecos de la Ciudad</h3>
+                    <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        class="text-brand-red w-12 h-12 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <line x1="12" y1="2" x2="12" y2="22" />
+                        <line x1="3.34" y1="7" x2="20.66" y2="17" />
+                        <line x1="3.34" y1="17" x2="20.66" y2="7" />
+                    </svg>
+                </div>
+                <div
+                    class="absolute bottom-8 text-[10px] font-mono-custom tracking-widest uppercase text-gray-300 flex gap-4 z-10">
+                    <span>LUCAS CO.</span>
+                    <span>JUNIO 2025</span>
+                </div>
+            </a>
+
+            <!-- Project 2 -->
+            <a href="#"
+                class="project-card relative h-[60vh] md:h-[80vh] overflow-hidden flex flex-col items-center justify-center text-center group cursor-pointer border-b border-white/10">
+                <div class="absolute inset-0 bg-gray-900 z-0">
+                    <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                        alt="Ritmo Salvaje"
+                        class="project-img w-full h-full object-cover opacity-60 transition-transform duration-700 ease-out">
+                </div>
+                <div class="relative z-10 flex flex-col items-center">
+                    <h3 class="text-4xl md:text-5xl mb-6">Ritmo Salvaje</h3>
+                    <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        class="text-brand-red w-12 h-12 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <line x1="12" y1="2" x2="12" y2="22" />
+                        <line x1="3.34" y1="7" x2="20.66" y2="17" />
+                        <line x1="3.34" y1="17" x2="20.66" y2="7" />
+                    </svg>
+                </div>
+                <div
+                    class="absolute bottom-8 text-[10px] font-mono-custom tracking-widest uppercase text-gray-300 flex gap-4 z-10">
+                    <span>LOCO ARCH.</span>
+                    <span>MAYO 2025</span>
+                </div>
+            </a>
+
+            <!-- Project 3 -->
+            <a href="#"
+                class="project-card relative h-[60vh] md:h-[80vh] overflow-hidden flex flex-col items-center justify-center text-center group cursor-pointer border-b md:border-b-0 md:border-r border-white/10">
+                <div class="absolute inset-0 bg-gray-900 z-0">
+                    <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                        alt="Frecuencia Sonora"
+                        class="project-img w-full h-full object-cover opacity-60 transition-transform duration-700 ease-out">
+                </div>
+                <div class="relative z-10 flex flex-col items-center">
+                    <h3 class="text-4xl md:text-5xl mb-6">Frecuencia</h3>
+                    <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        class="text-brand-red w-12 h-12 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <line x1="12" y1="2" x2="12" y2="22" />
+                        <line x1="3.34" y1="7" x2="20.66" y2="17" />
+                        <line x1="3.34" y1="17" x2="20.66" y2="7" />
+                    </svg>
+                </div>
+                <div
+                    class="absolute bottom-8 text-[10px] font-mono-custom tracking-widest uppercase text-gray-300 flex gap-4 z-10">
+                    <span>POPPA ARCH.</span>
+                    <span>FEB 2025</span>
+                </div>
+            </a>
+
+            <!-- Project 4 -->
+            <a href="#"
+                class="project-card relative h-[60vh] md:h-[80vh] overflow-hidden flex flex-col items-center justify-center text-center group cursor-pointer">
+                <div class="absolute inset-0 bg-gray-900 z-0">
+                    <img src="https://images.unsplash.com/photo-1588725228549-0d296a840c83?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                        alt="Sombras Campaña"
+                        class="project-img w-full h-full object-cover opacity-60 transition-transform duration-700 ease-out">
+                </div>
+                <div class="relative z-10 flex flex-col items-center">
+                    <h3 class="text-4xl md:text-5xl mb-6">Sombras</h3>
+                    <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        class="text-brand-red w-12 h-12 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <line x1="12" y1="2" x2="12" y2="22" />
+                        <line x1="3.34" y1="7" x2="20.66" y2="17" />
+                        <line x1="3.34" y1="17" x2="20.66" y2="7" />
+                    </svg>
+                </div>
+                <div
+                    class="absolute bottom-8 text-[10px] font-mono-custom tracking-widest uppercase text-gray-300 flex gap-4 z-10">
+                    <span>GEMMY BRAND</span>
+                    <span>ENE 2025</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section class="px-6 md:px-12 py-24 border-t border-white/10">
+        <div class="mb-16">
+            <p class="font-mono-custom text-xs text-gray-400 uppercase tracking-widest mb-4">/ CONFIAN EN NOSOTROS /</p>
+            <h2 class="text-5xl md:text-7xl font-medium tracking-tighter uppercase">NUESTROS CLIENTES</h2>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-5 border-t border-l border-white/10">
+            <!-- Repeated logos to match grid in screenshot (10 items) -->
+            <div
+                class="h-32 flex items-center justify-center border-r border-b border-white/10 opacity-60 hover:opacity-100 transition-opacity">
+                <span class="text-xl font-bold tracking-tight flex items-center gap-2"><svg class="w-5 h-5"
+                        viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" />
+                    </svg> Logoipsum</span>
+            </div>
+            <div
+                class="h-32 flex items-center justify-center border-r border-b border-white/10 opacity-60 hover:opacity-100 transition-opacity">
+                <span class="text-xl font-bold tracking-tight italic">Logoipsum</span>
+            </div>
+            <div
+                class="h-32 flex items-center justify-center border-r border-b border-white/10 opacity-60 hover:opacity-100 transition-opacity">
+                <span class="text-xl font-bold tracking-tight font-serif">Logoipsum</span>
+            </div>
+            <div
+                class="h-32 flex items-center justify-center border-r border-b border-white/10 opacity-60 hover:opacity-100 transition-opacity">
+                <span class="text-xl font-bold tracking-widest uppercase">LOGOIPSUM</span>
+            </div>
+            <div
+                class="h-32 flex items-center justify-center border-r border-b border-white/10 opacity-60 hover:opacity-100 transition-opacity">
+                <span class="text-xl font-bold tracking-tight flex items-center gap-2"><svg class="w-5 h-5"
+                        viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 22h20L12 2zm0 4.5l6.5 13.5h-13L12 6.5z" />
+                    </svg> Logoipsum</span>
+            </div>
+            <div
+                class="h-32 flex items-center justify-center border-r border-b border-white/10 opacity-60 hover:opacity-100 transition-opacity">
+                <span class="text-xl font-bold tracking-tight underline">Logoipsum</span>
+            </div>
+            <div
+                class="h-32 flex items-center justify-center border-r border-b border-white/10 opacity-60 hover:opacity-100 transition-opacity">
+                <span class="text-xl font-bold tracking-tight flex items-center gap-2"><svg class="w-5 h-5"
+                        viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg> Logoipsum</span>
+            </div>
+            <div
+                class="h-32 flex items-center justify-center border-r border-b border-white/10 opacity-60 hover:opacity-100 transition-opacity">
+                <span class="text-xl font-extrabold italic">LOGOIPSUM</span>
+            </div>
+            <div
+                class="h-32 flex items-center justify-center border-r border-b border-white/10 opacity-60 hover:opacity-100 transition-opacity">
+                <span class="text-xl font-light tracking-widest">Logoipsum</span>
+            </div>
+            <div
+                class="h-32 flex items-center justify-center border-r border-b border-white/10 opacity-60 hover:opacity-100 transition-opacity">
+                <span class="text-xl font-bold tracking-tight flex items-center gap-2"><svg class="w-6 h-6"
+                        viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zm0 2c-4.42 0-8 3.58-8 8s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zm1 4v5.59l4.3 2.55-1.01 1.63L11 14.5V8h2z" />
+                    </svg> Logoipsum</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section class="px-6 md:px-12 py-24 border-t border-white/10 bg-[#060606]">
+        <div class="text-center mb-20">
+            <p class="font-mono-custom text-xs text-gray-400 uppercase tracking-widest mb-4">/ LOGROS /</p>
+            <h2 class="text-5xl md:text-7xl font-medium tracking-tighter uppercase">PREMIOS</h2>
+        </div>
+
+        <div class="flex flex-col md:flex-row items-start gap-12 md:gap-24">
+            <div class="md:w-1/4">
+                <h3 class="text-3xl md:text-4xl">Palmarés</h3>
+            </div>
+            <div
+                class="md:w-3/4 w-full flex flex-col border-t border-white/10 font-mono-custom text-xs md:text-sm uppercase tracking-wider text-gray-300">
+
+                <!-- Award 1 -->
+                <div
+                    class="flex items-center py-6 border-b border-white/10 hover:text-white hover:bg-white/[0.02] transition-colors cursor-default">
+                    <span class="w-16 text-gray-500">01.</span>
+                    <span class="flex-1 font-semibold">CANNES LIONS (GRAND PRIX)</span>
+                    <span class="w-32 hidden md:block text-right">FILM CRAFT</span>
+                    <span class="w-16 text-right text-gray-500">2025</span>
+                </div>
+
+                <!-- Award 2 -->
+                <div
+                    class="flex items-center py-6 border-b border-white/10 hover:text-white hover:bg-white/[0.02] transition-colors cursor-default">
+                    <span class="w-16 text-gray-500">02.</span>
+                    <span class="flex-1 font-semibold">PREMIOS ÓSCAR (NOMINACIÓN)</span>
+                    <span class="w-32 hidden md:block text-right">MEJOR SONIDO</span>
+                    <span class="w-16 text-right text-gray-500">2024</span>
+                </div>
+
+                <!-- Award 3 -->
+                <div
+                    class="flex items-center py-6 border-b border-white/10 hover:text-white hover:bg-white/[0.02] transition-colors cursor-default">
+                    <span class="w-16 text-gray-500">03.</span>
+                    <span class="flex-1 font-semibold">D&AD AWARDS (WOOD PENCIL)</span>
+                    <span class="w-32 hidden md:block text-right">DISEÑO SONORO</span>
+                    <span class="w-16 text-right text-gray-500">2024</span>
+                </div>
+
+                <!-- Award 4 -->
+                <div
+                    class="flex items-center py-6 border-b border-white/10 hover:text-white hover:bg-white/[0.02] transition-colors cursor-default">
+                    <span class="w-16 text-gray-500">04.</span>
+                    <span class="flex-1 font-semibold">LATIN GRAMMY</span>
+                    <span class="w-32 hidden md:block text-right">MEJOR VIDEO C.</span>
+                    <span class="w-16 text-right text-gray-500">2023</span>
+                </div>
+
+                <!-- Award 5 -->
+                <div
+                    class="flex items-center py-6 border-b border-white/10 hover:text-white hover:bg-white/[0.02] transition-colors cursor-default">
+                    <span class="w-16 text-gray-500">05.</span>
+                    <span class="flex-1 font-semibold">CLIO AWARDS (GOLD WINNER)</span>
+                    <span class="w-32 hidden md:block text-right">AUDIO & MUSIC</span>
+                    <span class="w-16 text-right text-gray-500">2023</span>
+                </div>
+
+                <!-- Award 6 -->
+                <div
+                    class="flex items-center py-6 border-b border-white/10 hover:text-white hover:bg-white/[0.02] transition-colors cursor-default">
+                    <span class="w-16 text-gray-500">06.</span>
+                    <span class="flex-1 font-semibold">ONE SHOW (SILVER PENCIL)</span>
+                    <span class="w-32 hidden md:block text-right">VFX / ANIMATION</span>
+                    <span class="w-16 text-right text-gray-500">2022</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simple Footer to cap it off nicely -->
+    <footer
+        class="px-6 md:px-12 py-8 border-t border-white/10 flex justify-between items-center text-xs font-mono-custom text-gray-500 uppercase">
+        <span>&copy; 2026 MAC ESTUDIOS. TODOS LOS DERECHOS RESERVADOS.</span>
+        <div class="hidden md:flex gap-6">
+            <a href="#" class="hover:text-white transition-colors">TWITTER</a>
+            <a href="#" class="hover:text-white transition-colors">INSTAGRAM</a>
+            <a href="#" class="hover:text-white transition-colors">VIMEO</a>
+        </div>
+    </footer>
+
+</body>
+
+</html>

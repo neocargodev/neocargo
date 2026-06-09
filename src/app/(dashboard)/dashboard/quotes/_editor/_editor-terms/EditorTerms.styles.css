@@ -1,0 +1,58 @@
+@reference "../../../../../globals.css";
+
+/* ─── Terms Card ─── */
+.editor-terms {
+    margin-top: calc(var(--spacing-6) * -1);
+    /* Offset margin-bottom from previous cards if needed or just remove */
+}
+
+/* Adjusting so it doesn't double up margin or padding */
+.editor-terms.quote-card {
+    margin-top: 0;
+}
+
+
+.editor-terms__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-6);
+}
+
+.editor-terms__title {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--label-primary);
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+.editor-terms__textarea {
+    @apply w-full resize-none;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--label-secondary);
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--separator-opaque);
+    border-radius: 16px;
+    padding: var(--spacing-4);
+    min-height: 120px;
+    transition: border-color var(--duration-fast) var(--ease-default);
+}
+
+.editor-terms__textarea:focus {
+    @apply outline-none;
+    border-color: var(--primary);
+}
+
+.editor-terms__textarea:read-only {
+    cursor: default;
+    opacity: 0.8;
+}
+
+.editor-terms__text {
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--label-secondary);
+    white-space: pre-wrap;
+}

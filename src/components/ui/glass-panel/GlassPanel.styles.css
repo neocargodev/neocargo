@@ -1,0 +1,12 @@
+@reference "../../../app/globals.css";
+
+.ui-glass-panel {
+    border-radius: 24px;
+    padding: 24px;
+}
+
+@media (min-width: 768px) {
+    .ui-glass-panel {
+        padding: 40px;
+    }
+}

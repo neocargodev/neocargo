@@ -1,0 +1,3 @@
+@reference "../../../app/globals.css";
+
+/* Portal renders children into #portal-root — no visual styles needed */

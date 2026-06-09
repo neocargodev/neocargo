@@ -1,0 +1,5 @@
+@reference "../../../app/globals.css";
+
+.animated-number {
+    /* Estilos base para números animados - heredan del contexto */
+}

@@ -1,0 +1,91 @@
+@reference "../../../../app/globals.css";
+
+.segmented-control {
+    display: flex;
+    align-items: center;
+    padding: 2px;
+    background-color: var(--fill-secondary);
+    border: var(--border-glass-highlight);
+    box-shadow: var(--box-shadow-primary);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 999px;
+    height: var(--control-height-sm);
+    box-sizing: border-box;
+    width: fit-content;
+    gap: 0;
+    position: relative;
+    user-select: none;
+    /* Hide scrollbar for internal overflow if any */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.segmented-control::-webkit-scrollbar {
+    display: none;
+}
+
+.segmented-segment {
+    height: 100%;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    border: none;
+    color: var(--label-secondary);
+    white-space: nowrap;
+    transition: all var(--duration-fast);
+    cursor: pointer;
+    position: relative;
+    flex: 0 0 auto;
+    width: auto;
+    z-index: 1;
+    box-sizing: border-box;
+}
+
+.segmented-segment--sm {
+    height: 100%;
+    padding: 0 20px;
+    font-size: var(--text-sm);
+}
+
+.segmented-segment:hover {
+    color: var(--label-primary);
+    background-color: var(--overlay);
+}
+
+.segmented-segment--active {
+    background-color: var(--bg-tertiary);
+    color: var(--label-primary);
+    font-weight: 600;
+    border: var(--border-glass-highlight);
+    box-shadow: var(--box-shadow-secondary);
+}
+
+/* Vertical Dividers */
+.segmented-segment:not(:last-child):not(.segmented-segment--active):not(:has(+ .segmented-segment--active))::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 25%;
+    height: 50%;
+    width: 1px;
+    background-color: var(--separator);
+}
+
+/* Mobile responsive - container can be scrollable if too wide */
+@media (max-width: 640px) {
+    .segmented-control {
+        width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .segmented-control::-webkit-scrollbar {
+        display: none;
+    }
+}

@@ -1,0 +1,350 @@
+@reference "../../../../globals.css";
+
+
+
+/* ── Summary & Totals ── */
+.cq-summary {
+    margin-top: 10rem;
+    margin-bottom: 8rem;
+}
+
+.cq-summary__card {
+    border-radius: 40px;
+}
+
+.cq-summary__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    /* Reduced horizontal padding on mobile since SpotlightCard already adds padding natively */
+    padding: 1.5rem 0.5rem;
+}
+
+@media (min-width: 768px) {
+    .cq-summary__grid {
+        gap: 2.5rem;
+        padding: 2.5rem 1.75rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .cq-summary__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8rem;
+        padding: 6rem;
+    }
+}
+
+.cq-summary__title {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--color-glass-border);
+}
+
+.cq-summary__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+    gap: 1rem;
+
+}
+
+.cq-summary__row:last-child {
+    border-bottom: none;
+}
+
+.cq-summary__row--base {
+    margin-top: 0;
+    padding-top: 1.25rem;
+    border-top: none;
+    border-bottom: 2px solid var(--color-accent);
+}
+
+.cq-summary__label {
+    color: var(--color-text-muted);
+    font-size: clamp(0.9rem, 4vw, 1.15rem);
+    word-break: break-word; /* Prevents long labels from expanding too much */
+    flex: 1; /* Allow it to compress */
+    min-width: 0; /* Crucial for text wrapping in flex container */
+}
+
+.cq-summary__label--base {
+    color: #fff;
+}
+
+.cq-summary__value {
+    font-size: clamp(1rem, 4.5vw, 1.25rem);
+    font-weight: 500;
+    white-space: nowrap; /* keep values together */
+    text-align: right;
+    flex-shrink: 0; /* Prevents the numbers from wrapping or shrinking */
+}
+
+.cq-summary__value--base {
+    color: var(--color-accent);
+    text-shadow: none;
+}
+
+.cq-summary__value--subtotal {
+    color: var(--color-accent);
+}
+
+.cq-summary__total-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.cq-summary__total-label {
+    font-size: 2.5rem;
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-accent);
+    text-transform: none;
+    margin-bottom: 1.5rem;
+}
+
+.cq-summary__total-amount {
+    font-size: clamp(1.5rem, 8vw, 7rem);
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 0 50px rgba(255, 0, 51, 0.4);
+    word-break: keep-all;
+    white-space: nowrap;
+}
+
+.cq-summary__total-equiv {
+    margin-top: 1.5rem;
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+}
+
+/* ── Footer Decision ── */
+.cq-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: 8rem;
+    padding-bottom: 3rem;
+}
+
+.cq-decision {
+    padding: 6rem 2rem;
+    width: 100%;
+    margin-bottom: 0;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (min-width: 1024px) {
+    .cq-decision {
+        max-height: 590px;
+    }
+}
+
+.cq-decision__title {
+    font-size: 4rem;
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+}
+
+.cq-decision__desc {
+    color: var(--color-text-muted);
+    font-size: 1.35rem;
+    line-height: 1.5;
+    margin-bottom: 4rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cq-decision__status-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    font-size: 1.75rem;
+    margin: 0 auto 2rem;
+    font-weight: 600;
+}
+
+.cq-decision__status-icon--accepted {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.cq-decision__status-icon--rejected {
+    background: rgba(244, 63, 94, 0.1);
+    color: #f43f5e;
+    border: 1px solid rgba(244, 63, 94, 0.2);
+}
+
+.cq-decision__divider {
+    width: 60px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+    margin: 0 auto 2.5rem;
+}
+
+.cq-decision__adjust-hint {
+    margin-top: 1.25rem;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.3);
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cq-decision__error {
+    margin-top: 1rem;
+    font-size: 14px;
+    color: #f43f5e;
+    width: 100%;
+    text-align: center;
+}
+
+.cq-decision__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+@media (min-width: 640px) {
+    .cq-decision__actions {
+        flex-direction: row;
+        justify-content: center;
+        gap: 2rem;
+    }
+}
+
+/* ── Magnetic Button ── */
+.cq-magnetic-btn {
+    appearance: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: inline-block;
+    position: relative;
+    z-index: 20;
+}
+
+.cq-magnetic-btn__inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    height: 100%;
+    width: 100%;
+}
+
+.cq-btn {
+    padding: 1.25rem 3rem;
+    border-radius: 99px;
+    font-size: var(--text-xl);
+    font-weight: 500;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+.cq-btn--primary {
+    background: #fff;
+    color: #000;
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.15);
+    transition: all 0.5s var(--spring-smooth);
+}
+
+.cq-btn--primary:hover:not(:disabled) {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 10px 40px -5px var(--color-accent-glow);
+    transform: translateY(-4px) scale(1.02);
+}
+
+.cq-btn--ghost {
+    background: rgba(255, 255, 255, 0.03);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    z-index: 20;
+    padding: 1.15rem 2.5rem;
+    border-radius: 99px;
+    font-size: var(--text-lg);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.5s var(--spring-smooth);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px -8px rgba(0, 0, 0, 0.5);
+}
+
+.cq-btn--ghost:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 0 25px -10px var(--primary);
+    transform: translateY(-2px);
+}
+
+.cq-btn--primary:disabled,
+.cq-btn--ghost:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.cq-response-msg {
+    border-radius: 99px;
+    padding: 2rem 4rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+    display: inline-block;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.cq-terms {
+    margin-bottom: 6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.cq-terms__title {
+    text-transform: none;
+    letter-spacing: 0.15em;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.cq-terms__text {
+    max-width: 800px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.cq-footer__copy {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.2);
+    text-transform: none;
+    letter-spacing: 0.15em;
+}
+
+.text-accent {
+    color: var(--color-accent);
+}

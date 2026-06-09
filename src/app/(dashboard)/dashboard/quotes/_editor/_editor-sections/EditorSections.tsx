@@ -1,0 +1,351 @@
+import { useState } from 'react';
+import { Copy, GripVertical, Plus, Trash2 } from 'lucide-react';
+
+import { IconButton } from '@/components/ui/button/IconButton/IconButton';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog/ConfirmDialog';
+import { SearchableSelect } from '@/components/ui/select/SearchableSelect/SearchableSelect';
+import { UNIT_OPTIONS } from '@/lib/constants';
+import { NumericInput } from '@/components/ui/input/NumericInput';
+
+import type { EditorSectionsProps } from './EditorSections.types';
+import './EditorSections.styles.css';
+
+export function EditorSections({
+    readOnly = false,
+    hideHeaderCard = false,
+    projectName,
+    description,
+    sections,
+    options,
+    selectedBrandId,
+    selectedBrandName,
+    selectedAgencyId,
+    selectedAgencyName,
+    selectedContactId,
+    selectedContactName,
+    isLoadingEntities,
+    currencySymbol,
+    formatAmount,
+    onSelectBrand,
+    onSelectAgency,
+    onSelectContact,
+    onCreateBrand,
+    onCreateAgency,
+    onCreateContact,
+    onProjectNameChange,
+    onDescriptionChange,
+    onAddSection,
+    onDuplicateSection,
+    onRemoveSection,
+    onUpdateSectionName,
+    onUpdateSectionMode,
+    onUpdateGlobalPrice,
+    onAddItem,
+    onRemoveItem,
+    onUpdateItemName,
+    onUpdateItemQty,
+    onUpdateItemPrice,
+    onUpdateItemUnit,
+}: EditorSectionsProps) {
+    // State for confirm dialog when switching to global with existing items
+    const [confirmSwitch, setConfirmSwitch] = useState<{ sectionId: string; itemsTotal: number } | null>(null);
+
+    const handleModeSwitch = (sectionId: string, mode: 'detailed' | 'global') => {
+        if (mode === 'global') {
+            const section = sections.find(s => s.id === sectionId);
+            if (section) {
+                const hasFilledItems = section.items.some(item => item.name.trim() !== '' || item.price > 0);
+                const itemsTotal = section.items.reduce((sum, item) => sum + item.qty * item.price, 0);
+
+                if (hasFilledItems) {
+                    setConfirmSwitch({ sectionId, itemsTotal });
+                    return;
+                }
+            }
+        }
+        onUpdateSectionMode(sectionId, mode);
+    };
+
+    const handleConfirmGlobalSwitch = () => {
+        if (!confirmSwitch) return;
+        // Auto-suggest the items total as the global price
+        onUpdateGlobalPrice(confirmSwitch.sectionId, confirmSwitch.itemsTotal);
+        onUpdateSectionMode(confirmSwitch.sectionId, 'global');
+        setConfirmSwitch(null);
+    };
+
+    return (
+        <>
+        <div className="layout-left">
+            {!hideHeaderCard && (
+            <div className="quote-card">
+                <div className="form-grid">
+                    {readOnly ? (
+                        <>
+                            <div className="form-group">
+                                <label className="form-label">Cliente</label>
+                                <p className="form-value">{selectedBrandName || '—'}</p>
+                            </div>
+                            <div className="form-group">
+                                <label className="form-label">Agencia</label>
+                                <p className="form-value">{selectedAgencyName || 'Sin agencia'}</p>
+                            </div>
+                            <div className="form-group">
+                                <label className="form-label">Contacto</label>
+                                <p className="form-value">{selectedContactName || '—'}</p>
+                            </div>
+                        </>
+                    ) : (
+                        <>
+                            <div className="form-group">
+                                <label className="form-label">Cliente</label>
+                                <SearchableSelect
+                                    placeholder="Seleccionar cliente..."
+                                    value={selectedBrandId || ''}
+                                    options={options.brands}
+                                    isLoading={isLoadingEntities}
+                                    onChange={onSelectBrand}
+                                    creatable
+                                    onCreateNew={onCreateBrand}
+                                />
+                            </div>
+                            <div className="form-group">
+                                <label className="form-label">Agencia</label>
+                                <SearchableSelect
+                                    placeholder="Seleccionar agencia..."
+                                    value={selectedAgencyId || ''}
+                                    options={options.agencies}
+                                    isLoading={isLoadingEntities}
+                                    onChange={onSelectAgency}
+                                    specialOption={{ value: 'none', label: 'Sin agencia' }}
+                                    creatable
+                                    onCreateNew={onCreateAgency}
+                                />
+                            </div>
+                            <div className="form-group">
+                                <label className="form-label">Contacto</label>
+                                <SearchableSelect
+                                    placeholder="Seleccionar contacto..."
+                                    value={selectedContactId || ''}
+                                    options={options.contacts}
+                                    isLoading={isLoadingEntities}
+                                    onChange={onSelectContact}
+                                    creatable
+                                    onCreateNew={onCreateContact}
+                                />
+                            </div>
+                        </>
+                    )}
+
+                    <div className="form-group full">
+                        <label className="form-label">Nombre del proyecto</label>
+                        {readOnly ? (
+                            <p className="form-value">{projectName || '—'}</p>
+                        ) : (
+                            <input
+                                type="text"
+                                className="form-control"
+                                placeholder="Ej: Campaña Q2 2026"
+                                value={projectName}
+                                onChange={(event) => onProjectNameChange(event.target.value)}
+                            />
+                        )}
+                    </div>
+                    <div className="form-group full">
+                        <label className="form-label">Descripción</label>
+                        {readOnly ? (
+                            <p className="form-value">{description || '—'}</p>
+                        ) : (
+                            <textarea
+                                className="form-textarea"
+                                placeholder="Detalles del proyecto..."
+                                value={description}
+                                onChange={(event) => onDescriptionChange(event.target.value)}
+                            />
+                        )}
+                    </div>
+                </div>
+            </div>
+            )}
+
+            {sections.map((section, index) => (
+                <div key={section.id} className="quote-card">
+                    <div className="section-header">
+                        <div className="section-header-left">
+                            {!readOnly && <GripVertical className="drag-handle" size={20} />}
+                            {readOnly ? (
+                                <h3 className="section-title">{section.name || `Sección ${index + 1}`}</h3>
+                            ) : (
+                                <input
+                                    value={section.name || ''}
+                                    placeholder={`Sección ${index + 1}`}
+                                    onChange={(event) => onUpdateSectionName(section.id, event.target.value)}
+                                    className="section-title editable-input"
+                                />
+                            )}
+                        </div>
+                        {!readOnly ? (
+                            <div className="section-actions">
+                                <IconButton icon={Copy} title="Duplicar sección" onClick={() => onDuplicateSection(section.id)} />
+                                <IconButton icon={Trash2} variant="danger" title="Eliminar sección" onClick={() => onRemoveSection(section.id)} />
+                                <div className="segmented-control">
+                                    <button
+                                        className={`segment-btn ${section.mode === 'detailed' ? 'active' : ''}`}
+                                        onClick={() => handleModeSwitch(section.id, 'detailed')}
+                                    >
+                                        Detallado
+                                    </button>
+                                    <button
+                                        className={`segment-btn ${section.mode === 'global' ? 'active' : ''}`}
+                                        onClick={() => handleModeSwitch(section.id, 'global')}
+                                    >
+                                        Global
+                                    </button>
+                                </div>
+                            </div>
+                        ) : (
+                            <span className="section-mode-label">
+                                {section.mode === 'detailed' ? 'Detallado' : 'Global'}
+                            </span>
+                        )}
+                    </div>
+
+                    <div className="section-body">
+                        {/* ─── Item rows ─── */}
+                        {section.items.map((item) => {
+                            const unitOption = UNIT_OPTIONS.find(u => u.value === item.unit);
+                            const unitLabel = item.qty === 1
+                                ? (unitOption?.label ?? item.unit)
+                                : (unitOption?.labelPlural ?? item.unit);
+
+                            return (
+                            <div key={item.id} className="item-row">
+                                {readOnly ? (
+                                    /* ── Read-only item ── */
+                                    <div className="item-readonly">
+                                        <span className="item-name">{item.name || 'Sin descripción'}</span>
+                                        {section.mode === 'detailed' ? (
+                                            <div className="item-calc">
+                                                <span className="item-calc-detail">
+                                                    {new Intl.NumberFormat('es-GT').format(item.qty)} {unitLabel} × {formatAmount(item.price)}
+                                                </span>
+                                                <span className="item-calc-total">{formatAmount(item.qty * item.price)}</span>
+                                            </div>
+                                        ) : (
+                                            item.qty > 0 && (
+                                                <span className="item-qty-chip">{new Intl.NumberFormat('es-GT').format(item.qty)} {unitLabel}</span>
+                                            )
+                                        )}
+                                    </div>
+                                ) : (
+                                    /* ── Editable item ── */
+                                    <div className="item-editable">
+                                        <div className="item-row-top">
+                                            <input
+                                                className="item-description-input"
+                                                placeholder="Descripción del item..."
+                                                value={item.name}
+                                                onChange={(e) => onUpdateItemName(section.id, item.id, e.target.value)}
+                                            />
+                                            <IconButton icon={Trash2} variant="danger" title="Eliminar item" onClick={() => onRemoveItem(section.id, item.id)} />
+                                        </div>
+                                        <div className="item-row-bottom">
+                                            <div className="item-qty-group">
+                                                <NumericInput
+                                                    className="item-qty-input"
+                                                    value={item.qty}
+                                                    onChange={(val) => onUpdateItemQty(section.id, item.id, Math.max(1, val))}
+                                                    precision={2}
+                                                />
+                                                <select
+                                                    className="item-unit-select"
+                                                    value={item.unit}
+                                                    onChange={(e) => onUpdateItemUnit(section.id, item.id, e.target.value)}
+                                                >
+                                                    {UNIT_OPTIONS.map(opt => (
+                                                        <option key={opt.value} value={opt.value}>
+                                                            {item.qty === 1 ? opt.label : opt.labelPlural}
+                                                        </option>
+                                                    ))}
+                                                </select>
+                                            </div>
+                                            {section.mode === 'detailed' && (
+                                                <>
+                                                    <span className="item-multiply-sign">×</span>
+                                                    <div className="item-price-group">
+                                                        <span className="item-price-prefix">{currencySymbol}</span>
+                                                        <NumericInput
+                                                            className="item-price-input"
+                                                            value={item.price}
+                                                            onChange={(val) => onUpdateItemPrice(section.id, item.id, val)}
+                                                            placeholder="0"
+                                                            precision={2}
+                                                        />
+                                                    </div>
+                                                    <span className="item-equals-sign">=</span>
+                                                    <span className="item-line-total">{formatAmount(item.qty * item.price)}</span>
+                                                </>
+                                            )}
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                            );
+                        })}
+
+                        {!readOnly && !(section.mode === 'global' && readOnly) && (
+                            <button className="add-block-btn" onClick={() => onAddItem(section.id)}>
+                                <div className="add-btn-icon">
+                                    <Plus size={16} strokeWidth={2.5} />
+                                </div>
+                                Agregar nuevo item
+                            </button>
+                        )}
+
+                        {/* ─── Global subtotal (always below items) ─── */}
+                        {section.mode === 'global' && (
+                            <div className="global-subtotal-row">
+                                <span className="global-subtotal-label">Subtotal:</span>
+                                {!readOnly ? (
+                                    <span className="global-subtotal-editable">
+                                        {currencySymbol}
+                                        <NumericInput
+                                            className="global-subtotal-input"
+                                            value={section.globalPrice || 0}
+                                            onChange={(val) => onUpdateGlobalPrice(section.id, val)}
+                                            placeholder="0"
+                                            precision={2}
+                                        />
+                                    </span>
+                                ) : (
+                                    <span className="global-subtotal-value">{formatAmount(section.globalPrice)}</span>
+                                )}
+                            </div>
+                        )}
+                    </div>
+                </div>
+            ))}
+
+            {!readOnly && (
+                <button className="add-section-btn" onClick={onAddSection}>
+                    <div className="add-btn-icon-section">
+                        <Plus size={16} strokeWidth={2.5} />
+                    </div>
+                    Agregar nueva sección
+                </button>
+            )}
+        </div>
+
+        <ConfirmDialog
+            open={confirmSwitch !== null}
+            title="Cambiar a modo global"
+            message={`Tus items quedarán guardados pero no se usarán para el cálculo. El precio global se inicializará en ${confirmSwitch ? formatAmount(confirmSwitch.itemsTotal) : ''}.`}
+            confirmLabel="Cambiar a global"
+            cancelLabel="Cancelar"
+            destructive={false}
+            onConfirm={handleConfirmGlobalSwitch}
+            onCancel={() => setConfirmSwitch(null)}
+        />
+        </>
+    );
+}

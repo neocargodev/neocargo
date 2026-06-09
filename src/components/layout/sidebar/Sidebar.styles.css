@@ -1,0 +1,314 @@
+@reference "../../../app/globals.css";
+
+/* ═══════════════════════════════════════
+   TIMING CONSTANTS
+   Collapse sequence: labels fade → pill shrinks → sidebar contracts
+   Expand sequence:   sidebar expands → pill grows → labels fade in
+   ═══════════════════════════════════════ */
+
+.sidebar {
+    @apply fixed left-0 top-0 bottom-0 h-full z-20;
+    width: var(--sidebar-current-width);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    background-color: var(--bg-secondary);
+    border-right: 1px solid var(--separator-opaque);
+    pointer-events: auto;
+    /* Sidebar width animates LAST on collapse (delay), FIRST on expand (no delay) */
+    transition: width 280ms var(--ease-default) 120ms;
+}
+
+.sidebar--collapsed {
+    align-items: center;
+    /* On expand (removing collapsed), sidebar width goes first with no delay */
+    transition: width 280ms var(--ease-default) 0ms;
+}
+
+/* ═══════════════════════════════════════
+   LOGO
+   ═══════════════════════════════════════ */
+.sidebar-logo-container {
+    width: 100%;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 16px; /* Alinear el logo visualmente con los botones */
+    margin-bottom: auto;
+}
+
+.sidebar--collapsed .sidebar-logo-container {
+    justify-content: center;
+    padding-left: 0;
+}
+
+.sidebar-logo-img {
+    width: 44px;
+    height: auto;
+    object-fit: contain;
+}
+
+.sidebar-logo-dark {
+    display: none;
+}
+
+:root[data-theme="dark"] .sidebar-logo-light,
+.dark .sidebar-logo-light {
+    display: none;
+}
+
+:root[data-theme="dark"] .sidebar-logo-dark,
+.dark .sidebar-logo-dark {
+    display: block;
+}
+
+/* ═══════════════════════════════════════
+   NAV LAYOUT
+   ═══════════════════════════════════════ */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-bottom: auto;
+}
+
+.sidebar--collapsed .sidebar-nav {
+    align-items: center;
+}
+
+/* ═══════════════════════════════════════
+   ITEM CONTAINER
+   ═══════════════════════════════════════ */
+.sidebar-item-container {
+    width: 100%;
+    height: 44px;
+    position: relative;
+    transition: width 200ms var(--ease-default) 80ms;
+}
+
+.sidebar--collapsed .sidebar-item-container {
+    width: 44px;
+    transition: width 200ms var(--ease-default) 120ms;
+}
+
+/* ═══════════════════════════════════════
+   ITEM (link/button row)
+   ═══════════════════════════════════════ */
+.sidebar-item {
+    width: 100%;
+    height: 44px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--spacing-3);
+    /* Removido el padding padding derecho (solo dejamos 16px izquierdo)
+       para que el "bloque morado de padding" no aparezca en DevTools a la derecha. 
+       El espacio sobrante lo cubrirá el background rojo de igual forma gracias a width:100% y flex-start. */
+    padding: 0;
+    padding-left: 16px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: width 200ms var(--ease-default) 80ms,
+                padding 200ms var(--ease-default) 80ms,
+                gap 0ms var(--ease-default) 80ms;
+}
+
+.sidebar--collapsed .sidebar-item {
+    width: 44px;
+    justify-content: center;
+    padding: 0;
+    gap: 0;
+    transition: width 200ms var(--ease-default) 120ms,
+                padding 200ms var(--ease-default) 120ms,
+                gap 0ms var(--ease-default) 120ms;
+}
+
+.sidebar-item:hover:not(.sidebar-item--active) {
+    background-color: var(--color-overlay);
+}
+
+/* ═══════════════════════════════════════
+   ICONS
+   ═══════════════════════════════════════ */
+.sidebar-icon-wrapper {
+    flex-shrink: 0;
+    color: var(--label-secondary);
+    transition: color var(--duration-fast) var(--easing-default);
+}
+
+.sidebar-item:hover .sidebar-icon-wrapper {
+    color: var(--primary);
+}
+
+.sidebar-item--active .sidebar-icon-wrapper,
+.sidebar-item--active .sidebar-item__label {
+    color: white !important;
+}
+
+/* ═══════════════════════════════════════
+   LABELS — Animated with opacity + max-width
+   ═══════════════════════════════════════ */
+.sidebar-item__label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: inherit;
+    opacity: 1;
+    max-width: 140px;
+    overflow: hidden;
+    transition: opacity 180ms var(--ease-default) 200ms,
+                max-width 180ms var(--ease-default) 200ms;
+}
+
+.sidebar--collapsed .sidebar-item__label {
+    opacity: 0;
+    max-width: 0;
+    transition: opacity 120ms var(--ease-default) 0ms,
+                max-width 120ms var(--ease-default) 0ms;
+}
+
+/* ═══════════════════════════════════════
+   TOOLTIP
+   ═══════════════════════════════════════ */
+.sidebar-item__tooltip {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + var(--spacing-3));
+    transform: translateY(-50%);
+    padding: var(--spacing-2) var(--spacing-4);
+    border-radius: var(--radius-btn);
+    background-color: var(--primary);
+    border: none;
+    color: white; /* or var(--white) if defined in globals */
+    font-size: var(--text-sm);
+    font-weight: 600;
+    box-shadow: var(--shadow-secondary);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-fast) var(--ease-default);
+    white-space: nowrap;
+    z-index: 10;
+    visibility: hidden;
+}
+
+.sidebar--collapsed .sidebar-item__tooltip {
+    visibility: hidden;
+}
+
+.sidebar--collapsed .sidebar-item-container:hover .sidebar-item__tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ═══════════════════════════════════════
+   ACTIVE PILL
+   ═══════════════════════════════════════ */
+.sidebar-pill {
+    width: 100%;
+    height: 44px;
+    border-radius: 999px;
+    background-color: var(--primary);
+    transition: width 200ms var(--ease-default) 80ms;
+}
+
+.sidebar--collapsed .sidebar-pill {
+    width: 44px;
+    transition: width 200ms var(--ease-default) 80ms;
+}
+
+/* ═══════════════════════════════════════
+   BOTTOM SECTION
+   ═══════════════════════════════════════ */
+.sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.sidebar--collapsed .sidebar-bottom {
+    align-items: center;
+}
+
+/* ═══════════════════════════════════════
+   COLLAPSE TOGGLE BUTTON
+   ═══════════════════════════════════════ */
+.sidebar-collapse-toggle {
+    width: 100%;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--spacing-3);
+    padding: 0;
+    padding-left: 16px;
+    border: 1px solid var(--separator);
+    border-radius: var(--radius-btn);
+    background-color: var(--bg-tertiary);
+    color: var(--label-primary);
+    cursor: pointer;
+    overflow: hidden;
+    transition: width 200ms var(--ease-default) 80ms,
+                padding 200ms var(--ease-default) 80ms,
+                gap 0ms var(--ease-default) 80ms,
+                background-color var(--duration-fast) var(--ease-default);
+}
+
+.sidebar-collapse-toggle:hover {
+    background-color: var(--overlay);
+}
+
+.sidebar--collapsed .sidebar-collapse-toggle {
+    width: 44px;
+    justify-content: center;
+    padding: 0;
+    gap: 0;
+    transition: width 200ms var(--ease-default) 120ms,
+                padding 200ms var(--ease-default) 120ms,
+                gap 0ms var(--ease-default) 120ms,
+                background-color var(--duration-fast) var(--ease-default);
+}
+
+.sidebar-collapse-toggle__icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--label-secondary);
+}
+
+.sidebar-collapse-toggle__label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    opacity: 1;
+    max-width: 120px;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: opacity 180ms var(--ease-default) 200ms,
+                max-width 180ms var(--ease-default) 200ms;
+}
+
+.sidebar--collapsed .sidebar-collapse-toggle__label {
+    opacity: 0;
+    max-width: 0;
+    transition: opacity 120ms var(--ease-default) 0ms,
+                max-width 120ms var(--ease-default) 0ms;
+}
+
+@keyframes slideUpNav {
+    from {
+        opacity: 0;
+        transform: translateY(100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,50 @@
+@reference "../../../app/globals.css";
+
+.avatar-selector__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-4);
+    padding: var(--spacing-2) 0;
+}
+
+.avatar-selector__item {
+    @apply relative flex items-center justify-center;
+    aspect-ratio: 1;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    cursor: pointer;
+    border: 3px solid transparent;
+    background-color: var(--fill-primary);
+    transition:
+        border-color var(--duration-fast) var(--ease-default),
+        transform var(--duration-fast) var(--spring-snappy),
+        box-shadow var(--duration-fast) var(--ease-default);
+    outline: none;
+}
+
+.avatar-selector__item:hover {
+    transform: scale(1.04);
+    box-shadow: var(--shadow-secondary);
+}
+
+.avatar-selector__item:focus-visible {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--primary);
+}
+
+.avatar-selector__item.is-selected {
+    border-color: var(--primary);
+}
+
+.avatar-selector__item.is-selected::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
+    pointer-events: none;
+}
+
+.avatar-selector__image {
+    @apply w-full h-full object-cover;
+}

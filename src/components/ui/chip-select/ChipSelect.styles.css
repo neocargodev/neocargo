@@ -1,0 +1,38 @@
+@reference "../../../app/globals.css";
+
+.chip-select {
+    height: var(--control-height);
+    /* 40px */
+    border-radius: var(--radius-control);
+    /* 10px */
+    padding: 0 var(--control-px) 0 var(--control-px-lg);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--separator-opaque);
+    background-color: transparent;
+    color: var(--label-secondary);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-weight: 500;
+    transition: all var(--duration-normal) ease-out;
+    cursor: pointer;
+}
+
+.chip-select-icon {
+    color: var(--label-secondary);
+    transition: transform var(--duration-fast) ease-out;
+}
+
+.chip-select:hover {
+    background-color: var(--bg-secondary);
+    border-color: var(--border-stronger, var(--fill-primary));
+}
+
+.chip-select:hover .chip-select-icon {
+    transform: translateY(1px);
+}
+
+.chip-select:active {
+    background-color: var(--bg-secondary);
+}

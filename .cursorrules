@@ -1,0 +1,8 @@
+# AI Rules & Conventions
+
+MANDATORY: Before performing ANY research, analysis, or code modification in this repository, you MUST:
+1.  Read `_temp_docs/docs/conventions.md`.
+2.  Read `_temp_docs/docs/folder-structure.md`.
+3.  Ensure all work follows the "Regla de Oro" (Separation of Design and Logic).
+
+These rules are non-negotiable for this project.

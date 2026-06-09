@@ -1,0 +1,66 @@
+@reference "../../../app/globals.css";
+
+/* ── Mobile: Bottom Navigation Bar ── */
+.navbar-mobile {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: calc(80px + env(safe-area-inset-bottom, 0px));
+    border-radius: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 0 16px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    z-index: var(--z-navbar);
+    /* Above everything */
+    background-color: var(--bg-tertiary);
+    border-top: 1px solid var(--separator-opaque);
+    pointer-events: auto;
+    /* Required to interact inside a pointer-events: none Portal root */
+}
+
+.navbar-nav {
+    display: flex;
+    flex-direction: row;
+    gap: 0;
+    flex: 1;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.navbar-item-container {
+    width: var(--control-height);
+    /* 40px */
+    height: var(--control-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navbar-item {
+    width: var(--control-height);
+    /* 40px */
+    height: var(--control-height);
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+}
+
+.navbar-pill {
+    width: var(--control-height);
+    /* 40px */
+    height: var(--control-height);
+    border-radius: 999px;
+    background-color: var(--primary);
+}
+
+/* Slide-up entrance animation if needed, but keeping it simple for now as requested */

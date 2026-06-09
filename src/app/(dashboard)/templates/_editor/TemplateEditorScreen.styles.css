@@ -1,0 +1,114 @@
+@reference "../../../globals.css";
+
+/* ── Template Editor Shell ── */
+
+.template-editor-screen {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    background-color: var(--bg-primary);
+}
+
+.template-editor-main {
+    min-height: 100vh;
+}
+
+.template-editor-content-wrap {
+    min-height: 100%;
+    padding: 32px 0;
+}
+
+.template-editor-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40vh;
+    color: var(--label-secondary);
+    font-size: var(--text-lg);
+}
+
+@media (max-width: 768px) {
+    .template-editor-main {
+        margin-left: 0;
+    }
+}
+
+/* ── Topbar ── */
+
+.template-topbar {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-8);
+}
+
+.template-topbar__back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--separator-opaque);
+    background: var(--bg-secondary);
+    color: var(--label-secondary);
+    cursor: pointer;
+    transition: all var(--duration-fast);
+    flex-shrink: 0;
+}
+
+.template-topbar__back:hover {
+    color: var(--label-primary);
+    border-color: var(--label-tertiary);
+}
+
+.template-topbar__title {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--label-primary);
+    flex: 1;
+}
+
+.template-topbar__save {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: var(--radius-btn);
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity var(--duration-fast);
+    flex-shrink: 0;
+}
+
+.template-topbar__save:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.template-topbar__save:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ── Meta Form ── */
+
+.template-meta-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-5);
+}
+
+.template-meta-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+}
+
+.template-meta-optional {
+    font-weight: 400;
+    color: var(--label-tertiary);
+}

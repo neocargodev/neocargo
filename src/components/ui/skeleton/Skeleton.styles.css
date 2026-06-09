@@ -1,0 +1,30 @@
+@reference "../../../app/globals.css";
+
+.skeleton {
+    background: linear-gradient(90deg,
+            var(--fill-primary) 25%,
+            var(--fill-secondary) 50%,
+            var(--fill-primary) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.8s ease-in-out infinite;
+}
+
+.skeleton-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.skeleton-group .skeleton:last-child {
+    width: 60%;
+}
+
+@keyframes skeleton-shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}

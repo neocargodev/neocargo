@@ -1,0 +1,159 @@
+@reference "../../../../app/globals.css";
+
+/* ── Card Container ── */
+.entity-card {
+    @apply flex flex-col p-6 cursor-pointer relative;
+    background-color: var(--bg-secondary);
+    border-radius: var(--card-radius-level-1);
+    border: var(--border-glass-highlight);
+    box-shadow: var(--box-shadow-primary);
+    transition:
+        transform var(--duration-fast) var(--ease-default),
+        box-shadow var(--duration-fast) var(--ease-default),
+        opacity var(--duration-fast) var(--ease-default);
+}
+
+.entity-card:hover {
+    box-shadow: var(--box-shadow-secondary-hover);
+}
+
+
+
+/* ── Top Section: Avatar + Info + Options ── */
+.entity-card-top {
+    @apply flex items-start gap-4 mb-6;
+}
+
+.entity-card-avatar-wrap {
+    @apply shrink-0 w-12 h-12 rounded-full overflow-hidden;
+}
+
+.entity-card-avatar {
+    @apply flex items-center justify-center w-full h-full rounded-full font-bold text-lg select-none;
+    background-color: var(--fill-primary);
+    color: var(--label-secondary);
+}
+
+.entity-card-avatar-image {
+    @apply w-full h-full object-cover rounded-full;
+}
+
+.entity-card-info {
+    @apply flex-1 flex flex-col items-start gap-1;
+}
+
+.entity-card-title {
+    @apply leading-tight;
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--label-primary);
+}
+
+
+
+.entity-card-options {
+    @apply -mr-2;
+}
+
+/* ── Middle Section: Data Grid — CSS-only reveal ── */
+.entity-card-data-grid {
+    @apply grid grid-cols-2 gap-4 mb-6;
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+        opacity var(--duration-normal) var(--ease-default),
+        transform var(--duration-normal) var(--ease-default);
+}
+
+.entity-card-data-grid.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.entity-data-item {
+    @apply flex flex-col gap-1.5;
+}
+
+.entity-data-label {
+    @apply tracking-widest;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-regular);
+    color: var(--label-secondary);
+}
+
+.entity-data-value {
+    @apply flex items-baseline font-bold;
+    color: var(--label-primary);
+}
+
+/* Billing styles */
+.entity-data-value.billing {
+    @apply tracking-tighter;
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
+}
+
+.entity-data-value.billing .currency {
+    @apply mr-0.5;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-regular);
+    color: var(--label-secondary);
+    align-self: flex-start;
+    margin-top: 4px;
+}
+
+.entity-data-value.billing .decimal {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-regular);
+    color: var(--label-secondary);
+}
+
+/* Projects styles */
+.entity-data-value.projects {
+    @apply items-center gap-1.5;
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-regular);
+}
+
+.entity-data-value .project-dot {
+    @apply w-2 h-2 rounded-full;
+    background-color: var(--state-emerald-fg);
+}
+
+.entity-data-value .status {
+    color: var(--label-secondary);
+    font-weight: var(--font-weight-regular);
+}
+
+/* ── Separator ── */
+.entity-card-separator {
+    @apply border-0 h-px w-full mb-4;
+    background-color: var(--separator);
+}
+
+/* ── Footer ── */
+.entity-card-footer {
+    @apply flex items-center mt-auto;
+}
+
+.entity-footer-content {
+    @apply flex items-center gap-2;
+    color: var(--label-secondary);
+}
+
+.footer-icon {
+    @apply opacity-50;
+}
+
+.footer-text {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-regular);
+}
+
+/* ── Mobile: always show data ── */
+@media (max-width: 640px) {
+    .entity-card-data-grid {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

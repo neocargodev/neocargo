@@ -1,0 +1,4 @@
+@reference "../../../app/globals.css";
+
+/* ThemeProvider styles */
+/* Usually global theme variables are in globals.css, but this file ensures 4-file structure */

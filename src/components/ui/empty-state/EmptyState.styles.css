@@ -1,0 +1,62 @@
+@reference "../../../app/globals.css";
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 64px 32px;
+    min-height: 320px;
+}
+
+.empty-state__icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 20px;
+    background: var(--fill-primary);
+    margin-bottom: 24px;
+    color: var(--label-secondary);
+}
+
+.empty-state__title {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--label-primary);
+    margin-bottom: 8px;
+}
+
+.empty-state__description {
+    font-size: var(--text-sm);
+    color: var(--label-secondary);
+    max-width: 360px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.empty-state__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    background: var(--primary);
+    color: #fff;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.empty-state__action:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.empty-state__action:active {
+    transform: scale(0.98);
+}

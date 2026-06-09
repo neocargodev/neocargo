@@ -1,0 +1,29 @@
+@reference "../../../app/globals.css";
+
+.list-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    transition: all var(--duration-fast) var(--easing-default);
+    border-bottom: 1px solid transparent;
+}
+
+.list-row--bordered {
+    border-bottom-color: var(--separator);
+}
+
+/* Remove border from last item if needed via parent or utility */
+.list-row:last-child {
+    border-bottom-color: transparent;
+}
+
+.list-row--clickable {
+    cursor: pointer;
+}
+
+.list-row--clickable:hover {
+    background-color: var(--color-overlay);
+}
+
+/* Tokens should handle most theme changes */

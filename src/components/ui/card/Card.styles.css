@@ -1,0 +1,16 @@
+@reference "../../../app/globals.css";
+
+.ui-card {
+    border-radius: var(--card-radius-level-1);
+    padding: var(--card-padding-level-1);
+    background-color: var(--bg-secondary);
+    border: var(--border-glass-highlight);
+    box-shadow: var(--box-shadow-primary);
+    transition: transform var(--duration-normal) var(--spring-smooth);
+    height: 100%;
+}
+
+.ui-card--hoverable:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-primary);
+}

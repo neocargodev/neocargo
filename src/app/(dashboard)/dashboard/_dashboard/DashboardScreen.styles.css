@@ -1,0 +1,344 @@
+@reference "../../../globals.css";
+
+.dashboard-screen {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--bg-primary);
+}
+
+.dashboard-main {
+  min-height: 100vh;
+}
+
+.dashboard-content-wrap {
+  min-height: 100%;
+  padding-top: 32px;
+  padding-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.dashboard-year-filter .select-trigger {
+  color: var(--label-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-glass-highlight);
+  box-shadow: var(--box-shadow-secondary);
+  border-radius: 32px;
+  transition: box-shadow var(--duration-fast) var(--ease-default);
+}
+
+.dashboard-year-filter .select-trigger:hover {
+  box-shadow: var(--box-shadow-secondary-hover);
+}
+
+.dashboard-year-filter-wrapper {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+
+
+/* .dashboard-theme-toggle and .dashboard-notification-button
+   moved to Header.styles.css — used globally by Header component */
+
+.dashboard-notification-button .lucide-bell-dot circle {
+  fill: var(--primary);
+  stroke: var(--primary);
+}
+
+/* Usa template .btn-filled de globals.css como base */
+.dashboard-primary-button {
+  height: var(--control-height);
+  /* 40px */
+  padding: 0 var(--control-px-lg);
+  /* 0 16px */
+  border-radius: var(--radius-btn);
+  /* pill */
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+  font-weight: 500;
+  background-color: var(--primary);
+  color: white;
+  cursor: pointer;
+  transition: all var(--duration-normal) ease-out;
+}
+
+.dashboard-primary-button:hover {
+  background-color: var(--primary-600);
+}
+
+.dashboard-primary-button:active {
+  background-color: var(--primary-700);
+}
+
+/* ── Grid & Layout ── */
+.dashboard-main-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.dashboard-top-section,
+.dashboard-bottom-section {
+  grid-column: span 6;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dashboard-kpi-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.dashboard-kpi-row > * {
+  grid-column: span 2;
+}
+
+/*
+  Layout assignment via nth-child strategy or specific classes.
+  Since the order in the DOM will be controlled in React, we can use specific selectors if we add classes,
+  or rely on direct child styles if we wrap them.
+  Plan: Add classes to the wrapper divs in the TSX, or target them here if possible.
+  For now, defining the grid container.
+*/
+
+/* Helper/Span classes */
+.grid-span-1 {
+  grid-column: span 1;
+}
+
+.grid-span-2 {
+  grid-column: span 2;
+}
+
+.grid-span-3 {
+  grid-column: span 3;
+}
+
+.grid-span-4 {
+  grid-column: span 4;
+}
+
+.grid-span-6 {
+  grid-column: span 6;
+}
+
+.grid-row-span-2 {
+  grid-row: span 2;
+}
+
+@media (max-width: 1400px) {
+  .dashboard-main-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Reset spans on tablet/smaller desktop */
+  .grid-span-1,
+  .grid-span-2,
+  .grid-span-3,
+  .grid-span-4,
+  .grid-span-6 {
+    grid-column: span 2 !important;
+  }
+
+  .dashboard-kpi-row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  /* Tweak if needed */
+}
+
+/* ── Mobile: ≤768px ── */
+@media (max-width: 768px) {
+  .dashboard-main {
+    margin-left: 0;
+    padding-bottom: 80px;
+    min-height: 100dvh;
+  }
+
+  .dashboard-content-wrap {
+    padding: 0;
+    /* Remove wrap padding to let Topbar span full width */
+  }
+
+  .dashboard-topbar {
+    display: none;
+  }
+
+  /* Unified Mobile Topbar */
+  .dashboard-mobile-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 16px;
+    height: 96px;
+    width: 100%;
+    position: relative;
+    z-index: 100;
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid var(--separator-opaque);
+  }
+
+  .mobile-icon-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    background-color: var(--bg-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--separator);
+    cursor: pointer;
+    color: var(--label-secondary);
+  }
+
+  .mobile-plus-button {
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    background-color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    transition: transform var(--duration-fast) ease;
+  }
+
+  .mobile-plus-button:active {
+    transform: scale(0.94);
+  }
+
+  .mobile-actions-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Burger Icon */
+  .burger-icon-2line {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .burger-icon-2line span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background-color: var(--label-secondary);
+    border-radius: 999px;
+    margin: 0 auto;
+  }
+
+  .notification-dot {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 8px;
+    height: 8px;
+    background-color: var(--primary);
+    border-radius: 999px;
+    border: 2px solid var(--bg-secondary);
+  }
+
+  /* Main Content Spacing */
+  .dashboard-main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 0 140px 0;
+  }
+
+  .dashboard-main-grid,
+  .dashboard-bottom-section,
+  .dashboard-kpi-sidebar {
+    margin-top: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .dashboard-top-section {
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .dashboard-kpi-row {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 0;
+  }
+
+  .dashboard-kpi-row > * {
+    width: 100%;
+  }
+
+  .dashboard-seasonality-wrapper {
+    width: 100%;
+  }
+
+  /* Reset all spans to full width on mobile */
+  .grid-span-1,
+  .grid-span-2,
+  .grid-span-3,
+  .grid-span-4,
+  .grid-span-6 {
+    grid-column: span 1 !important;
+    min-width: 0 !important;
+  }
+
+  .dashboard-year-filter-wrapper {
+    width: auto;
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+
+  /* Shared Card Style */
+  .dashboard-main-grid>*,
+  .dashboard-section-estacionalidad>*,
+  .dashboard-section-actividad>* {
+    border-radius: var(--card-radius-level-1) !important;
+    min-width: 0;
+  }
+
+
+  /* Chart Refinement */
+  .dashboard-seasonality-card {
+    min-height: 280px;
+  }
+
+  .dashboard-chart-area {
+    height: 220px;
+    padding-top: 20px;
+  }
+}
+
+.dashboard-scroll-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.dashboard-scroll-hidden::-webkit-scrollbar {
+  display: none;
+}

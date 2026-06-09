@@ -1,0 +1,143 @@
+@reference "../../../app/globals.css";
+
+.ui-horizontal-stepper {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    background-color: var(--fill-primary);
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 4px;
+    transition: background-color var(--duration-fast) var(--ease-normal);
+}
+
+.ui-horizontal-stepper:hover {
+    background-color: var(--fill-secondary);
+}
+
+.ui-horizontal-stepper__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    width: 24px;
+    background: transparent;
+    border: none;
+    color: var(--label-secondary);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color var(--duration-fast) var(--ease-normal),
+        color var(--duration-fast) var(--ease-normal);
+}
+
+.ui-horizontal-stepper__btn:hover:not(:disabled) {
+    color: var(--label-primary);
+}
+
+.ui-horizontal-stepper__btn:active:not(:disabled) {
+    background-color: var(--fill-secondary);
+    transform: scale(0.95);
+}
+
+.ui-horizontal-stepper__btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.ui-horizontal-stepper__btn--left {
+    border-right: none;
+}
+
+.ui-horizontal-stepper__btn--right {
+    border-left: none;
+}
+
+.ui-horizontal-stepper__input {
+    height: 28px;
+    margin: 0;
+    width: 36px;
+    text-align: center;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--label-primary);
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    transition: background-color var(--duration-fast) var(--ease-normal),
+        box-shadow var(--duration-fast) var(--ease-normal);
+    appearance: textfield;
+    font-variant-numeric: tabular-nums;
+    box-shadow: var(--elevation-1);
+}
+
+.ui-horizontal-stepper__input::-webkit-outer-spin-button,
+.ui-horizontal-stepper__input::-webkit-inner-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+.ui-horizontal-stepper__input:focus {
+    color: var(--label-primary);
+    background: var(--bg-secondary);
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+}
+
+/* ── THEMING ── */
+
+/* Success Theme (Green) */
+.ui-horizontal-stepper--success {
+    background-color: var(--success-soft);
+}
+
+.ui-horizontal-stepper--success:hover {
+    background-color: var(--success-soft);
+    background-image: linear-gradient(rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.03));
+}
+
+.ui-horizontal-stepper--success .ui-horizontal-stepper__input,
+.ui-horizontal-stepper--success .ui-horizontal-stepper__btn {
+    color: var(--success);
+}
+
+.ui-horizontal-stepper--success .ui-horizontal-stepper__btn:hover:not(:disabled) {
+    /* No individual hover background */
+}
+
+.ui-horizontal-stepper--success .ui-horizontal-stepper__btn:active:not(:disabled) {
+    background-color: var(--success);
+    color: var(--bg-tertiary);
+}
+
+.ui-horizontal-stepper--success .ui-horizontal-stepper__input:focus {
+    color: var(--success);
+}
+
+/* Info Theme (Blue) */
+.ui-horizontal-stepper--info {
+    background-color: var(--info-soft);
+}
+
+.ui-horizontal-stepper--info:hover {
+    background-color: var(--info-soft);
+    background-image: linear-gradient(rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.03));
+}
+
+.ui-horizontal-stepper--info .ui-horizontal-stepper__input,
+.ui-horizontal-stepper--info .ui-horizontal-stepper__btn {
+    color: var(--info);
+}
+
+.ui-horizontal-stepper--info .ui-horizontal-stepper__btn:hover:not(:disabled) {
+    /* No individual hover background */
+}
+
+.ui-horizontal-stepper--info .ui-horizontal-stepper__btn:active:not(:disabled) {
+    background-color: var(--info);
+    color: var(--bg-tertiary);
+}
+
+.ui-horizontal-stepper--info .ui-horizontal-stepper__input:focus {
+    color: var(--info);
+}

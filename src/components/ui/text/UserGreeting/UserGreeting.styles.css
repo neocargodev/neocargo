@@ -1,0 +1,30 @@
+@reference "../../../../app/globals.css";
+
+.user-greeting {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--label-primary);
+    font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.user-greeting-emoji {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .user-greeting {
+        font-size: var(--text-lg);
+        line-height: var(--text-lg--line-height);
+    }
+
+    .user-greeting-emoji {
+        width: 28px;
+        height: 28px;
+    }
+}

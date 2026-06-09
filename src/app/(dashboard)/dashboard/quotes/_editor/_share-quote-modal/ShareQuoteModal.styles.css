@@ -1,0 +1,100 @@
+.share-quote-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.share-quote-modal__help {
+    font-size: var(--text-sm);
+    color: var(--color-label-secondary);
+    line-height: var(--line-height-base);
+}
+
+.share-quote-modal__textarea-wrap {
+    position: relative;
+    border-radius: var(--radius-control);
+    background: var(--bg-primary);
+    border: 1px solid var(--separator);
+    transition: all var(--duration-fast) var(--easing-default);
+}
+
+.share-quote-modal__textarea-wrap:focus-within {
+    border-color: var(--label-secondary);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--label-secondary) 10%, transparent);
+    background: var(--bg-tertiary);
+}
+
+.share-quote-modal__textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 1rem;
+    color: var(--color-label-primary);
+    font-family: var(--font-primary);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    resize: vertical;
+    outline: none;
+}
+
+.share-quote-modal__textarea::-webkit-scrollbar {
+    width: 6px;
+}
+
+.share-quote-modal__textarea::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.share-quote-modal__textarea::-webkit-scrollbar-thumb {
+    background: var(--border-primary);
+    border-radius: 4px;
+}
+
+.share-quote-modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.sqm-btn-primary,
+.sqm-btn-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--radius-full);
+    font-weight: var(--font-medium);
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: var(--transition-short);
+    outline: none;
+}
+
+.sqm-btn-primary {
+    background: var(--color-fill-primary);
+    color: var(--color-on-fill-primary);
+    border: none;
+}
+
+.sqm-btn-primary:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+    box-shadow: var(--box-shadow-sm);
+}
+
+.sqm-btn-primary:active {
+    transform: translateY(0);
+}
+
+.sqm-btn-secondary {
+    background: transparent;
+    border: 1px solid var(--border-primary);
+    color: var(--color-label-primary);
+}
+
+.sqm-btn-secondary:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--border-glass-highlight);
+}

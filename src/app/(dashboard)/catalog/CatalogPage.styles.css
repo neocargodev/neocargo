@@ -1,0 +1,28 @@
+@reference "../../globals.css";
+
+.catalog-page-screen {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    background-color: var(--bg-primary);
+}
+
+.catalog-page-main {
+    min-height: 100vh;
+}
+
+.catalog-page-content-wrap {
+    min-height: 100%;
+    padding: 32px 0;
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+    .catalog-page-main {
+        margin-left: 0;
+    }
+
+    .catalog-page-content-wrap {
+        padding: 16px;
+    }
+}

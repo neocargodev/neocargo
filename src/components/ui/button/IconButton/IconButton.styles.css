@@ -1,0 +1,68 @@
+@reference "../../../../app/globals.css";
+
+.ui-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-normal);
+}
+
+.ui-icon-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Tamaños */
+.ui-icon-button--sm {
+    padding: 6px;
+}
+
+.ui-icon-button--sm .ui-icon-button__icon {
+    width: 14px;
+    height: 14px;
+}
+
+.ui-icon-button--md {
+    padding: 8px;
+    /* equivalente a p-2 */
+}
+
+.ui-icon-button--md .ui-icon-button__icon {
+    width: 16px;
+    /* equivalente a w-4 h-4 */
+    height: 16px;
+}
+
+.ui-icon-button--lg {
+    padding: 10px;
+}
+
+.ui-icon-button--lg .ui-icon-button__icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* Variantes visuales */
+.ui-icon-button--default {
+    color: var(--label-secondary);
+}
+
+.ui-icon-button--default:hover:not(:disabled) {
+    color: var(--label-primary);
+    background-color: var(--fill-primary);
+}
+
+.ui-icon-button--danger {
+    color: var(--label-secondary);
+}
+
+.ui-icon-button--danger:hover:not(:disabled) {
+    color: var(--primary);
+    /* red-500 en dark */
+    background-color: var(--state-rose-bg);
+    /* bg-red-500/10 simulado */
+}

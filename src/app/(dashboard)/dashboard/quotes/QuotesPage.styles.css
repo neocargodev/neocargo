@@ -1,0 +1,28 @@
+@reference "../../../globals.css";
+
+.quotes-screen {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    background-color: var(--bg-primary);
+}
+
+.quotes-main {
+    min-height: 100vh;
+}
+
+.quotes-content-wrap {
+    min-height: 100%;
+    padding: 32px 0;
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+    .quotes-main {
+        margin-left: 0;
+    }
+
+    .quotes-content-wrap {
+        padding: 16px;
+    }
+}

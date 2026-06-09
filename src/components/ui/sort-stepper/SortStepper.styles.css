@@ -1,0 +1,25 @@
+@reference "../../../app/globals.css";
+
+.sort-stepper {
+    @apply flex flex-col items-center justify-center rounded-md border overflow-hidden w-[20px] h-[26px] transition-all duration-200;
+    background-color: var(--bg-tertiary);
+    border-color: var(--separator-opaque);
+}
+
+.sort-stepper__btn {
+    @apply flex items-center justify-center w-full h-[12px] cursor-pointer transition-colors active:scale-95;
+    color: var(--label-tertiary);
+}
+
+.sort-stepper__btn:hover {
+    color: var(--label-primary);
+}
+
+.sort-stepper__btn--active {
+    color: var(--label-primary);
+}
+
+.sort-stepper__divider {
+    @apply w-full h-px;
+    background-color: var(--separator);
+}

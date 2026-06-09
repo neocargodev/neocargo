@@ -1,0 +1,47 @@
+@reference "../../../../../globals.css";
+
+/* ─── Quote Footer Card ─── */
+.editor-footer {
+    background-color: var(--bg-secondary);
+    border: var(--border-glass-highlight);
+    border-radius: var(--card-radius-level-1);
+    padding: var(--card-padding-level-1);
+    box-shadow: var(--box-shadow-primary);
+    margin-top: var(--spacing-6);
+    margin-bottom: var(--spacing-6);
+}
+
+.editor-footer__title {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--label-primary);
+    margin-bottom: var(--spacing-4);
+}
+
+/* Terms area */
+.editor-footer__textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: var(--spacing-3);
+    border: 1px solid var(--separator);
+    border-radius: var(--radius-md);
+    background-color: var(--fill-primary);
+    color: var(--label-primary);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    resize: vertical;
+    transition: border-color var(--duration-fast);
+}
+
+.editor-footer__textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.editor-footer__terms-text {
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--label-secondary);
+    white-space: pre-wrap;
+}

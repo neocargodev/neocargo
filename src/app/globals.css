@@ -1,0 +1,461 @@
+@import "tailwindcss";
+
+:root {
+  /* ═══════════════════════════════════════
+     COLORES — findash-2026 (Apple HIG Structure)
+     Organizado por propósito, no por shade.
+     ═══════════════════════════════════════ */
+
+  --primary: #E21C3F;
+  --primary-600: color-mix(in srgb, var(--primary) 92%, #1e1e1e);
+  --primary-700: color-mix(in srgb, var(--primary) 84%, #1e1e1e);
+
+  /* ═══════════════════════════════════════
+     BACKGROUNDS — Jerarquía de superficies
+     ═══════════════════════════════════════ */
+  --bg-primary: #F0F0F3;
+  --bg-secondary: rgba(255, 255, 255, 0.6);
+  --bg-tertiary: #ffffff;
+
+  /* ═══════════════════════════════════════
+     LABELS — Texto (1 base + opacidades)
+     Se adaptan automáticamente a cualquier fondo.
+     ═══════════════════════════════════════ */
+  --label-primary: #111827;
+  --label-secondary: rgba(44, 54, 74, 0.7);
+  --label-tertiary: rgba(30, 30, 30, 0.30);
+
+  /* ═══════════════════════════════════════
+     SEPARATORS — Bordes y divisores
+     opaque: bordes visibles de cards/contenedores
+     non-opaque: divisores internos entre filas/listas
+     ═══════════════════════════════════════ */
+  --separator-opaque: rgba(255, 255, 255, 0.4);
+  --separator: rgba(70, 70, 79, 0.12);
+  --border-card-glass: 1px solid white;
+
+  /* ═══════════════════════════════════════
+     FILLS — Fondos de controles interactivos
+     ═══════════════════════════════════════ */
+  --fill-primary: #ededf4;
+  --fill-secondary: #6c757d1b;
+
+  /* ═══════════════════════════════════════
+     OVERLAY — Capa adaptativa
+     Light → oscurece (negro)  |  Dark → aclara (blanco)
+     ═══════════════════════════════════════ */
+  --overlay: #adb5bd28;
+  --backdrop-color: rgba(0, 0, 0, 0.4);
+  /* ═══════════════════════════════════════
+     STATE COLORS — KPIs, Badges, Trends
+     ═══════════════════════════════════════ */
+  --state-emerald-bg: #D1F4E0;
+  --state-emerald-fg: #147B44;
+  --state-blue-bg: #E5F1FF;
+  --state-blue-fg: #0066FF;
+  --state-amber-bg: #FFF6DE;
+  --state-amber-fg: #B8860B;
+  --state-violet-bg: #E7DFF6;
+  --state-violet-fg: #6D4CCF;
+  --state-rose-bg: rgba(226, 28, 63, 0.12);
+  --state-rose-fg: var(--primary-700);
+
+  --info: var(--state-blue-fg);
+  --info-soft: var(--state-blue-bg);
+  --success: var(--state-emerald-fg);
+  --success-soft: var(--state-emerald-bg);
+  --danger: var(--state-rose-fg);
+
+
+
+  /* ═══════════════════════════════════════
+     CONTROL HEIGHTS & PADDING — Global controllers
+     ═══════════════════════════════════════ */
+  --control-height-standard: 48px;
+  --card-padding-standard: 24px;
+  --card-radius-level-1: 32px;
+
+  --control-height: var(--control-height-standard);
+  --card-padding-level-1: var(--card-padding-standard);
+
+  --control-height-sm: 36px;
+  --control-px: 0.75rem;
+  --control-px-lg: 1rem;
+
+
+  --shadow-primary: 0 30px 60px -15px rgba(0, 0, 0, 0.05);
+  --shadow-secondary: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+  --shadow-secondary-hover: 0 15px 50px -10px rgba(0, 0, 0, 0.12);
+
+  --sidebar-width-collapsed: 68px;
+  --sidebar-width-expanded: 220px;
+  --sidebar-current-width: var(--sidebar-width-expanded);
+  --quote-client-logo-height: 72px;
+
+  --page-margin: 32px;
+  --page-margin-mb: var(--spacing-4);
+
+  /* ═══════════════════════════════════════
+     MOTION LANGUAGE — Spring & Smooth
+     ═══════════════════════════════════════ */
+  --spring-snappy: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring-smooth: cubic-bezier(0.22, 1.0, 0.36, 1);
+  --ease-default: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-normal: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-exit: cubic-bezier(0.4, 0.0, 1, 1);
+
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+
+  /* ═══════════════════════════════════════
+     ELEVATION SYSTEM
+     ═══════════════════════════════════════ */
+  --elevation-1: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+
+  /* ═══════════════════════════════════════
+     Z-INDEX SCALE — Centralized stacking
+     ═══════════════════════════════════════ */
+  --z-select-menu: 50;
+  --z-modal-backdrop: 1000;
+  --z-modal: 1001;
+  --z-bottom-sheet-backdrop: 1100;
+  --z-bottom-sheet: 1101;
+  --z-confirm-dialog-backdrop: 1200;
+  --z-confirm-dialog: 1201;
+  --z-toast: 1300;
+  --z-navbar: 1500;
+}
+
+[data-theme="dark"],
+.dark,
+html[data-theme="dark"] {
+  /* ═══════════════════════════════════════
+     DARK MODE — Apple HIG Structure
+     ═══════════════════════════════════════ */
+  --primary: #F03A4F;
+
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #161616;
+  --bg-tertiary: #252525;
+
+  --label-primary: #FFFFFF;
+  --label-secondary: rgba(255, 255, 255, 0.55);
+  --label-tertiary: rgba(255, 255, 255, 0.30);
+
+  --separator-opaque: rgba(255, 255, 255, 0.08);
+  --separator: rgba(255, 255, 255, 0.04);
+  --border-card-glass: 1px solid rgba(71, 71, 71, 0.1);
+
+  --fill-primary: rgba(255, 255, 255, 0.05);
+  --fill-secondary: rgba(255, 255, 255, 0.08);
+
+
+  --overlay: rgba(255, 255, 255, 0.04);
+
+  --state-emerald-bg: rgba(20, 123, 68, 0.2);
+  --state-emerald-fg: #D1F4E0;
+  --state-blue-bg: rgba(0, 102, 255, 0.2);
+  --state-blue-fg: #E5F1FF;
+  --state-amber-bg: #2B2416;
+  --state-amber-fg: #ECC06B;
+  --state-violet-bg: #221C30;
+  --state-violet-fg: #9A7BFF;
+  --state-rose-bg: rgba(240, 58, 79, 0.15);
+
+  --shadow-primary: 0 30px 60px -15px rgba(0, 0, 0, 0.12);
+  --shadow-secondary: 0 10px 40px -10px rgba(0, 0, 0, 0.18);
+  --shadow-secondary-hover: 0 15px 50px -10px rgba(0, 0, 0, 0.24);
+
+  /* Dark mode elevation override */
+  --elevation-1: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
+
+  /* ═══════════════════════════════════════
+     FONT WEIGHTS — System Typography
+     ═══════════════════════════════════════ */
+  --font-weight-regular: 400;
+  /* Textos base y descripciones largas */
+  --font-weight-medium: 500;
+  /* Subtítulos, labels, y cifras gigantes de KPIs (para aportar elegancia y solidez) */
+  --font-weight-semibold: 600;
+  /* Títulos de tarjetas, encabezados de sección y badges de estado */
+  --font-weight-bold: 700;
+  /* Énfasis crítico (ej. el '6' en 6/10), contadores finales o alertas fuertes */
+
+  /* Typographic Scale: Major Second (1.125) */
+  --text-xs: 0.79rem;
+  --text-sm: 0.889rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.266rem;
+  --text-2xl: 1.424rem;
+  --text-3xl: 1.602rem;
+  --text-4xl: 1.802rem;
+  --text-5xl: 2.027rem;
+
+  /* ═══════════════════════════════════════
+     ESPACIADO y RADIUS
+     ═══════════════════════════════════════ */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+  --spacing-24: 6rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+
+  /* ═══════════════════════════════════════
+     RADIUS SEMÁNTICOS
+     ═══════════════════════════════════════ */
+  --radius-container: 0.8125rem;
+  --radius-control: 0.8125rem;
+  --radius-btn: 999px;
+
+  /* ═══════════════════════════════════════
+     COLORES — Core Tokens (Tailwind v4)
+     ═══════════════════════════════════════ */
+  --color-primary: var(--primary);
+
+  /* Backgrounds */
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-tertiary: var(--bg-tertiary);
+
+  /* Labels (Text) */
+  --color-label-primary: var(--label-primary);
+  --color-label-secondary: var(--label-secondary);
+  --color-label-tertiary: var(--label-tertiary);
+
+  /* Separators & Borders */
+  --color-separator-opaque: var(--separator-opaque);
+  --color-separator: var(--separator);
+  --border-glass-highlight: var(--border-card-glass);
+
+  /* Fills (Controls) */
+  --color-fill-primary: var(--fill-primary);
+  --color-fill-secondary: var(--fill-secondary);
+
+  /* Overlay */
+  --color-overlay: var(--overlay);
+
+  /* ═══════════════════════════════════════
+     TRANSICIONES
+     ═══════════════════════════════════════ */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+
+  --easing-default: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --radius-card-level-1: var(--card-radius-level-1);
+
+  /* Shadows */
+  --box-shadow-primary: var(--shadow-primary);
+  --box-shadow-secondary: var(--shadow-secondary);
+  --box-shadow-secondary-hover: var(--shadow-secondary-hover);
+}
+
+
+
+
+/* Hiding scrollbars globally */
+* {
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE/Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  /* Chrome/Safari/Opera */
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--label-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[data-sidebar="collapsed"] {
+  --sidebar-current-width: var(--sidebar-width-collapsed);
+}
+
+.dashboard-shell {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-left: var(--sidebar-current-width);
+  transition: padding-left var(--duration-normal) var(--ease-default);
+}
+
+@media (max-width: 768px) {
+  .dashboard-shell {
+    padding-left: 0;
+  }
+}
+
+
+/* ═══════════════════════════════════════
+   UTILIDADES REUTILIZABLES
+   ═══════════════════════════════════════ */
+@layer utilities {
+
+
+  .px-page {
+    padding-left: var(--page-margin);
+    padding-right: var(--page-margin);
+  }
+
+  @media (max-width: 768px) {
+    .px-page {
+      padding-left: var(--page-margin-mb);
+      padding-right: var(--page-margin-mb);
+    }
+  }
+
+  button,
+  [role="button"],
+  .cursor-pointer {
+    cursor: pointer;
+  }
+
+  /* ═══════════════════════════════════════
+     BOTONES
+     ═══════════════════════════════════════ */
+
+  .btn-primary {
+    height: var(--control-height-standard);
+    padding: 0 var(--control-px-lg);
+    border-radius: var(--radius-btn);
+    font-size: var(--text-base);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: var(--primary);
+    color: white;
+    transition: all var(--duration-normal) ease-out;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--primary-600);
+  }
+
+  .btn-primary:active {
+    background-color: var(--primary-700);
+  }
+
+  /* ═══════════════════════════════════════
+     BADGES — Template base (pill)
+     ═══════════════════════════════════════ */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: var(--text-xs);
+    line-height: 1;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .badge--emerald {
+    background-color: var(--state-emerald-bg);
+    color: var(--state-emerald-fg);
+  }
+
+  .badge--blue {
+    background-color: var(--state-blue-bg);
+    color: var(--state-blue-fg);
+  }
+
+  .badge--amber {
+    background-color: var(--state-amber-bg);
+    color: var(--state-amber-fg);
+  }
+
+  .badge--violet {
+    background-color: var(--state-violet-bg);
+    color: var(--state-violet-fg);
+  }
+
+  .badge--rose {
+    background-color: var(--state-rose-bg);
+    color: var(--state-rose-fg);
+  }
+
+  .badge--neutral {
+    background-color: var(--fill-secondary);
+    color: var(--label-secondary);
+  }
+
+  .select-trigger:hover,
+  .select-trigger[data-state="open"] {
+    background-color: var(--overlay);
+    border-color: rgba(17, 17, 17, 0.12);
+    color: var(--label-primary);
+  }
+
+}
+
+/* ═══════════════════════════════════════
+    LENIS SMOOTH SCROLL
+   ═══════════════════════════════════════ */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════
+   REDUCED MOTION — WCAG 2.1 AAA
+   Respects user preference for less motion.
+   ═══════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

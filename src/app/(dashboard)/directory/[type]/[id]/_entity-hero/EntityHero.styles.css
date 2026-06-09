@@ -1,0 +1,259 @@
+@reference "../../../../../globals.css";
+
+.entity-hero {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-8);
+}
+
+
+
+
+
+.entity-hero__contact-stack {
+    display: flex;
+    flex-direction: row;
+    /* Horizontal row of bubbles below badge */
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: var(--spacing-2);
+    margin-top: var(--spacing-3);
+    pointer-events: auto;
+}
+
+/* ═══════════════════════════════════════
+   Contact Bubbles — Framer Motion handles width/padding/gap
+   ═══════════════════════════════════════ */
+.entity-hero__contact-bubble {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--control-height-sm);
+    /* More compact 36px height */
+    border-radius: var(--radius-btn);
+    background-color: var(--bg-tertiary);
+    border: var(--border-glass-highlight);
+    box-shadow: var(--shadow-secondary);
+    color: var(--label-primary);
+    cursor: pointer;
+    overflow: hidden;
+    transition: all var(--duration-fast);
+}
+
+.entity-hero__contact-bubble:hover,
+.entity-hero__contact-bubble.is-copied {
+    box-shadow: var(--box-shadow-secondary-hover);
+}
+
+/* Collapsed state: just the category icon */
+.entity-hero__contact-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Expanded state: small icon + text row */
+.entity-hero__contact-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    white-space: nowrap;
+}
+
+.entity-hero__contact-icon {
+    flex-shrink: 0;
+    color: var(--primary);
+    transition: color 300ms ease;
+}
+
+.entity-hero__contact-icon--success {
+    color: var(--success) !important;
+}
+
+.entity-hero__contact-text {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    color: var(--label-primary);
+}
+
+/* Small copy icon on the right */
+.entity-hero__contact-copy-icon {
+    flex-shrink: 0;
+    margin-left: 8px;
+    color: var(--label-tertiary);
+    transition: color 200ms ease;
+}
+
+.entity-hero__contact-bubble:hover .entity-hero__contact-copy-icon {
+    color: var(--label-secondary);
+}
+
+/* ═══════════════════════════════════════
+   Avatar wrapper — Interactive button
+   ═══════════════════════════════════════ */
+.entity-hero__avatar-wrapper {
+    @apply relative flex items-center justify-center;
+    flex-shrink: 0;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid var(--separator-opaque);
+    box-shadow: var(--shadow-sm);
+    background-color: var(--bg-secondary);
+    cursor: pointer;
+    padding: 0;
+    outline: none;
+    transition:
+        box-shadow var(--duration-normal) var(--ease-default),
+        border-color var(--duration-normal) var(--ease-default);
+}
+
+.entity-hero__avatar-wrapper:focus-visible {
+    box-shadow: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--primary);
+}
+
+.entity-hero__avatar-wrapper:hover {
+    box-shadow: var(--shadow-secondary-hover);
+}
+
+/* Drag over state */
+.entity-hero__avatar-wrapper.is-drag-over {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--primary);
+}
+
+.entity-hero__avatar-wrapper .avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+
+.entity-hero__avatar-wrapper .avatar-initials {
+    font-size: var(--text-3xl);
+}
+
+/* ═══════════════════════════════════════
+   Avatar hover overlay (camera icon)
+   ═══════════════════════════════════════ */
+.entity-hero__avatar-overlay {
+    @apply absolute inset-0 flex items-center justify-center;
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    opacity: 0;
+    border-radius: 50%;
+    transition: opacity var(--duration-fast) var(--ease-default);
+    pointer-events: none;
+}
+
+.entity-hero__avatar-wrapper:hover .entity-hero__avatar-overlay,
+.entity-hero__avatar-wrapper:focus-visible .entity-hero__avatar-overlay,
+.entity-hero__avatar-wrapper.is-drag-over .entity-hero__avatar-overlay {
+    opacity: 1;
+}
+
+/* Spinner animation */
+.entity-hero__avatar-spinner {
+    animation: avatar-spin 1s linear infinite;
+}
+
+@keyframes avatar-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Hidden file input */
+.entity-hero__file-input {
+    @apply absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ═══════════════════════════════════════
+   Profile Details Box
+   ═══════════════════════════════════════ */
+.entity-hero__details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+}
+
+
+
+.entity-hero__header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: var(--spacing-4);
+    position: relative;
+}
+
+.entity-hero__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+}
+
+.entity-hero__badge-row {
+    margin-top: 0;
+}
+
+.entity-hero__name {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--label-primary);
+    margin: 0;
+}
+
+.entity-hero__verified-badge {
+    color: var(--info);
+}
+
+/* ═══════════════════════════════════════
+   Mobile
+   ═══════════════════════════════════════ */
+@media (max-width: 768px) {
+    .entity-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-6);
+    }
+
+    .entity-hero__avatar-wrapper {
+        width: 96px;
+        height: 96px;
+    }
+
+    .entity-hero__header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-4);
+    }
+
+    .entity-hero__actions-row {
+        justify-content: flex-start;
+    }
+
+    .entity-hero__contact-bubble:hover {
+        max-width: 260px;
+    }
+}

@@ -1,0 +1,25 @@
+@reference "../../../../app/globals.css";
+
+.entity-badge {
+    @apply px-3 py-1 rounded-lg tracking-wider inline-flex justify-center items-center;
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-medium);
+    min-width: 84px;
+    text-transform: capitalize;
+}
+
+/* Badge variants based on type */
+.entity-badge.type-contacto {
+    background-color: var(--state-violet-bg);
+    color: var(--state-violet-fg);
+}
+
+.entity-badge.type-agencia {
+    background-color: var(--state-emerald-bg);
+    color: var(--state-emerald-fg);
+}
+
+.entity-badge.type-marca {
+    background-color: var(--state-blue-bg);
+    color: var(--state-blue-fg);
+}

@@ -1,0 +1,474 @@
+@reference "../../../../../globals.css";
+
+/* ─── Widget Container ─── */
+
+.tax-widget {
+    padding: var(--spacing-6);
+}
+
+.tax-widget-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+.tax-widget-header+.tax-list {
+    margin-top: var(--spacing-6);
+}
+
+.tax-base-amount {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--label-tertiary);
+    margin-top: 4px;
+}
+
+.tax-title {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--label-primary);
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+.tax-toggle {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background-color: var(--bg-tertiary);
+    box-shadow: var(--elevation-1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--label-primary);
+    transition: background-color var(--duration-fast) var(--easing-default);
+}
+
+.tax-widget-header:hover .tax-toggle {
+    background-color: var(--fill-primary);
+}
+
+/* ─── Modifier List ─── */
+
+.tax-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-5);
+}
+
+/* ─── Modifier Item Card ─── */
+
+.tax-item-card {
+    background-color: var(--bg-tertiary);
+    border-radius: 32px;
+    box-shadow: var(--box-shadow-secondary);
+    padding: var(--spacing-6);
+    border: var(--border-glass-highlight);
+    transition: all var(--duration-normal) var(--spring-snappy);
+    position: relative;
+}
+
+.tax-item-card:hover {
+    box-shadow: var(--box-shadow-secondary-hover);
+}
+
+.tax-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+}
+
+.tax-item-content {
+    flex: 1;
+}
+
+/* ─── Name Input ─── */
+
+.tax-name-input {
+    width: 100%;
+    font-size: var(--text-base);
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--label-secondary);
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0;
+    margin-bottom: var(--spacing-3);
+    resize: none;
+    overflow: hidden;
+    line-height: 1.4;
+    min-height: 24px;
+}
+
+.tax-name-input::placeholder {
+    color: var(--label-tertiary);
+}
+
+/* ─── Value Input Group ─── */
+
+.tax-input-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tax-value-wrapper {
+    display: flex;
+    align-items: baseline;
+}
+
+.tax-value-symbol {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--label-primary);
+    line-height: 1;
+}
+
+.tax-value-symbol.prefix {
+    margin-right: 4px;
+}
+
+.tax-value-symbol.suffix {
+    margin-left: 2px;
+}
+
+.tax-symbol-toggle {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    line-height: 1;
+    transition: all var(--duration-fast) var(--easing-default);
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.tax-symbol-toggle--fixed {
+    background-color: var(--state-emerald-bg);
+    color: var(--state-emerald-fg);
+}
+
+.tax-symbol-toggle--percentage {
+    background-color: var(--state-blue-bg);
+    color: var(--state-blue-fg);
+}
+
+.tax-symbol-toggle:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+}
+
+.tax-value-input {
+    font-size: var(--text-2xl);
+    line-height: 1;
+    font-weight: 700;
+    color: var(--label-primary);
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0;
+    letter-spacing: -0.02em;
+    transition: width var(--duration-normal) var(--easing-default);
+}
+
+.tax-value-wrapper.is-fixed .tax-value-input {
+    width: 130px;
+}
+
+.tax-value-wrapper.is-percentage .tax-value-input {
+    width: 60px;
+}
+
+.tax-value-input::-webkit-outer-spin-button,
+.tax-value-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.tax-value-input[type=number] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+/* ─── Equivalent Label ─── */
+
+.tax-equivalent {
+    margin-top: 16px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-label-secondary);
+    transition: color var(--duration-normal) var(--easing-default);
+}
+
+.tax-equivalent.is-fixed {
+    color: var(--state-emerald-fg);
+}
+
+.tax-equivalent.is-percentage {
+    color: var(--state-blue-fg);
+}
+
+/* ─── Item Actions ─── */
+
+.tax-item-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.tax-delete-btn {
+    margin-top: -4px;
+    margin-right: -4px;
+}
+
+.tax-steppers {
+    display: flex;
+    gap: 8px;
+}
+
+.tax-stepper-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background-color: var(--fill-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--label-primary);
+    border: none;
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-default);
+}
+
+.tax-stepper-btn:hover {
+    background-color: var(--fill-secondary);
+}
+
+/* ─── Add Button ─── */
+
+.tax-add-container {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.tax-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    width: 100%;
+}
+
+.tax-preset-chip {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 14px 6px 10px;
+    border-radius: 999px;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--label-secondary);
+    background-color: var(--fill-primary);
+    border: 1px dashed var(--separator);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--easing-default);
+    white-space: nowrap;
+}
+
+.tax-preset-chip:hover {
+    background-color: var(--fill-secondary);
+    color: var(--label-primary);
+    border-color: var(--label-tertiary);
+    transform: scale(1.03);
+}
+
+.tax-add-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background-color: #000;
+    color: #FFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: transform var(--duration-fast) var(--spring-snappy);
+}
+
+.dark .tax-add-btn {
+    background-color: #FFF;
+    color: #000;
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.15);
+}
+
+.tax-add-btn:hover {
+    transform: scale(1.05);
+}
+
+/* ─── Add Modifier Button (inline) ─── */
+
+.add-modifier-btn {
+    width: 100%;
+    margin-top: var(--spacing-4);
+    padding: var(--spacing-3) 0;
+    border-radius: 12px;
+    background-color: var(--fill-primary);
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-2);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--label-primary);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-default);
+}
+
+.add-modifier-btn:hover {
+    background-color: var(--color-overlay);
+}
+
+.add-btn-icon-modifier {
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background-color: var(--bg-tertiary);
+    box-shadow: var(--elevation-1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color var(--duration-fast) var(--ease-default);
+}
+
+.add-modifier-btn:hover .add-btn-icon-modifier {
+    background-color: var(--bg-secondary);
+}
+
+/* ─── Read-Only Mode ─── */
+
+.tax-item-card--readonly .tax-item-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.tax-readonly-layout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+}
+
+.tax-name-readonly {
+    font-size: var(--text-base);
+    color: var(--label-primary);
+    font-weight: 600;
+}
+
+.tax-readonly-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-3);
+}
+
+.tax-read-only-value {
+    font-size: var(--text-sm);
+    color: var(--label-secondary);
+    white-space: nowrap;
+}
+
+.tax-equivalent-readonly {
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--label-primary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* ─── Mobile ─── */
+
+@media (max-width: 768px) {
+    .tax-item-card {
+        padding: 24px 16px 16px 16px;
+        min-width: 0;
+    }
+
+    .tax-item-top {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: var(--spacing-4) var(--spacing-2);
+        min-width: 0;
+    }
+
+    .tax-item-content,
+    .tax-item-actions {
+        display: contents;
+    }
+
+    .tax-steppers {
+        grid-column: 2 / 3;
+        grid-row: 3;
+        min-width: 0;
+        align-self: center;
+    }
+
+    .tax-delete-btn {
+        margin: 0;
+        grid-column: 2 / 3;
+        grid-row: 1;
+        align-self: flex-start;
+    }
+
+    .tax-name-input,
+    .tax-name-readonly {
+        width: 100%;
+        font-size: var(--text-base);
+        grid-column: 1 / 2;
+        grid-row: 1;
+        padding-right: 0;
+    }
+
+    .tax-equivalent,
+    .tax-equivalent-readonly {
+        grid-column: 1 / 2;
+        grid-row: 3;
+        align-self: center;
+        margin-top: 0;
+    }
+
+    .tax-input-group {
+        flex-wrap: nowrap;
+        width: 100%;
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin-bottom: var(--spacing-2);
+    }
+
+    .tax-symbol-toggle {
+        flex-shrink: 0;
+    }
+
+    .tax-value-wrapper {
+        flex: 1;
+        flex-wrap: nowrap;
+    }
+
+    .tax-value-wrapper.is-fixed .tax-value-input {
+        width: 100%;
+    }
+}

@@ -1,0 +1,89 @@
+@reference "../../../app/globals.css";
+
+.header-container {
+    display: block;
+    position: relative;
+    @apply z-40 w-full;
+}
+
+.header-inner {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: center;
+    height: auto;
+    padding: 16px 32px;
+}
+
+.header-title {
+    @apply text-lg font-semibold truncate;
+    color: var(--label-primary);
+}
+
+.header-col-left {
+    grid-column: span 1;
+    display: flex;
+    align-items: center;
+}
+
+.header-col-title {
+    grid-column: span 1;
+    display: flex;
+    align-items: center;
+}
+
+.header-col-center {
+    grid-column: span 1;
+    display: flex;
+    align-items: center;
+}
+
+.header-col-right {
+    grid-column: span 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+/* ── Theme Toggle & Notification (used in default rightSlot) ── */
+.dashboard-theme-toggle {
+    height: var(--control-height);
+    border-radius: 999px;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    background-color: var(--color-fill-secondary);
+    border: none;
+    cursor: pointer;
+}
+
+.dashboard-notification-button {
+    width: var(--control-height);
+    height: var(--control-height);
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-tertiary);
+    border: var(--border-glass-highlight);
+    box-shadow: var(--box-shadow-secondary);
+    color: var(--label-primary);
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--easing-default);
+}
+
+.dashboard-notification-button:hover {
+    box-shadow: var(--box-shadow-secondary-hover);
+}
+
+/* Mobile specific overrides */
+@media (max-width: 768px) {
+    .header-inner {
+        padding: 12px 16px;
+        height: auto;
+        /* Keep flex for mobile if grid is too cramped, or keep grid with fewer columns */
+        display: flex;
+        justify-content: space-between;
+    }
+}

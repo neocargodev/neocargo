@@ -1,0 +1,212 @@
+.save-template-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.save-template-modal__help {
+    font-size: var(--text-xs);
+    color: var(--label-secondary);
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.save-template-modal__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+}
+
+.save-template-modal__label {
+    font-size: var(--text-xs);
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-weight: 500;
+    color: var(--label-secondary);
+}
+
+.save-template-modal__optional {
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: normal;
+    color: var(--label-tertiary);
+}
+
+.save-template-modal__icon-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px;
+    background: var(--bg-primary);
+    border-radius: var(--radius-lg);
+    border: 1px dashed var(--separator-opaque);
+}
+
+.stm-icon-option {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all var(--duration-fast) var(--spring-smooth);
+    background-color: var(--bg-primary);
+}
+
+.stm-icon-option:hover {
+    transform: scale(1.05);
+    z-index: 1;
+}
+
+.stm-icon-option.is-selected {
+    border-color: var(--option-accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--option-accent) 15%, transparent);
+}
+
+.stm-icon-option--emerald {
+    --option-accent: var(--state-emerald-fg);
+    background-color: var(--state-emerald-bg);
+    color: var(--state-emerald-fg);
+}
+
+.stm-icon-option--blue {
+    --option-accent: var(--state-blue-fg);
+    background-color: var(--state-blue-bg);
+    color: var(--state-blue-fg);
+}
+
+.stm-icon-option--violet {
+    --option-accent: var(--state-violet-fg);
+    background-color: var(--state-violet-bg);
+    color: var(--state-violet-fg);
+}
+
+.stm-icon-option--amber {
+    --option-accent: var(--state-amber-fg);
+    background-color: var(--state-amber-bg);
+    color: var(--state-amber-fg);
+}
+
+.stm-icon-option--rose {
+    --option-accent: var(--state-rose-fg);
+    background-color: var(--state-rose-bg);
+    color: var(--state-rose-fg);
+}
+
+.stm-icon-option__check {
+    position: absolute;
+    bottom: -4px;
+    right: -4px;
+    width: 16px;
+    height: 16px;
+    background: var(--option-accent);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--bg-primary);
+    animation: bounceIn 0.3s var(--spring-snappy);
+}
+
+@keyframes bounceIn {
+    0% {
+        transform: scale(0);
+    }
+
+    70% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.save-template-modal__input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--bg-primary);
+    border: 1px solid var(--separator-opaque);
+    color: var(--label-primary);
+    font-size: var(--text-base);
+    font-weight: 400;
+    outline: none;
+    transition: all var(--duration-fast);
+}
+
+.save-template-modal__input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+.save-template-modal__input::placeholder {
+    color: var(--label-tertiary);
+}
+
+.save-template-modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.stm-btn-primary,
+.stm-btn-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 20px;
+    border-radius: var(--radius-btn);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--spring-smooth);
+    outline: none;
+    border: none;
+}
+
+.stm-btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 25%, transparent);
+}
+
+.stm-btn-primary:hover:not(:disabled) {
+    background-color: var(--primary-600);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+.stm-btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+    filter: brightness(0.95);
+}
+
+.stm-btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--fill-primary);
+    color: var(--label-tertiary);
+    box-shadow: none;
+}
+
+.stm-btn-secondary {
+    background: var(--fill-primary);
+    color: var(--label-primary);
+}
+
+.stm-btn-secondary:hover {
+    background: var(--fill-secondary);
+    color: var(--label-primary);
+}
+
+.stm-btn-secondary:active {
+    transform: scale(0.98);
+}

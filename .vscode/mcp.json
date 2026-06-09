@@ -1,0 +1,24 @@
+{
+  "servers": {
+    "supabase": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp?project_ref=lvtwxuqfrgwgooustzuv",
+      "headers": {
+        "Authorization": "Bearer sbp_332933c09ecc7e6cd2d04bd4c1183b19df68822d"
+      }
+    },
+    "figma-desktop": {
+      "type": "http",
+      "url": "http://127.0.0.1:3845/mcp"
+    },
+    "Sentry": {
+      "url": "https://mcp.sentry.dev/mcp/skopos/mac-estudios",
+      "type": "http"
+    },
+    "vercel": {
+      "type": "http",
+      "url": "https://mcp.vercel.com"
+    }
+  },
+  "inputs": []
+}

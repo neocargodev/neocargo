@@ -1,0 +1,137 @@
+@reference "../../../../app/globals.css";
+
+.activity-timeline-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.activity-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-4);
+}
+
+.activity-card-header h3 {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--label-primary);
+}
+
+.activity-feed-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+}
+
+/* Event Card Design */
+.activity-event-card {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--separator-opaque);
+    border-radius: var(--radius-2xl);
+    padding: var(--spacing-5) var(--spacing-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    box-shadow: var(--box-shadow-secondary);
+    transition: all var(--duration-normal) var(--spring-snappy);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.activity-event-card:hover {
+    box-shadow: var(--box-shadow-secondary-hover);
+    transform: translateY(-2px);
+}
+
+
+
+/* Top Row (Date and Badge) */
+.aec-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-2);
+}
+
+.aec-date {
+    font-size: var(--text-xs);
+    color: var(--label-secondary);
+    font-weight: var(--font-weight-medium);
+    text-transform: none;
+    letter-spacing: 0.05em;
+}
+
+/* Main Row (Info and Amount) */
+.aec-main-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--spacing-4);
+}
+
+/* Client & Description */
+.aec-client {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.aec-client h4 {
+    font-size: var(--text-sm);
+    color: var(--label-primary);
+    font-weight: var(--font-weight-regular);
+}
+
+.aec-client p {
+    font-size: var(--text-sm);
+    color: var(--label-secondary);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Amount (Bottom Right) */
+.aec-amount {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.aec-currency {
+    font-size: var(--text-sm);
+    color: var(--label-tertiary);
+    font-weight: var(--font-weight-regular);
+}
+
+.aec-value {
+    font-size: var(--text-sm);
+    color: var(--label-primary);
+    font-weight: var(--font-weight-regular);
+    letter-spacing: -0.01em;
+}
+
+/* Skeletons */
+.aec-skeleton {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.8;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}

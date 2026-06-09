@@ -1,0 +1,102 @@
+@reference "../../../app/globals.css";
+
+.ui-stepper {
+    display: flex;
+    align-items: center;
+}
+
+.ui-stepper__prefix,
+.ui-stepper__suffix {
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+    color: var(--label-secondary);
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.ui-stepper__prefix {
+    margin-right: 4px;
+}
+
+.ui-stepper__suffix {
+    margin-left: 4px;
+}
+
+.ui-stepper__input {
+    width: 100%;
+    background: transparent;
+    outline: none;
+    font-weight: 500;
+    color: var(--label-primary);
+    /* Remove native spinners */
+    appearance: textfield;
+}
+
+.ui-stepper__input::-webkit-outer-spin-button,
+.ui-stepper__input::-webkit-inner-spin-button {
+    appearance: none;
+}
+
+.ui-stepper__input--left {
+    text-align: left;
+}
+
+.ui-stepper__input--center {
+    text-align: center;
+}
+
+.ui-stepper__input--right {
+    text-align: right;
+}
+
+/* Vertical pill with up/down buttons */
+.ui-stepper__controls {
+    display: flex;
+    flex-direction: column;
+    margin-left: 8px;
+    width: 20px;
+    height: 32px;
+    background-color: var(--bg-primary);
+    border-radius: 999px;
+    border: 1px solid var(--separator);
+    flex-shrink: 0;
+    overflow: hidden;
+    transition: all var(--duration-fast) var(--ease-normal);
+}
+
+.ui-stepper:hover .ui-stepper__controls {
+    opacity: 1;
+}
+
+
+.ui-stepper__btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 22px;
+    color: var(--label-secondary);
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 11px 0;
+    transition: background-color var(--duration-fast) var(--ease-normal),
+        color var(--duration-fast) var(--ease-normal);
+}
+
+.ui-stepper__btn:hover {
+    background-color: var(--bg-secondary);
+    color: var(--primary);
+}
+
+.ui-stepper__btn:active {
+    background-color: var(--primary);
+    color: var(--bg-secondary);
+}
+
+.ui-stepper__divider {
+    height: 1px;
+    width: 100%;
+    background-color: var(--separator-opaque);
+}

@@ -1,0 +1,77 @@
+@reference "../../../app/globals.css";
+
+.avatar-popover__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+}
+
+.avatar-popover {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 8px;
+    z-index: 1000;
+    width: 260px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-glass-highlight);
+    border-radius: 16px;
+    box-shadow: var(--box-shadow-secondary);
+    overflow: hidden;
+    animation: popover-enter 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.avatar-popover__info {
+    padding: 16px 20px;
+}
+
+.avatar-popover__company {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--label-primary);
+}
+
+.avatar-popover__email {
+    font-size: var(--text-xs);
+    color: var(--label-secondary);
+    margin-top: 2px;
+}
+
+.avatar-popover__divider {
+    height: 1px;
+    background: var(--separator);
+}
+
+.avatar-popover__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 20px;
+    font-size: var(--text-sm);
+    color: var(--label-primary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s;
+}
+
+.avatar-popover__item:hover {
+    background: var(--color-overlay);
+}
+
+.avatar-popover__item--danger {
+    color: var(--danger);
+}
+
+@keyframes popover-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

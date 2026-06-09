@@ -1,0 +1,38 @@
+@reference "../../../app/globals.css";
+
+/* Base: usa token icon-bg-2 (32×32) */
+.status-icon {
+  width: var(--control-height-sm);           /* 32px */
+  height: var(--control-height-sm);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Mapeo de colores por status — alineado con .icon-bg--* globals */
+.status-icon--draft {
+  color: var(--label-tertiary);
+  background-color: var(--separator-opaque);
+}
+
+.status-icon--sent {
+  color: var(--state-blue-fg);
+  background-color: var(--state-blue-bg);
+}
+
+.status-icon--opened {
+  color: var(--state-amber-fg);
+  background-color: var(--state-amber-bg);
+}
+
+.status-icon--accepted {
+  color: var(--state-emerald-fg);
+  background-color: var(--state-emerald-bg);
+}
+
+.status-icon--rejected {
+  color: var(--state-violet-fg);
+  background-color: var(--state-violet-bg);
+}

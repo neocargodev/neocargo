@@ -1,0 +1,415 @@
+@reference "../../../../../globals.css";
+
+.entity-detail-screen {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    background-color: var(--bg-primary);
+}
+
+.entity-detail-main {
+    min-height: 100vh;
+}
+
+.entity-detail-content-wrap {
+    min-height: 100%;
+    padding: 32px 0;
+}
+
+.entity-detail {
+    @apply flex flex-col gap-6;
+    width: 100%;
+}
+
+.entity-detail__topbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 8px;
+    margin-bottom: -8px;
+    /* Offset some of the gap to match editor look */
+}
+
+.entity-detail__topbar-actions {
+    display: flex;
+    gap: var(--spacing-3);
+    align-items: center;
+}
+
+/* Redefining styles here since they were removed from Hero */
+.entity-detail__action-btn {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 999px !important;
+    box-shadow: var(--shadow-secondary) !important;
+    transition: transform var(--duration-fast) var(--spring-snappy), background-color var(--duration-fast) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+}
+
+.entity-detail__action-btn:hover {
+    transform: translateY(-2px) scale(1.05);
+}
+
+.entity-detail__action-btn.is-edit {
+    background-color: var(--bg-tertiary) !important;
+    color: var(--label-primary) !important;
+    border: 1px solid var(--separator-opaque) !important;
+}
+
+.entity-detail__action-btn.is-delete {
+    background-color: #111 !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.entity-detail__action-btn.is-delete:hover {
+    background-color: var(--primary) !important;
+}
+
+
+@media (max-width: 768px) {
+    .entity-detail-main {
+        margin-left: 0;
+    }
+
+    .entity-detail-content-wrap {
+        padding: 16px 0;
+    }
+
+    .entity-detail {
+        padding: 0;
+    }
+}
+
+/* Navigation Back Button (kept outside hero for clear layout choice or if needed) */
+.entity-detail__back {
+    @apply flex items-center gap-2 text-sm;
+    color: var(--label-secondary);
+    transition: color var(--duration-fast);
+    width: fit-content;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: var(--spacing-4);
+}
+
+.entity-detail__back:hover {
+    color: var(--label-primary);
+}
+
+/* Mother Card Wrapper - AAA+ Split View */
+.entity-detail__overview-card {
+    background-color: var(--bg-secondary);
+    border: var(--border-glass-highlight);
+    box-shadow: var(--shadow-primary);
+    border-radius: var(--radius-card-level-1);
+    padding: var(--spacing-8);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+@media (min-width: 1024px) {
+    .entity-detail__overview-card {
+        grid-template-columns: 1fr 1fr;
+        /* 50/50 Split */
+        align-items: center;
+        /* Center-align both sides for visual balance */
+    }
+}
+
+.entity-detail__overview-identity {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Performance Section (Right Column) */
+.entity-detail__performance-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-5);
+    padding-left: var(--spacing-8);
+    border-left: 1px solid var(--separator);
+}
+
+@media (max-width: 1023px) {
+    .entity-detail__performance-section {
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid var(--separator);
+        padding-top: var(--spacing-8);
+    }
+}
+
+.entity-performance__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-1);
+}
+
+.entity-performance__title {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--label-primary);
+}
+
+/* Custom Premium Select - Staff Designer Level */
+.entity-custom-select {
+    position: relative;
+    display: inline-block;
+}
+
+.entity-custom-select__trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-2) var(--spacing-4);
+    background-color: var(--bg-tertiary);
+    border: var(--border-glass-highlight);
+    box-shadow: var(--shadow-secondary);
+    border-radius: 32px;
+    /* Requested radius */
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--label-primary);
+    cursor: pointer;
+    transition: all var(--duration-fast);
+}
+
+.entity-custom-select__trigger:hover {
+    box-shadow: var(--shadow-secondary-hover);
+    transform: translateY(-1px);
+}
+
+.entity-custom-select__chevron {
+    color: var(--label-tertiary);
+    transition: transform var(--duration-fast);
+}
+
+.entity-custom-select__chevron.is-open {
+    transform: rotate(180deg);
+}
+
+.entity-custom-select__menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 180px;
+    background-color: var(--bg-tertiary);
+    border: var(--border-glass-highlight);
+    box-shadow: var(--shadow-primary);
+    border-radius: 20px;
+    padding: var(--spacing-2);
+    z-index: var(--z-select-menu);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.entity-custom-select__option {
+    width: 100%;
+    text-align: left;
+    padding: var(--spacing-2) var(--spacing-4);
+    border-radius: 12px;
+    font-size: var(--text-sm);
+    color: var(--label-secondary);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all var(--duration-fast);
+}
+
+.entity-custom-select__option:hover {
+    background-color: var(--overlay);
+    color: var(--label-primary);
+}
+
+.entity-custom-select__option[data-selected="true"] {
+    background-color: var(--fill-primary);
+    color: var(--label-primary);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Metrics Grid - Compact & Architectural */
+.entity-detail__metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-3);
+}
+
+.entity-metric-card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-4);
+    border-radius: 16px;
+    /* Reduced for professional look */
+    background-color: var(--bg-tertiary);
+    border: var(--border-glass-highlight);
+    box-shadow: var(--shadow-secondary);
+    transition: all var(--duration-fast);
+}
+
+.entity-metric-card:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-secondary-hover);
+}
+
+.entity-metric-card__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--spacing-2);
+}
+
+.entity-metric-card__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.entity-metric-card__label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    font-weight: var(--font-weight-bold);
+    color: var(--label-secondary);
+}
+
+.entity-metric-card__value {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
+    color: var(--label-primary);
+    line-height: 1.1;
+}
+
+.entity-metric-card__icon-wrap {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.entity-metric-card__icon-wrap--emerald {
+    background-color: var(--state-emerald-bg);
+    color: var(--state-emerald-fg);
+}
+
+.entity-metric-card__icon-wrap--blue {
+    background-color: var(--state-blue-bg);
+    color: var(--state-blue-fg);
+}
+
+.entity-metric-card__icon-wrap--amber {
+    background-color: var(--state-amber-bg);
+    color: var(--state-amber-fg);
+}
+
+.entity-metric-card__icon-wrap--violet {
+    background-color: var(--state-violet-bg);
+    color: var(--state-violet-fg);
+}
+
+/* Sections */
+.entity-detail__section {
+    @apply flex flex-col gap-3;
+}
+
+.entity-detail__section-header {
+    @apply flex items-center justify-between;
+}
+
+.entity-detail__section-title {
+    @apply text-base font-semibold;
+    color: var(--label-primary);
+}
+
+.entity-detail__new-quote-btn {
+    @apply flex items-center gap-1 text-sm font-medium px-4 py-1.5 rounded-lg;
+    color: var(--primary);
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    transition: background-color var(--duration-fast);
+}
+
+.entity-detail__new-quote-btn:hover {
+    background-color: var(--overlay);
+}
+
+/* Related entities chips */
+.entity-detail__related-list {
+    @apply flex flex-wrap gap-2;
+}
+
+.entity-detail__related-chip {
+    @apply flex items-center gap-1.5 text-sm px-4 py-1 rounded-full;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--separator);
+    color: var(--label-secondary);
+    cursor: pointer;
+    transition: background-color var(--duration-fast);
+}
+
+.entity-detail__related-chip:hover {
+    background-color: var(--overlay);
+}
+
+.entity-detail__quotes-list {
+    @apply flex flex-col;
+    background-color: var(--bg-secondary);
+    border: var(--border-glass-highlight);
+    border-radius: var(--radius-card-level-1);
+    box-shadow: var(--box-shadow-primary);
+    backdrop-filter: blur(50px);
+    -webkit-backdrop-filter: blur(50px);
+    overflow: hidden;
+}
+
+.entity-detail__quote-row {
+    @apply flex items-center justify-between px-4 py-3 cursor-pointer;
+    transition: background-color var(--duration-fast);
+    border-bottom: 1px solid var(--separator);
+}
+
+.entity-detail__quote-row:last-child {
+    border-bottom: none;
+}
+
+.entity-detail__quote-row:hover {
+    background-color: var(--overlay);
+}
+
+.entity-detail__quote-info {
+    @apply flex flex-col gap-0.5;
+}
+
+.entity-detail__quote-number {
+    @apply text-xs font-medium;
+    color: var(--label-tertiary);
+}
+
+.entity-detail__quote-name {
+    @apply text-sm font-medium;
+    color: var(--label-primary);
+}
+
+.entity-detail__quote-meta {
+    @apply flex items-center gap-3;
+}
+
+.entity-detail__quote-amount {
+    @apply text-sm font-semibold;
+    color: var(--label-primary);
+}
