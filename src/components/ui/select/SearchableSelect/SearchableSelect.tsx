@@ -53,8 +53,6 @@ export function SearchableSelect({
         setSearchQuery('');
         setIsOpen(false);
         await onCreateNew(name);
-        // Also select the newly created value so it shows in the input
-        onChange(name, name);
     };
 
     return (

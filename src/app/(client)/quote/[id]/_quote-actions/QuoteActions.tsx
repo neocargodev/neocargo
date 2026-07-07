@@ -269,19 +269,6 @@ export const QuoteActions = ({
                                         </p>
                                     </>
                                 )}
-
-                                <div className="cq-decision__divider" />
-
-                                <button
-                                    type="button"
-                                    className="cq-btn cq-btn--ghost"
-                                    onClick={() => window.location.href = `mailto:info@macestudios.com?subject=Solicitud de ajuste – Cotización&body=Hola, me gustaría solicitar un ajuste en mi cotización.`}
-                                >
-                                    Solicitar Ajuste
-                                </button>
-                                <p className="cq-decision__adjust-hint">
-                                    ¿Cambio de planes? No hay problema. Cuéntanos qué necesitas ajustar y actualizaremos la propuesta de inmediato.
-                                </p>
                             </SpotlightCard>
                         </motion.div>
                     ) : (
