@@ -50,8 +50,8 @@ export const QuoteHeader = ({
     };
 
     const logisticsItems = [
-        shippingDate && { label: 'F. Envío', value: formatDate(shippingDate), color: '#3b82f6' },
-        deliveryDate && { label: 'F. Entrega', value: formatDate(deliveryDate), color: '#3b82f6' },
+        shippingDate && { label: 'Fecha de Envío', value: formatDate(shippingDate), color: '#3b82f6' },
+        deliveryDate && { label: 'Fecha de Entrega', value: formatDate(deliveryDate), color: '#3b82f6' },
         (shippingAddress?.details || shippingAddress?.municipality) && {
             label: 'Lugar de Entrega',
             value: formatAddress(shippingAddress),
