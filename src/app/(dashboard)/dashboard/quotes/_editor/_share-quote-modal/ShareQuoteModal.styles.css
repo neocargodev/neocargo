@@ -98,3 +98,32 @@
     background: var(--bg-tertiary);
     border-color: var(--border-glass-highlight);
 }
+
+.share-quote-modal__link-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    background: var(--fill-primary);
+    padding: var(--spacing-3) var(--spacing-4);
+    border-radius: var(--radius-control);
+    border: 1px solid var(--separator);
+}
+
+.share-quote-modal__link-label {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--label-secondary);
+}
+
+.share-quote-modal__link {
+    font-size: var(--text-sm);
+    color: var(--primary);
+    word-break: break-all;
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-default);
+}
+
+.share-quote-modal__link:hover {
+    text-decoration: underline;
+    color: var(--primary-600);
+}

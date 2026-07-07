@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-    title: 'Cotización - Mac EstudiOS',
+    title: 'Cotización - Neo Cargo',
     description: 'Vista de cotización para el cliente',
 };
 
@@ -11,7 +11,7 @@ export default function ClientLayout({
     children: React.ReactNode;
 }) {
     return (
-        <div data-theme="dark">
+        <div>
             {children}
         </div>
     );

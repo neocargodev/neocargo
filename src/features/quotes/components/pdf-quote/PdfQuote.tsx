@@ -1,5 +1,5 @@
 import React from 'react';
-import { Document, Page, Text, View, Image, Font } from '@react-pdf/renderer';
+import { Document, Page, Text, View, Image } from '@react-pdf/renderer';
 import { formatCurrency } from '@/lib/utils/formatCurrency';
 import { calculateExtrasTotal, calculateTaxAmount, calculateTaxSummary, isAgencyCommissionTax } from '@/lib/utils/financials';
 
@@ -15,11 +15,6 @@ const getUnitLabel = (qty: number, unit?: string): string => {
     if (!opt) return '';
     return qty === 1 ? opt.label : opt.labelPlural;
 };
-
-Font.register({
-    family: 'Inter-Black',
-    src: '/fonts/Inter/static/Inter_28pt-Black.ttf',
-});
 
 export const PdfQuote = ({ quote, qrBase64, showAgencyCommission = false }: PdfQuoteProps) => {
     const sections = quote.data?.sections || [];
@@ -46,118 +41,150 @@ export const PdfQuote = ({ quote, qrBase64, showAgencyCommission = false }: PdfQ
         year: 'numeric'
     });
 
+    const logoPath = quote.company_info?.logoUrl || '/images/neo-cargo-logo.png';
+
     return (
         <Document>
             <Page size="LETTER" style={styles.page}>
 
-                {/* ── Header (first page only): Logo + 3-Column Info Grid + line ── */}
+                {/* ── Cabecera Corporativa: Logo (Izquierda) + Detalles de Cotización (Derecha) ── */}
                 <View style={styles.fixedHeader}>
-                    <View style={styles.mainLogoWrapper}>
-                        <Text style={[styles.mainLogoText, { fontFamily: 'Inter-Black' }]}>[MAC ESTUDIOS]</Text>
-                    </View>
-                    <View style={styles.topGrid}>
-                        {/* Col 1: Cliente */}
-                        <View style={styles.topGridCol1}>
-                            <Text style={styles.textMediumXs}>{(quote.brand_name || 'N/A').toUpperCase()}</Text>
-                        </View>
-                        {/* Col 2: Agencia + Contacto */}
-                        <View style={styles.topGridCol2}>
-                            {quote.agency_name && (
-                                <Text style={styles.textMediumXs}>Agencia: {quote.agency_name.toUpperCase()}</Text>
-                            )}
-                            {quote.contact_name && (
-                                <Text style={styles.textMediumXs}>Contacto: {quote.contact_name.toUpperCase()}</Text>
-                            )}
-                        </View>
-                        {/* Col 3: COT# + Fecha */}
-                        <View style={styles.topGridCol3}>
-                            <Text style={[styles.textMediumXs, styles.textRed]}>{quote.quote_number.toUpperCase()}</Text>
-                            <Text style={styles.textMediumXs}>{formattedDate.toUpperCase()}</Text>
+                    <View style={styles.headerRow}>
+                        {logoPath ? (
+                            <Image src={logoPath} style={styles.logoImg} />
+                        ) : (
+                            <Text style={styles.companyNamePlaceholder}>{quote.company_info?.name || 'NEOCARGO'}</Text>
+                        )}
+                        <View style={styles.headerInfo}>
+                            <Text style={styles.quoteTitle}>Cotización</Text>
+                            <Text style={styles.quoteNumber}>{quote.quote_number.toUpperCase()}</Text>
+                            <Text style={styles.quoteDate}>{formattedDate.toUpperCase()}</Text>
                         </View>
                     </View>
                 </View>
 
                 <View style={{ flexGrow: 1 }}>
 
-                    {/* ── Project Title & Description ── */}
+                    {/* ── Bloque de Proyecto ── */}
                     <View style={styles.projectBlock}>
+                        <Text style={styles.projectLabel}>Proyecto</Text>
                         <Text style={styles.projectTitle}>{(quote.project_name || 'PROYECTO').toUpperCase()}</Text>
                         {projectDescription && (
                             <Text style={styles.projectDesc}>{projectDescription}</Text>
                         )}
                     </View>
 
-                    {/* ── Line Items ── */}
+                    {/* ── Datos de Emisor y Cliente ── */}
+                    <View style={styles.detailsRow}>
+                        {/* Columna 1: Cliente (Cotizado a) */}
+                        <View style={styles.detailsCol}>
+                            <Text style={styles.detailsHeading}>Cotizado a:</Text>
+                            <Text style={styles.detailsTextBrand}>{(quote.brand_name || 'N/A').toUpperCase()}</Text>
+                            {quote.agency_name && (
+                                <Text style={styles.detailsText}>Agencia: {quote.agency_name.toUpperCase()}</Text>
+                            )}
+							{quote.contact_name && (
+                                <Text style={styles.detailsText}>Contacto: {quote.contact_name.toUpperCase()}</Text>
+                            )}
+                        </View>
+
+                        {/* Columna 2: Emisor (Emitido por) */}
+                        <View style={styles.detailsCol}>
+                            <Text style={styles.detailsHeading}>Emitido por:</Text>
+                            <Text style={styles.detailsTextCompanyName}>{(quote.company_info?.name || 'NEOCARGO').toUpperCase()}</Text>
+                            {quote.company_info?.address && (
+                                <Text style={styles.detailsText}>{quote.company_info.address.toUpperCase()}</Text>
+                            )}
+                            {quote.company_info?.phone && (
+                                <Text style={styles.detailsText}>Teléfono: {quote.company_info.phone}</Text>
+                            )}
+                            {quote.company_info?.email && (
+                                <Text style={styles.detailsText}>Correo: {quote.company_info.email.toLowerCase()}</Text>
+                            )}
+                        </View>
+                    </View>
+
+                    {/* ── Tabla de Items ── */}
                     <View style={styles.itemsWrapper}>
+                        {/* Cabecera de la Tabla */}
+                        {!isClientCommissionView && (
+                            <View style={styles.tableHeader}>
+                                <Text style={[styles.tableHeaderCol, styles.colDesc]}>Descripción</Text>
+                                <Text style={[styles.tableHeaderCol, styles.colQty]}>Cant.</Text>
+                                <Text style={[styles.tableHeaderCol, styles.colPrice]}>Precio</Text>
+                                <Text style={[styles.tableHeaderCol, styles.colTotal]}>Total</Text>
+                            </View>
+                        )}
+
                         {sections.map((section, sIdx) => {
                             const isGlobal = section.mode === 'global';
                             return (
-                            <View wrap={false} key={sIdx}>
-                                <Text style={[styles.sectionTitle, sIdx === 0 ? { marginTop: 0 } : {}]}>[{section.name.toUpperCase()}]</Text>
-                                {isClientCommissionView ? (
-                                    section.items.map((item, iIdx) => (
-                                        <View style={iIdx === section.items.length - 1 ? styles.itemRowLast : styles.itemRow} key={iIdx}>
-                                            <View style={styles.colDescOnly}>
-                                                <Text style={styles.itemName}>{item.name}</Text>
-                                            </View>
-                                        </View>
-                                    ))
-                                ) : isGlobal ? (
-                                    <>
-                                        {section.items.map((item, iIdx) => (
+                                <View wrap={false} key={sIdx}>
+                                    <View style={styles.sectionHeader}>
+                                        <Text style={styles.sectionTitleText}>{section.name.toUpperCase()}</Text>
+                                    </View>
+
+                                    {isClientCommissionView ? (
+                                        section.items.map((item, iIdx) => (
                                             <View style={iIdx === section.items.length - 1 ? styles.itemRowLast : styles.itemRow} key={iIdx}>
-                                                <View style={styles.colDesc}>
+                                                <View style={styles.colDescOnly}>
                                                     <Text style={styles.itemName}>{item.name}</Text>
                                                 </View>
                                             </View>
-                                        ))}
-                                        <View style={styles.itemRowLast}>
-                                            <View style={{ flex: 8 }} />
-                                            <Text style={[styles.itemVal, styles.colTotal]}>{formatCurrency(section.globalPrice, cur)}</Text>
-                                        </View>
-                                    </>
-                                ) : (
-                                    section.items.map((item, iIdx) => {
-                                        const isLast = iIdx === section.items.length - 1;
-                                        return (
-                                            <View style={isLast ? styles.itemRowLast : styles.itemRow} key={iIdx}>
-                                                <View style={styles.colDesc}>
-                                                    <Text style={styles.itemName}>{item.name}</Text>
+                                        ))
+                                    ) : isGlobal ? (
+                                        <>
+                                            {section.items.map((item, iIdx) => (
+                                                <View style={iIdx === section.items.length - 1 ? styles.itemRowLast : styles.itemRow} key={iIdx}>
+                                                    <View style={styles.colDesc}>
+                                                        <Text style={styles.itemName}>{item.name}</Text>
+                                                    </View>
                                                 </View>
-                                                <Text style={[styles.itemVal, styles.colQty]}>
-                                                    {item.qty} {getUnitLabel(item.qty, item.unit)}
-                                                </Text>
-                                                <Text style={[styles.itemVal, styles.colPrice]}>{formatCurrency(item.price, cur)}</Text>
-                                                <Text style={[styles.itemVal, styles.colTotal]}>{formatCurrency(item.qty * item.price, cur)}</Text>
+                                            ))}
+                                            <View style={styles.itemRowLast}>
+                                                <View style={{ flex: 8 }} />
+                                                <Text style={[styles.itemVal, styles.colTotal]}>{formatCurrency(section.globalPrice, cur)}</Text>
                                             </View>
-                                        );
-                                    })
-                                )}
-                            </View>
+                                        </>
+                                    ) : (
+                                        section.items.map((item, iIdx) => {
+                                            const isLast = iIdx === section.items.length - 1;
+                                            return (
+                                                <View style={isLast ? styles.itemRowLast : styles.itemRow} key={iIdx}>
+                                                    <View style={styles.colDesc}>
+                                                        <Text style={styles.itemName}>{item.name}</Text>
+                                                    </View>
+                                                    <Text style={[styles.itemVal, styles.colQty]}>
+                                                        {item.qty} {getUnitLabel(item.qty, item.unit)}
+                                                    </Text>
+                                                    <Text style={[styles.itemVal, styles.colPrice]}>{formatCurrency(item.price, cur)}</Text>
+                                                    <Text style={[styles.itemVal, styles.colTotal]}>{formatCurrency(item.qty * item.price, cur)}</Text>
+                                                </View>
+                                            );
+                                        })
+                                    )}
+                                </View>
                             );
                         })}
                     </View>
 
-                    {/* ── Bottom Section (pushed down) ── */}
+                    {/* ── Totales y Código QR ── */}
                     <View style={styles.bottomWrapper}>
-
-                        {/* Totals + QR row */}
                         <View style={styles.totalsQrRow}>
 
-                            {/* QR Column (left) */}
+                            {/* QR (Izquierda) */}
                             <View style={styles.qrCol}>
                                 {qrBase64 ? (
                                     <View style={styles.qrBox}>
-                                        {/* eslint-disable-next-line jsx-a11y/alt-text */}
                                         <Image src={qrBase64} style={styles.qrImg} />
                                     </View>
                                 ) : (
-                                    <View style={{ width: 120, height: 120, marginBottom: 4 }} />
+                                    <View style={{ width: 80, height: 80, marginBottom: 4 }} />
                                 )}
                                 <Text style={styles.qrLabel}>Cotización en línea</Text>
                             </View>
 
-                            {/* Totals Column (right) */}
+                            {/* Totales (Derecha) */}
                             <View style={styles.totalsBox}>
                                 <View style={styles.totalLine}>
                                     <Text style={styles.totalLabel}>Subtotal:</Text>
@@ -184,7 +211,7 @@ export const PdfQuote = ({ quote, qrBase64, showAgencyCommission = false }: PdfQ
                                     );
                                 })}
 
-                                 {hasAgencyCommission && showAgencyCommission && (
+                                {hasAgencyCommission && showAgencyCommission && (
                                     <View style={styles.totalLineBase}>
                                         <Text style={styles.totalLabel}>Base imponible:</Text>
                                         <Text style={styles.totalValRed}>{formatCurrency(taxableBase, cur)}</Text>
@@ -209,11 +236,13 @@ export const PdfQuote = ({ quote, qrBase64, showAgencyCommission = false }: PdfQ
                         </View>
                     </View>
 
-                    {/* Terms Block — pushed to bottom of page */}
+                    {/* Términos y Condiciones */}
                     <View style={styles.termsWrapper} wrap={false}>
-                        <Text style={styles.termsHeading}>Términos & Condiciones:</Text>
+                        <Text style={styles.termsHeading}>Términos y Condiciones:</Text>
                         {quote.data?.terms ? (
-                            <Text style={styles.termsText}>{quote.data.terms}</Text>
+                            quote.data.terms.split(/\r?\n/).map((line, idx) => (
+                                <Text key={idx} style={styles.termsText}>{line}</Text>
+                            ))
                         ) : (
                             <>
                                 <Text style={styles.termsText}>1. Este presupuesto tiene una validez de 15 días.</Text>
@@ -224,19 +253,26 @@ export const PdfQuote = ({ quote, qrBase64, showAgencyCommission = false }: PdfQ
                     </View>
                 </View>
 
-                {/* Footer (fixed at bottom of every page) */}
+                {/* Pie de Página (Fijo al final de cada página) */}
                 <View style={styles.footerGrid} fixed>
                     <View style={styles.footerColLeft}>
-                        <Text style={styles.footerText}>Mac Estudios S.A.</Text>
-                        <Text style={styles.footerTextLight}>2a Calle 15-45 zona 13, GTM</Text>
+                        <Text style={styles.footerText}>{quote.company_info?.name || 'NEOCARGO'}</Text>
+                        {quote.company_info?.address && (
+                            <Text style={styles.footerTextLight}>{quote.company_info.address.toUpperCase()}</Text>
+                        )}
                     </View>
                     <View style={styles.footerColCenter}>
-                        <Text style={styles.footerText}>+502 2339 1617</Text>
-                        <Text style={styles.footerTextLight}>gerencia@macestudios.com</Text>
+                        {quote.company_info?.phone && (
+                            <Text style={styles.footerText}>T: {quote.company_info.phone}</Text>
+                        )}
+                        {quote.company_info?.email && (
+                            <Text style={styles.footerTextLight}>E: {quote.company_info.email.toLowerCase()}</Text>
+                        )}
                     </View>
                     <View style={styles.footerColRight}>
-                        {/* eslint-disable-next-line jsx-a11y/alt-text */}
-                        <Image src="/images/mac-estudios-logo.png" style={{ width: 28, height: 28, objectFit: 'contain' }} />
+                        {logoPath ? (
+                            <Image src={logoPath} style={{ width: 44, height: 18, objectFit: 'contain' }} />
+                        ) : null}
                     </View>
                 </View>
 

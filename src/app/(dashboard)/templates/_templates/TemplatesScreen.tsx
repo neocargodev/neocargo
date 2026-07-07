@@ -16,6 +16,7 @@ import {
 import { EmptyState } from '@/components/ui/empty-state/EmptyState';
 import { showToast } from '@/components/ui/toast/Toast';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog/ConfirmDialog';
+import { Card } from '@/components/ui/card/Card';
 import { SearchBar } from '@/components/ui/input/SearchBar/SearchBar';
 import { AddQuoteButton } from '@/components/ui/button/AddQuoteButton/AddQuoteButton';
 import { useTemplatesScreen } from './TemplatesScreen.logic';
@@ -147,25 +148,29 @@ export function TemplatesScreen() {
                     </div>
 
                     {templates.length === 0 ? (
-                        <EmptyState
-                            icon={Play}
-                            title={searchQuery ? "Sin resultados" : "Sin templates"}
-                            description={searchQuery ? "No hay templates que coincidan con tu búsqueda." : "Crea tu primer template para agilizar la creación de cotizaciones."}
-                            actionLabel={searchQuery ? "Ver todos" : "Crear template"}
-                            onAction={() => searchQuery ? setSearchQuery('') : router.push('/templates/new')}
-                        />
+                        <Card className="templates-list-container">
+                            <EmptyState
+                                icon={Play}
+                                title={searchQuery ? "Sin resultados" : "Sin templates"}
+                                description={searchQuery ? "No hay templates que coincidan con tu búsqueda." : "Crea tu primer template para agilizar la creación de cotizaciones."}
+                                actionLabel={searchQuery ? "Ver todos" : "Crear template"}
+                                onAction={() => searchQuery ? setSearchQuery('') : router.push('/templates/new')}
+                            />
+                        </Card>
                     ) : (
-                        <div className="templates-grid">
-                            {templates.map((t) => (
-                                <TemplateCard
-                                    key={t.id}
-                                    template={t}
-                                    onEdit={startEdit}
-                                    onDelete={(id) => setDeleteId(id)}
-                                    onUse={handleUse}
-                                />
-                            ))}
-                        </div>
+                        <Card className="templates-list-container">
+                            <div className="templates-grid">
+                                {templates.map((t) => (
+                                    <TemplateCard
+                                        key={t.id}
+                                        template={t}
+                                        onEdit={startEdit}
+                                        onDelete={(id) => setDeleteId(id)}
+                                        onUse={handleUse}
+                                    />
+                                ))}
+                            </div>
+                        </Card>
                     )}
                 </section>
             </main>

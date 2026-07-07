@@ -1,18 +1,18 @@
 'use client';
 
+import React from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
-import { Lock, Eye, EyeOff, FileText } from 'lucide-react';
-import Lottie from 'lottie-react';
-import logoAnimation from '../../../../../../public/videos/mac-estudios-logo.json';
-import { GlassPanel } from '@/components/ui/glass-panel/GlassPanel';
+import { Eye, EyeOff, ShieldCheck, Phone, Mail, MapPin } from 'lucide-react';
+
 import { useAccessGate } from './AccessGate.logic';
 import {
-    brandEnter, formPanelEnter, iconEnter, titleEnter, descEnter, formEnter,
+    brandEnter, formPanelEnter, titleEnter, formEnter,
 } from './AccessGate.animations';
 import type { AccessGateProps } from './AccessGate.types';
 import './AccessGate.styles.css';
 
-export const AccessGate = ({ onVerify, isLoading, error, requiresPassword = true }: AccessGateProps) => {
+export const AccessGate = ({ onVerify, isLoading, error, requiresPassword = true, companyInfo }: AccessGateProps) => {
     const { code, setCode, showCode, toggleShowCode, inputRef, handleSubmit } = useAccessGate();
 
     const handlePasswordlessSubmit = (e: React.FormEvent) => {
@@ -21,123 +21,166 @@ export const AccessGate = ({ onVerify, isLoading, error, requiresPassword = true
     };
 
     return (
-        <div className="cq-root">
+        <div className="login-root">
+            {/* White Navbar */}
+            <header className="login-navbar">
+                <div className="login-navbar__container">
+                    <Image
+                        src="/images/neo-cargo-logo.svg"
+                        alt="Neo Cargo"
+                        width={180}
+                        height={40}
+                        className="login-navbar__logo"
+                        priority
+                    />
+                </div>
+            </header>
+
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="cq-gate"
+                className="login-gate"
             >
-                {/* ── Background Video ── */}
-                <div className="cq-gate__video-wrap">
-                    <video
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        preload="none"
-                        className="cq-gate__video-bg"
-                    >
-                        <source src="/videos/abstract-background-of-smoke-moving-around-in-dark-2026-01-28-04-07-03-utc.mp4" type="video/mp4" />
-                    </video>
-                    <div className="cq-gate__video-overlay" />
-                </div>
+                {/* ── Left Panel: Brand Text & Image ── */}
+                <motion.div className="login-gate__brand" {...brandEnter}>
+                    <div className="login-gate__brand-content">
+                        <div className="login-gate__brand-text-wrap">
+                            <h2 className="login-gate__brand-title">
+                                TRANSPORTAMOS TU CARGA <br />
+                                <span className="login-gate__brand-title--highlight">CUIDAMOS TU CONFIANZA</span>
+                            </h2>
+                            <div className="login-gate__brand-badge">
+                                <ShieldCheck size={18} className="login-gate__brand-badge-icon" />
+                                <span className="login-gate__brand-badge-text">Tu carga segura es nuestro compromiso</span>
+                            </div>
+                        </div>
 
-                {/* ── Left Panel: Brand / Lottie ── */}
-                <motion.div
-                    className="cq-gate__brand"
-                    {...brandEnter}
-                >
-                    <div className="cq-gate__lottie-wrap">
-                        <Lottie
-                            animationData={logoAnimation}
-                            loop={true}
-                            className="cq-gate__lottie"
-                        />
+                        <div className="login-gate__image-container">
+                            <Image
+                                src="/images/login_image.png"
+                                alt="Neo Cargo Trucks"
+                                width={550}
+                                height={320}
+                                className="login-gate__brand-image"
+                                priority
+                            />
+                        </div>
                     </div>
                 </motion.div>
 
                 {/* ── Right Panel: Login Form ── */}
-                <motion.div
-                    className="cq-gate__form-panel"
-                    {...formPanelEnter}
-                >
-                    <GlassPanel className="cq-gate__card">
-                        <motion.div {...iconEnter} className="cq-gate__icon">
-                            {requiresPassword
-                                ? <Lock size={24} strokeWidth={1.5} />
-                                : <FileText size={24} strokeWidth={1.5} />
-                            }
+                <motion.div className="login-gate__form-panel" {...formPanelEnter} data-theme="light">
+                    <div className="login-gate__card">
+                        <motion.div {...titleEnter} className="login-gate__card-header">
+                            <ShieldCheck size={32} className="login-gate__card-header-icon" />
+                            <h1 className="login-gate__card-title">
+                                Acceso <span className="text-primary">Seguro</span>
+                            </h1>
                         </motion.div>
-
-                        <motion.h1 {...titleEnter} className="cq-gate__title">
-                            {requiresPassword ? 'Acceso seguro' : 'Tu cotización está lista'}
-                        </motion.h1>
-
-                        <motion.p {...descEnter} className="cq-gate__desc">
-                            {requiresPassword
-                                ? 'Ingresa tu código para ver los detalles de la cotización.'
-                                : 'Haz clic para ver los detalles de tu propuesta.'
-                            }
-                        </motion.p>
 
                         <motion.form
                             {...formEnter}
                             onSubmit={requiresPassword ? (e) => handleSubmit(e, onVerify) : handlePasswordlessSubmit}
-                            className="cq-gate__form"
+                            className="login-gate__form"
                         >
-                            {requiresPassword && (
-                                <div className={`cq-gate__input-wrap ${error ? 'cq-gate__input-wrap--error' : ''}`}>
-                                    <input
-                                        ref={inputRef}
-                                        type={showCode ? 'text' : 'password'}
-                                        className="cq-gate__input"
-                                        placeholder="Ingresa el código"
-                                        value={code}
-                                        onChange={(e) => setCode(e.target.value)}
-                                        maxLength={8}
-                                        spellCheck={false}
-                                        autoComplete="off"
-                                        disabled={isLoading}
-                                    />
-                                    <button
-                                        type="button"
-                                        className="cq-gate__toggle"
-                                        onClick={toggleShowCode}
-                                        tabIndex={-1}
-                                    >
-                                        {showCode ? <EyeOff size={18} strokeWidth={1.5} /> : <Eye size={18} strokeWidth={1.5} />}
-                                    </button>
-                                </div>
+                            {requiresPassword ? (
+                                <>
+                                    <p className="login-gate__desc-text">
+                                        Ingresa tu código para ver los detalles de la cotización.
+                                    </p>
+                                    {/* Code Input */}
+                                    <div className="login-gate__input-wrap">
+                                        <input
+                                            ref={inputRef}
+                                            type={showCode ? 'text' : 'password'}
+                                            placeholder="Ingresa el código"
+                                            className="login-gate__input"
+                                            value={code}
+                                            onChange={(e) => setCode(e.target.value)}
+                                            maxLength={8}
+                                            spellCheck={false}
+                                            autoComplete="off"
+                                            disabled={isLoading}
+                                        />
+                                        <button
+                                            type="button"
+                                            className="login-gate__toggle"
+                                            onClick={toggleShowCode}
+                                            tabIndex={-1}
+                                            aria-label={showCode ? 'Ocultar código' : 'Mostrar código'}
+                                        >
+                                            {showCode
+                                                ? <EyeOff size={18} strokeWidth={1.5} />
+                                                : <Eye size={18} strokeWidth={1.5} />}
+                                        </button>
+                                    </div>
+                                </>
+                            ) : (
+                                <p className="login-gate__desc-text">
+                                    Haz clic para ver los detalles de tu propuesta.
+                                </p>
                             )}
+
+                            {/* Error */}
                             <AnimatePresence>
                                 {error && (
                                     <motion.p
                                         initial={{ opacity: 0, height: 0, marginTop: 0 }}
                                         animate={{ opacity: 1, height: 'auto', marginTop: 16 }}
                                         exit={{ opacity: 0, height: 0, marginTop: 0 }}
-                                        className="cq-gate__error"
+                                        className="login-gate__error"
                                     >
                                         {error}
                                     </motion.p>
                                 )}
                             </AnimatePresence>
-                            <button
-                                type="submit"
-                                className="cq-gate__submit"
-                                disabled={isLoading || (requiresPassword && !code.trim())}
-                            >
-                                <span className="cq-gate__submit-text">
-                                    {isLoading
-                                        ? (requiresPassword ? 'Verificando...' : 'Cargando...')
-                                        : (requiresPassword ? 'Desbloquear cotización' : 'Ver Cotización')
-                                    }
-                                </span>
-                                <div className="cq-gate__submit-bg" />
-                            </button>
+
+                            {/* Submit */}
+                            <div className="login-gate__actions">
+                                <button
+                                    type="submit"
+                                    className="login-gate__submit"
+                                    disabled={isLoading || (requiresPassword && !code.trim())}
+                                >
+                                    <span className="login-gate__submit-text">
+                                        {isLoading
+                                            ? (requiresPassword ? 'Verificando...' : 'Cargando...')
+                                            : (requiresPassword ? 'Desbloquear cotización' : 'Ver Cotización')
+                                        }
+                                    </span>
+                                    <div className="login-gate__submit-bg" />
+                                </button>
+                            </div>
                         </motion.form>
-                    </GlassPanel>
+                    </div>
                 </motion.div>
             </motion.div>
+
+            {/* Blue Footer */}
+            {companyInfo && (companyInfo.phone?.trim() || companyInfo.email?.trim() || companyInfo.address?.trim()) ? (
+                <footer className="login-footer">
+                    <div className="login-footer__container">
+                        {companyInfo.phone?.trim() && (
+                            <div className="login-footer__item">
+                                <Phone size={18} className="login-footer__icon" />
+                                <span className="login-footer__text">{companyInfo.phone.trim()}</span>
+                            </div>
+                        )}
+                        {companyInfo.email?.trim() && (
+                            <div className="login-footer__item">
+                                <Mail size={18} className="login-footer__icon" />
+                                <span className="login-footer__text">{companyInfo.email.trim()}</span>
+                            </div>
+                        )}
+                        {companyInfo.address?.trim() && (
+                            <div className="login-footer__item">
+                                <MapPin size={18} className="login-footer__icon" />
+                                <span className="login-footer__text">{companyInfo.address.trim()}</span>
+                            </div>
+                        )}
+                    </div>
+                </footer>
+            ) : null}
         </div>
     );
 };

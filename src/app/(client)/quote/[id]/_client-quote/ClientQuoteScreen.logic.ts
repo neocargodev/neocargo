@@ -56,6 +56,7 @@ interface ClientQuote {
         email: string;
     };
     data?: ClientQuoteData;
+    delivery_photo_url?: string | null;
 }
 
 interface VerifyQuoteResponse {
@@ -74,6 +75,7 @@ export function useClientQuote(quoteId: string) {
     const [isVerified, setIsVerified] = useState(false);
     const [verifyError, setVerifyError] = useState<string | null>(null);
     const [requiresPassword, setRequiresPassword] = useState<boolean | null>(null); // null = still checking
+    const [companyInfo, setCompanyInfo] = useState<{ phone?: string; email?: string; address?: string } | null>(null);
     const initRan = useRef(false);
 
     const verifyCode = useCallback(async (code: string) => {
@@ -94,6 +96,9 @@ export function useClientQuote(quoteId: string) {
             }
 
             setQuote(data.quote ?? null);
+            if (data.quote?.company_info) {
+                setCompanyInfo(data.quote.company_info);
+            }
             setIsVerified(true);
             // Store code in sessionStorage so the client can respond and
             // auto-verify on page reload without re-entering the code.
@@ -118,9 +123,12 @@ export function useClientQuote(quoteId: string) {
             let needsPassword = true;
             try {
                 const res = await fetch(`/api/quotes/${quoteId}/meta`);
-                const data: { hasAccessCode?: boolean } = await res.json();
+                const data: { hasAccessCode?: boolean; company_info?: any } = await res.json();
                 needsPassword = data.hasAccessCode !== false;
                 setRequiresPassword(needsPassword);
+                if (data.company_info) {
+                    setCompanyInfo(data.company_info);
+                }
             } catch {
                 setRequiresPassword(true);
                 return;
@@ -150,5 +158,5 @@ export function useClientQuote(quoteId: string) {
         init();
     }, [quoteId, verifyCode]);
 
-    return { quote, isLoading, error, isVerified, verifyError, verifyCode, requiresPassword };
+    return { quote, isLoading, error, isVerified, verifyError, verifyCode, requiresPassword, companyInfo };
 }

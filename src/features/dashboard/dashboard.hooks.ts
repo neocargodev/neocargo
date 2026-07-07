@@ -29,7 +29,8 @@ export function useAvailableYears() {
       const { data } = await supabase
         .from('quotes')
         .select('created_at, responded_at')
-        .eq('user_id', user.id);
+        .eq('user_id', user.id)
+        .is('deleted_at', null);
 
       const yearSet = new Set<number>();
       (data || []).forEach(q => {
@@ -87,6 +88,7 @@ export function useDashboardData(selectedYear: number): DashboardData {
             .from('quotes')
             .select('status, total_base, created_at, responded_at')
             .eq('user_id', user.id)
+            .is('deleted_at', null)
             .gte('created_at', twoYearStart)
             .lte('created_at', yearEnd),
 
@@ -110,6 +112,7 @@ export function useDashboardData(selectedYear: number): DashboardData {
             .from('quotes')
             .select('total_base, responded_at, created_at, brands(id, name)')
             .eq('user_id', user.id)
+            .is('deleted_at', null)
             .eq('status', 'accepted')
             .gte('created_at', currentYearStart)
             .lte('created_at', yearEnd),
@@ -118,6 +121,7 @@ export function useDashboardData(selectedYear: number): DashboardData {
             .from('quotes')
             .select('total_base, responded_at, created_at, agencies(id, name)')
             .eq('user_id', user.id)
+            .is('deleted_at', null)
             .eq('status', 'accepted')
             .gte('created_at', currentYearStart)
             .lte('created_at', yearEnd),
@@ -126,6 +130,7 @@ export function useDashboardData(selectedYear: number): DashboardData {
             .from('quotes')
             .select('total_base, responded_at, created_at, contacts(id, name)')
             .eq('user_id', user.id)
+            .is('deleted_at', null)
             .eq('status', 'accepted')
             .gte('created_at', currentYearStart)
             .lte('created_at', yearEnd),

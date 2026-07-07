@@ -1,12 +1,10 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
-import { Eye, EyeOff } from 'lucide-react';
-import Lottie from 'lottie-react';
-import logoAnimation from '../../../../../public/videos/mac-estudios-logo.json';
-import { GlassPanel } from '@/components/ui/glass-panel/GlassPanel';
+import { Eye, EyeOff, ShieldCheck, Phone, Mail, MapPin } from 'lucide-react';
+
 import { useLoginScreenLogic } from './LoginScreen.logic';
 import {
     brandEnter, formPanelEnter, titleEnter, formEnter,
@@ -15,6 +13,18 @@ import './LoginScreen.styles.css';
 
 export function LoginScreen() {
     const exitOverlayRef = React.useRef<HTMLDivElement>(null);
+    const [companyInfo, setCompanyInfo] = useState<{ phone?: string; email?: string; address?: string } | null>(null);
+
+    useEffect(() => {
+        fetch('/api/company/public')
+            .then(res => res.json())
+            .then(data => {
+                if (data?.company) {
+                    setCompanyInfo(data.company);
+                }
+            })
+            .catch(() => {});
+    }, []);
 
     const {
         state,
@@ -39,39 +49,61 @@ export function LoginScreen() {
 
     return (
         <div className="login-root">
+            {/* White Navbar */}
+            <header className="login-navbar">
+                <div className="login-navbar__container">
+                    <Image
+                        src="/images/neo-cargo-logo.svg"
+                        alt="Neo Cargo"
+                        width={180}
+                        height={40}
+                        className="login-navbar__logo"
+                        priority
+                    />
+                </div>
+            </header>
+
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 className="login-gate"
             >
-                {/* ── Background Video ── */}
-                <div className="login-gate__video-wrap">
-                    <video autoPlay loop muted playsInline className="login-gate__video-bg">
-                        <source
-                            src="/videos/abstract-background-of-smoke-moving-around-in-dark-2026-01-28-04-07-03-utc.mp4"
-                            type="video/mp4"
-                        />
-                    </video>
-                    <div className="login-gate__video-overlay" />
-                </div>
-
-                {/* ── Left Panel: Lottie Logo ── */}
+                {/* ── Left Panel: Brand Text & Image ── */}
                 <motion.div className="login-gate__brand" {...brandEnter}>
-                    <div className="login-gate__lottie-wrap">
-                        <Lottie
-                            animationData={logoAnimation}
-                            loop
-                            className="login-gate__lottie"
-                        />
+                    <div className="login-gate__brand-content">
+                        <div className="login-gate__brand-text-wrap">
+                            <h2 className="login-gate__brand-title">
+                                TRANSPORTAMOS TU CARGA <br />
+                                <span className="login-gate__brand-title--highlight">CUIDAMOS TU CONFIANZA</span>
+                            </h2>
+                            <div className="login-gate__brand-badge">
+                                <ShieldCheck size={18} className="login-gate__brand-badge-icon" />
+                                <span className="login-gate__brand-badge-text">Tu carga segura es nuestro compromiso</span>
+                            </div>
+                        </div>
+
+                        <div className="login-gate__image-container">
+                            <Image
+                                src="/images/login_image.png"
+                                alt="Neo Cargo Trucks"
+                                width={550}
+                                height={320}
+                                className="login-gate__brand-image"
+                                priority
+                            />
+                        </div>
                     </div>
                 </motion.div>
 
                 {/* ── Right Panel: Login Form ── */}
                 <motion.div className="login-gate__form-panel" {...formPanelEnter}>
-                    <GlassPanel className="login-gate__card">
-                        <motion.h1 {...titleEnter} className="login-gate__title">
-                            Accede a tu cuenta
-                        </motion.h1>
+                    <div className="login-gate__card">
+                        <motion.div {...titleEnter} className="login-gate__card-header">
+                            <ShieldCheck size={32} className="login-gate__card-header-icon" />
+                            <h1 className="login-gate__card-title">
+                                Acceso <span className="text-primary">Seguro</span>
+                            </h1>
+                        </motion.div>
 
                         <motion.form
                             {...formEnter}
@@ -164,7 +196,7 @@ export function LoginScreen() {
                                 </button>
                             </div>
                         </motion.form>
-                    </GlassPanel>
+                    </div>
                 </motion.div>
             </motion.div>
 
@@ -174,6 +206,32 @@ export function LoginScreen() {
                 className="fixed inset-0 bg-black z-100 pointer-events-none"
                 style={{ opacity: 0, display: 'none' }}
             />
+
+            {/* Blue Footer */}
+            {companyInfo && (companyInfo.phone?.trim() || companyInfo.email?.trim() || companyInfo.address?.trim()) ? (
+                <footer className="login-footer">
+                    <div className="login-footer__container">
+                        {companyInfo.phone?.trim() && (
+                            <div className="login-footer__item">
+                                <Phone size={18} className="login-footer__icon" />
+                                <span className="login-footer__text">{companyInfo.phone.trim()}</span>
+                            </div>
+                        )}
+                        {companyInfo.email?.trim() && (
+                            <div className="login-footer__item">
+                                <Mail size={18} className="login-footer__icon" />
+                                <span className="login-footer__text">{companyInfo.email.trim()}</span>
+                            </div>
+                        )}
+                        {companyInfo.address?.trim() && (
+                            <div className="login-footer__item">
+                                <MapPin size={18} className="login-footer__icon" />
+                                <span className="login-footer__text">{companyInfo.address.trim()}</span>
+                            </div>
+                        )}
+                    </div>
+                </footer>
+            ) : null}
         </div>
     );
 }

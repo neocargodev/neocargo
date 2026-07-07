@@ -2,15 +2,11 @@
 
 .ui-spotlight-card {
     position: relative;
-    background:
-        radial-gradient(ellipse 120% 80% at 20% 100%, rgba(255, 0, 51, 0.22) 0%, transparent 60%),
-        radial-gradient(ellipse 80% 100% at 85% 10%, rgba(255, 0, 51, 0.18) 0%, transparent 50%),
-        linear-gradient(160deg, rgba(35, 6, 12, 1) 0%, rgba(15, 2, 5, 1) 100%);
-    border: 1px solid rgba(255, 0, 51, 0.35);
-    box-shadow: 0 0 100px rgba(255, 0, 51, 0.18), 0 25px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    background: var(--color-surface);
+    border: 1px solid var(--color-accent);
+    box-shadow: var(--shadow-sm, 0 4px 12px rgba(0,0,0,0.03));
     border-radius: 24px;
     overflow: hidden;
-    /* Solid background, NO glassmorphism */
 }
 
 @media (min-width: 768px) {

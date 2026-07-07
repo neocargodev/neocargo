@@ -1,0 +1,178 @@
+@reference "../../../../globals.css";
+
+.security-screen {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    background-color: var(--bg-primary);
+}
+
+.security-main {
+    min-height: 100vh;
+}
+
+.security-content-wrap {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: var(--spacing-10) var(--page-margin);
+}
+
+.security-header {
+    margin-bottom: var(--spacing-8);
+}
+
+.security-title {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--label-primary);
+    letter-spacing: -0.02em;
+    margin-bottom: var(--spacing-1);
+}
+
+.security-subtitle {
+    font-size: var(--text-base);
+    color: var(--label-secondary);
+    font-weight: var(--font-weight-medium);
+}
+
+.security-layout-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-6);
+}
+
+.security-card {
+    background: var(--bg-secondary);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--separator-opaque);
+    border-radius: var(--card-radius-level-1);
+    box-shadow: var(--shadow-secondary);
+    padding: var(--spacing-8);
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--duration-normal) var(--spring-smooth),
+        box-shadow var(--duration-normal) var(--ease-default);
+}
+
+.security-card:hover {
+    box-shadow: var(--shadow-secondary-hover);
+}
+
+.security-card-header {
+    margin-bottom: var(--spacing-6);
+}
+
+.security-section-title {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--label-primary);
+    letter-spacing: -0.01em;
+    margin-bottom: var(--spacing-1);
+}
+
+.security-card-desc {
+    font-size: var(--text-sm);
+    color: var(--label-secondary);
+    font-weight: var(--font-weight-medium);
+}
+
+.security-card-body {
+    flex: 1;
+}
+
+.security-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+    margin-bottom: var(--spacing-5);
+}
+
+.security-field label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--label-secondary);
+    padding-left: 2px;
+}
+
+.security-field input {
+    width: 100%;
+    height: var(--control-height);
+    background: var(--bg-tertiary);
+    border: 1px solid var(--separator);
+    border-radius: var(--radius-control);
+    padding: 0 var(--spacing-5);
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    color: var(--label-primary);
+    transition: all var(--duration-fast) var(--ease-default);
+}
+
+.security-field input::placeholder {
+    color: var(--label-tertiary);
+}
+
+.security-field input:hover {
+    border-color: var(--label-tertiary);
+}
+
+.security-field input:focus {
+    outline: none;
+    border-color: var(--label-secondary);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--label-secondary) 10%, transparent);
+    background: var(--bg-tertiary);
+}
+
+.security-action-container {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: var(--spacing-4);
+}
+
+.btn-update-password-main {
+    background: var(--label-primary);
+    color: var(--bg-primary);
+    height: var(--control-height);
+    padding: 0 var(--spacing-6);
+    border-radius: var(--radius-btn);
+    border: none;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--spring-smooth);
+}
+
+.btn-update-password-main:hover {
+    transform: translateY(-1px);
+    opacity: 0.9;
+}
+
+.btn-update-password-main:active {
+    transform: translateY(0);
+}
+
+.btn-update-password-main:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .security-main {
+        margin-left: 0;
+    }
+
+    .security-content-wrap {
+        padding: var(--spacing-6) var(--spacing-4);
+    }
+
+    .security-title {
+        font-size: var(--text-2xl);
+    }
+
+    .security-card {
+        padding: var(--spacing-6);
+    }
+}

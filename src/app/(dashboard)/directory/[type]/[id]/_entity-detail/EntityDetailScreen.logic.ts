@@ -77,6 +77,7 @@ export function useEntityDetailLogic({ type, entityId }: EntityDetailScreenProps
                     contacts (id, name)
                 `)
                 .eq('user_id', user.id)
+                .is('deleted_at', null)
                 .eq(fkColumn, entityId)
                 .order('created_at', { ascending: false });
 

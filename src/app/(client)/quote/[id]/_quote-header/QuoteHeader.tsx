@@ -35,8 +35,8 @@ export const QuoteHeader = ({
             <div className="cq-nav">
                 <div className="cq-nav__logo">
                     <Image
-                        src="/images/mac-estudios-logo-dark.svg"
-                        alt="Mac EstudiOS"
+                        src="/images/neo-cargo-logo.svg"
+                        alt="Neo Cargo"
                         width={180}
                         height={40}
                         className="cq-nav__logo-img"

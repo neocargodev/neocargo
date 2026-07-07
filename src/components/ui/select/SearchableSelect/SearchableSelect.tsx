@@ -53,6 +53,8 @@ export function SearchableSelect({
         setSearchQuery('');
         setIsOpen(false);
         await onCreateNew(name);
+        // Also select the newly created value so it shows in the input
+        onChange(name, name);
     };
 
     return (
@@ -62,7 +64,7 @@ export function SearchableSelect({
                     type="text"
                     className="searchable-select__input"
                     placeholder={selectedOption ? selectedOption.label : placeholder}
-                    value={isOpen ? searchQuery : (selectedOption ? selectedOption.label : '')}
+                    value={isOpen ? searchQuery : (selectedOption ? selectedOption.label : value || '')}
                     onChange={(e) => {
                         setSearchQuery(e.target.value);
                         setIsOpen(true);
@@ -74,18 +76,23 @@ export function SearchableSelect({
                     disabled={isLoading || disabled}
                 />
 
-                <motion.button
+                <button
                     type="button"
                     onMouseDown={(e) => {
                         e.preventDefault();
                         setIsOpen(!isOpen);
                     }}
-                    variants={chevronVariants}
-                    animate={isOpen ? 'open' : 'closed'}
                     className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-label-tertiary border-none bg-transparent outline-none flex items-center justify-center p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
                 >
-                    <ChevronDown size={20} color="var(--label-tertiary)" />
-                </motion.button>
+                    <motion.span
+                        variants={chevronVariants}
+                        animate={isOpen ? 'open' : 'closed'}
+                        transition={{ duration: 0.2 }}
+                        className="flex items-center justify-center"
+                    >
+                        <ChevronDown size={20} color="var(--label-tertiary)" />
+                    </motion.span>
+                </button>
             </div>
 
             <AnimatePresence>

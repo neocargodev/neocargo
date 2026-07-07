@@ -34,13 +34,6 @@ export async function POST(
             );
         }
 
-        if (!isValidUUID(quoteId)) {
-            return NextResponse.json(
-                { error: 'ID de cotización inválido' },
-                { status: 400 }
-            );
-        }
-
         const supabase = createClient(
             getSupabaseUrl(),
             getSupabaseServiceRoleKey()
@@ -63,21 +56,28 @@ export async function POST(
             );
         }
 
-        // Fetch the quote by public_uuid (service role bypasses RLS)
-        const { data: quote, error: fetchError } = await supabase
+        // Fetch the quote by public_uuid or quote_number
+        let query = supabase
             .from('quotes')
             .select(`
                 id, quote_number, public_uuid, status, currency, exchange_rate,
                 subtotal, tax, total, total_final, total_base, notes, data, project_name, description,
                 access_code, created_at, opened_at, responded_at,
-                brand_id, agency_id, contact_id,
+                brand_id, agency_id, contact_id, delivery_photo_url,
                 brands (id, name),
                 agencies (id, name),
                 contacts (id, name),
                 user:users!quotes_user_id_public_users_fkey (settings)
-            `)
-            .eq('public_uuid', quoteId)
-            .single();
+            `);
+
+        if (isValidUUID(quoteId)) {
+            query = query.eq('public_uuid', quoteId);
+        } else {
+            const searchPattern = quoteId.toUpperCase().startsWith('NEO-') ? quoteId : `NEO-${quoteId}`;
+            query = query.eq('quote_number', searchPattern);
+        }
+
+        const { data: quote, error: fetchError } = await query.single();
 
         if (fetchError || !quote) {
             logger.error('Quote fetch failed', { quoteId, error: fetchError });
@@ -139,7 +139,8 @@ export async function POST(
             brand_name: brand?.name || null,
             agency_name: agency?.name || null,
             contact_name: contact?.name || null,
-            company_info: unwrapJoin(typedQuote.user)?.settings?.company || null
+            company_info: unwrapJoin(typedQuote.user)?.settings?.company || null,
+            delivery_photo_url: quote.delivery_photo_url || null
         };
 
         // Mark as opened if status is 'sent' AND the viewer is NOT an authenticated admin.

@@ -45,9 +45,14 @@
 }
 
 .sidebar-logo-img {
-    width: 44px;
-    height: auto;
+    width: 130px;
+    height: 44px;
     object-fit: contain;
+    transition: width 200ms var(--ease-default);
+}
+
+.sidebar--collapsed .sidebar-logo-img {
+    width: 44px;
 }
 
 .sidebar-logo-dark {

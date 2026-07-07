@@ -29,7 +29,10 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(({ activePath: prop
         toggleAvatarPopover,
         closeAvatarPopover,
         handleSettings,
+        handleSecurity,
         handleLogout,
+        companyName,
+        companyEmail,
     } = useSidebarLogic();
     const isMobile = useIsMobile();
 
@@ -46,9 +49,23 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(({ activePath: prop
 
 
     const renderNavItem = (item: NavItem) => {
-        const isActive = item.path === '/dashboard'
+        // Exact match for dashboard root
+        let isActive = item.path === '/dashboard'
             ? activePath === '/dashboard'
             : activePath.startsWith(item.path);
+
+        // If a more-specific sibling also matches, this shorter path is NOT active.
+        // e.g. /dashboard/quotes should NOT be active when on /dashboard/quotes/trash
+        if (isActive && item.path !== '/dashboard') {
+            const moreSpecificMatch = navItems.some(
+                (other) =>
+                    other.id !== item.id &&
+                    other.path.startsWith(item.path) &&
+                    other.path.length > item.path.length &&
+                    activePath.startsWith(other.path)
+            );
+            if (moreSpecificMatch) isActive = false;
+        }
         const Icon = item.icon;
 
         return (
@@ -96,18 +113,20 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(({ activePath: prop
             >
                 <div className="sidebar-logo-container">
                     <Image
-                        src="/images/mac-estudios-logo.svg"
-                        alt="Mac Estudios Logo"
+                        src="/images/neo-cargo-logo.svg"
+                        alt="Neo Cargo Logo"
                         className="sidebar-logo-img sidebar-logo-light"
-                        width={36}
-                        height={36}
+                        width={130}
+                        height={44}
+                        priority
                     />
                     <Image
-                        src="/images/mac-estudios-logo-dark.svg"
-                        alt="Mac Estudios Logo"
+                        src="/images/neo-cargo-logo.svg"
+                        alt="Neo Cargo Logo"
                         className="sidebar-logo-img sidebar-logo-dark"
-                        width={36}
-                        height={36}
+                        width={130}
+                        height={44}
+                        priority
                     />
                 </div>
 
@@ -130,8 +149,7 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(({ activePath: prop
                     </button>
                     <div className="relative">
                         <Avatar
-                            src="/avatar_marco.jpg"
-                            name="Marco Chajón"
+                            name={companyName ? companyName.trim().charAt(0).toUpperCase() : ''}
                             size="md"
                             className="avatar--primary cursor-pointer"
                             onClick={toggleAvatarPopover}
@@ -139,9 +157,10 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(({ activePath: prop
                         <AvatarPopover
                             open={avatarPopoverOpen}
                             onClose={closeAvatarPopover}
-                            companyName="Marco Chajón"
-                            email="marco.chajon@gmail.com"
+                            companyName={companyName}
+                            email={companyEmail}
                             onSettings={handleSettings}
+                            onSecurity={handleSecurity}
                             onLogout={handleLogout}
                         />
                     </div>

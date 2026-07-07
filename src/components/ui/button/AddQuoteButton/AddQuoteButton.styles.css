@@ -20,6 +20,7 @@
     white-space: nowrap;
     overflow: hidden;
     min-width: var(--control-height);
+    flex-shrink: 0;
 }
 
 .add-quote-button--primary {

@@ -1,4 +1,4 @@
-import { SpotlightCard } from '@/components/ui/spotlight-card/SpotlightCard';
+import Image from 'next/image';
 import './QuoteCompanyInfo.styles.css';
 
 interface QuoteCompanyInfoProps {
@@ -11,82 +11,83 @@ interface QuoteCompanyInfoProps {
     } | null;
     terms?: string | null;
 }
-export function QuoteCompanyInfo({ company, terms }: QuoteCompanyInfoProps) {
-    if (!company && !terms) return null;
 
-    // Split terms into paragraphs for better readability if they have line breaks
+export function QuoteCompanyInfo({ company, terms }: QuoteCompanyInfoProps) {
     const termsParagraphs = terms ? terms.split(/\r?\n\n|\r?\n/).filter(p => p.trim() !== '') : [];
 
+    // Extract values dynamically from company settings
+    const phone = company?.phone?.trim() || '';
+    const email = company?.email?.trim() || '';
+    const address = company?.address?.trim() || '';
+
+    const hasContacts = !!(phone || email || address);
+
     return (
-        <SpotlightCard className="cq-footer-section" noPadding>
-            <div className="cq-footer-section__inner">
-                <div className="cq-footer-section__grid">
+        <footer className="cq-corporate-footer">
+            <div className="cq-corporate-footer__inner">
+                {/* ── Top Section: Terms and Conditions ── */}
+                {termsParagraphs.length > 0 && (
+                    <div className="cq-corporate-footer__terms">
+                        <h3 className="cq-corporate-footer__terms-title">Términos y Condiciones</h3>
+                        <div className="cq-corporate-footer__terms-content">
+                            {termsParagraphs.map((paragraph, index) => (
+                                <p key={index} className="cq-corporate-footer__terms-paragraph">
+                                    {paragraph}
+                                </p>
+                            ))}
+                        </div>
+                    </div>
+                )}
 
-                    {/* Left Column: Terms and Conditions */}
-                    <div className="cq-footer-terms">
-                        {termsParagraphs.length > 0 && (
-                            <>
-                                <h3 className="cq-footer-terms__title">Términos y Condiciones</h3>
-                                <div className="cq-footer-terms__content">
-                                    {termsParagraphs.map((paragraph, index) => (
-                                        <p key={index} className="cq-footer-terms__paragraph">
-                                            {paragraph}
-                                        </p>
-                                    ))}
-                                </div>
-                            </>
-                        )}
+                {/* Divider */}
+                {termsParagraphs.length > 0 && <div className="cq-corporate-footer__divider" />}
+
+                {/* ── Bottom Section: Logo (Left) and Contacts (Right) ── */}
+                <div className="cq-corporate-footer__bottom">
+                    {/* Logo (Bottom Left) */}
+                    <div className="cq-corporate-footer__logo">
+                        <Image
+                            src="/images/neo-cargo-logo.svg"
+                            alt="NeoCargo"
+                            width={220}
+                            height={72}
+                            className="cq-corporate-footer__logo-img"
+                        />
                     </div>
 
-                    {/* Right Column: Company Info */}
-                    <div className="cq-footer-company">
-                        {company && (
-                            <>
-                                <h3 className="cq-footer-company__title">Contacto</h3>
-                                <div className="cq-footer-company__content">
-                                    {company.name && (
-                                        <p className="cq-footer-company__paragraph" style={{ fontWeight: 'bold', color: '#ffffff' }}>
-                                            {company.name}
-                                        </p>
-                                    )}
-                                    {company.address && (
-                                        <p className="cq-footer-company__paragraph">
-                                            {company.address}
-                                        </p>
-                                    )}
-                                    {company.phone && (
-                                        <p className="cq-footer-company__paragraph">
-                                            {company.phone}
-                                        </p>
-                                    )}
-                                    {company.email && (
-                                        <p className="cq-footer-company__paragraph">
-                                            {company.email}
-                                        </p>
-                                    )}
-                                    {company.nit && (
-                                        <p className="cq-footer-company__paragraph">
-                                            NIT: {company.nit}
-                                        </p>
-                                    )}
+                    {/* Contacts (Right) — only rendered if at least one field is not empty */}
+                    {hasContacts && (
+                        <div className="cq-corporate-footer__contacts">
+                            {phone && (
+                                <div className="cq-corporate-footer__contact-item">
+                                    <svg className="cq-corporate-footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                    </svg>
+                                    <span className="cq-corporate-footer__contact-text">{phone}</span>
                                 </div>
-                            </>
-                        )}
-                    </div>
+                            )}
+                            {email && (
+                                <div className="cq-corporate-footer__contact-item">
+                                    <svg className="cq-corporate-footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                        <rect x="2" y="4" width="20" height="16" rx="2" />
+                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                                    </svg>
+                                    <span className="cq-corporate-footer__contact-text">{email}</span>
+                                </div>
+                            )}
+                            {address && (
+                                <div className="cq-corporate-footer__contact-item">
+                                    <svg className="cq-corporate-footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                                        <circle cx="12" cy="10" r="3" />
+                                    </svg>
+                                    <span className="cq-corporate-footer__contact-text">{address}</span>
+                                </div>
+                            )}
+                        </div>
+                    )}
                 </div>
             </div>
-
-            {/* Huge Background Typography - Infinite Marquee */}
-            <div className="cq-footer-huge-text" aria-hidden="true">
-                <div className="cq-footer-huge-text__track">
-                    <span className="cq-footer-huge-text__item">MAC ESTUDIOS</span>
-                    <span className="cq-footer-huge-text__item">MAC ESTUDIOS</span>
-                    <span className="cq-footer-huge-text__item">MAC ESTUDIOS</span>
-                    <span className="cq-footer-huge-text__item">MAC ESTUDIOS</span>
-                    <span className="cq-footer-huge-text__item">MAC ESTUDIOS</span>
-                    <span className="cq-footer-huge-text__item">MAC ESTUDIOS</span>
-                </div>
-            </div>
-        </SpotlightCard>
+        </footer>
     );
 }

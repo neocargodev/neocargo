@@ -79,3 +79,55 @@ export function useImageCompressor() {
 
     return { compress, isCompressing };
 }
+
+/**
+ * Compresses a receipt image file (preserving original aspect ratio)
+ * by resizing it to a maximum dimension of 1920px (Full HD) and quality of ~82%.
+ * Used to automatically downscale images exceeding the 5MB upload limit.
+ */
+export async function compressReceiptImage(file: File): Promise<File> {
+    const bitmap = await createImageBitmap(file);
+    const { width, height } = bitmap;
+
+    const MAX_DIM = 1920;
+    let newWidth = width;
+    let newHeight = height;
+
+    if (width > MAX_DIM || height > MAX_DIM) {
+        if (width > height) {
+            newWidth = MAX_DIM;
+            newHeight = Math.round((height * MAX_DIM) / width);
+        } else {
+            newHeight = MAX_DIM;
+            newWidth = Math.round((width * MAX_DIM) / height);
+        }
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = newWidth;
+    canvas.height = newHeight;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Canvas context not available');
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    ctx.drawImage(bitmap, 0, 0, newWidth, newHeight);
+    bitmap.close();
+
+    const quality = 0.82;
+    const blob = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob(
+            (b) => (b ? resolve(b) : reject(new Error('Failed to compress image'))),
+            file.type === 'image/png' ? 'image/png' : 'image/jpeg',
+            quality
+        );
+    });
+
+    const fileExt = file.name.split('.').pop() || 'jpg';
+    const newName = file.name.replace(/\.[^/.]+$/, `.${fileExt}`);
+
+    return new File([blob], newName, { type: blob.type });
+}
+

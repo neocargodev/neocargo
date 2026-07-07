@@ -1,19 +1,19 @@
 import { connection } from "next/server";
 import type { Metadata } from "next";
-import { Hanken_Grotesk } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/ui/smooth-scroll/SmoothScroll";
 import { ToastContainer } from "@/components/ui/toast/Toast";
 
-const hankenGrotesk = Hanken_Grotesk({
-  variable: "--font-hanken",
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
 });
 
 export const metadata: Metadata = {
-  title: "Mac EstudiOS",
-  description: "Sistema de gestión y cotizaciones premium para Mac Estudios",
+  title: "Neo Cargo",
+  description: "Sistema de gestión y cotizaciones premium para Neo Cargo",
 };
 
 export default async function RootLayout({
@@ -26,7 +26,7 @@ export default async function RootLayout({
   return (
     <html lang="es" suppressHydrationWarning>
       <body
-        className={`${hankenGrotesk.variable} ${hankenGrotesk.className} antialiased`}
+        className={`${montserrat.variable} ${montserrat.className} antialiased`}
         suppressHydrationWarning
       >
         {/* 

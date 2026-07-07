@@ -112,6 +112,7 @@ const createInitialData = (): QuoteFormData => ({
     taxes: [{ id: uid(), name: 'IVA', type: 'percentage', value: 12 }, { id: uid(), name: 'Timbre de Prensa', type: 'percentage', value: 0.5 }],
     observations: '',
     terms: '',
+    deliveryPhotoUrl: null,
 });
 
 export const useQuoteEditorStore = create<QuoteEditorState>((set, get) => ({
@@ -267,7 +268,7 @@ export const useQuoteEditorStore = create<QuoteEditorState>((set, get) => ({
                 .select(`
                     id, quote_number, public_uuid, status, currency, exchange_rate,
                     subtotal, tax, total, notes, data, project_name, description, access_code,
-                    brand_id, agency_id, contact_id,
+                    brand_id, agency_id, contact_id, delivery_photo_url,
                     brands (id, name),
                     agencies (id, name),
                     contacts (id, name)
@@ -305,6 +306,7 @@ export const useQuoteEditorStore = create<QuoteEditorState>((set, get) => ({
                     taxes: normalizeTaxes(quoteData?.taxes || []),
                     observations: q.notes || '',
                     terms: quoteData?.terms || '',
+                    deliveryPhotoUrl: q.delivery_photo_url || null,
                 }
             });
         } catch (err: unknown) {
@@ -370,6 +372,7 @@ export const useQuoteEditorStore = create<QuoteEditorState>((set, get) => ({
                 project_name: form.projectName,
                 description: form.description,
                 access_code: form.accessCode || null,
+                delivery_photo_url: form.deliveryPhotoUrl || null,
                 brand_id: form.brand?.id || null,
                 agency_id: form.agency?.id || null,
                 contact_id: form.contact?.id || null,

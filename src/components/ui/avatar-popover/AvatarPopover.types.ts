@@ -4,5 +4,6 @@ export interface AvatarPopoverProps {
     companyName: string;
     email: string;
     onSettings: () => void;
+    onSecurity: () => void;
     onLogout: () => void;
 }

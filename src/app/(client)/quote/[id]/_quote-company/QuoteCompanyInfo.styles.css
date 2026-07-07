@@ -1,154 +1,123 @@
-/* ─── Footer Section (wrapped in SpotlightCard) ─── */
-.cq-footer-section {
-    position: relative;
-    margin-top: 3rem;
+@reference "../../../../globals.css";
+
+/* ─── Footer: single full-width white block ─── */
+.cq-corporate-footer {
     width: 100vw;
     margin-left: calc(50% - 50vw);
-    border-radius: 0 !important;
-    overflow: hidden;
+    background-color: var(--bg-tertiary); /* White background from globals */
+    border-top: 1px solid var(--separator);
 }
 
-.cq-footer-section__inner {
-    width: 100%;
+.cq-corporate-footer__inner {
     max-width: 1400px;
     margin: 0 auto;
-    padding-top: 6vw;
-    padding-bottom: 19.5vw;
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-    position: relative;
-    z-index: 10;
+    padding: var(--spacing-12) var(--spacing-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
 }
 
 @media (min-width: 1024px) {
-    .cq-footer-section__inner {
-        padding-left: 3rem;
-        padding-right: 3rem;
+    .cq-corporate-footer__inner {
+        padding: var(--spacing-12) var(--spacing-8);
     }
 }
 
-.cq-footer-section__grid {
-    position: relative;
-    z-index: 10;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
+/* ─── Top Section: Terms ─── */
+.cq-corporate-footer__terms {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+}
+
+.cq-corporate-footer__terms-title {
+    font-size: var(--text-base); /* Raised one level from text-sm to text-base */
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.05em;
+    color: var(--label-primary); /* Dark text from globals */
+    text-transform: uppercase;
+}
+
+.cq-corporate-footer__terms-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+}
+
+.cq-corporate-footer__terms-paragraph {
+    font-size: var(--text-base); /* Raised one level from text-sm to text-base */
+    line-height: 1.6;
+    color: var(--label-secondary); /* Gray text from globals */
+    white-space: pre-wrap;
+}
+
+/* Divider */
+.cq-corporate-footer__divider {
+    width: 100%;
+    height: 1px;
+    background-color: var(--separator);
+}
+
+/* ─── Bottom Section: Logo, Contacts ─── */
+.cq-corporate-footer__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-6);
+    width: 100%;
 }
 
 @media (min-width: 768px) {
-    .cq-footer-section__grid {
-        grid-template-columns: 70% 1fr;
-        gap: 4rem;
+    .cq-corporate-footer__bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
     }
 }
 
-/* ─── Left Column: Terms ─── */
-.cq-footer-terms {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-.cq-footer-terms__title {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    color: #ffffff;
-    text-transform: uppercase;
-}
-
-.cq-footer-terms__content {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-.cq-footer-terms__paragraph {
-    font-size: 14px;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.35);
-    white-space: pre-wrap;
-}
-
-/* ─── Right Column: Company ─── */
-.cq-footer-company {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-.cq-footer-company__title {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    color: #ffffff;
-    text-transform: uppercase;
-}
-
-.cq-footer-company__content {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-.cq-footer-company__paragraph {
-    font-size: 14px;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.35);
-    white-space: pre-wrap;
-}
-
-/* ─── Huge Background Text - Infinite Marquee ─── */
-.cq-footer-huge-text {
-    position: absolute;
-    bottom: -3vw;
-    left: 0;
-    width: 100%;
-    overflow: hidden;
-    white-space: nowrap;
+/* Logo (Bottom Left) */
+.cq-corporate-footer__logo {
     display: flex;
     align-items: center;
-    pointer-events: none;
-    z-index: 1;
+    justify-content: flex-start;
 }
 
-.cq-footer-huge-text__track {
+.cq-corporate-footer__logo-img {
+    height: var(--quote-client-logo-height); /* Same height as navbar logo (72px) */
+    width: auto;
+}
+
+/* Contacts (Right) */
+.cq-corporate-footer__contacts {
     display: flex;
-    gap: 2rem;
-    animation: marquee-scroll 40s linear infinite;
+    flex-direction: column;
+    gap: var(--spacing-3);
 }
 
-.cq-footer-huge-text__item {
-    font-size: 22vw;
-    font-weight: 900;
-    line-height: 0.75;
-    letter-spacing: -0.04em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.03);
-}
-
-@keyframes marquee-scroll {
-    0% {
-        transform: translateX(0);
-    }
-
-    100% {
-        transform: translateX(calc(-50% - 1rem));
+@media (min-width: 768px) {
+    .cq-corporate-footer__contacts {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-end;
+        gap: var(--spacing-6);
     }
 }
 
-/* Max font size for very large screens to maintain layout */
-@media (min-width: 1400px) {
-    .cq-footer-section__inner {
-        padding-top: 80px;
-        padding-bottom: 265px;
-    }
+.cq-corporate-footer__contact-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
 
-    .cq-footer-huge-text {
-        bottom: -40px;
-    }
+.cq-corporate-footer__icon {
+    width: 18px; /* Slightly larger icons to match larger font */
+    height: 18px;
+    color: var(--label-secondary);
+    flex-shrink: 0;
+}
 
-    .cq-footer-huge-text__item {
-        font-size: 300px;
-    }
+.cq-corporate-footer__contact-text {
+    font-size: var(--text-base); /* Raised one level from text-sm to text-base */
+    font-weight: var(--font-weight-regular);
+    color: var(--label-secondary);
 }

@@ -352,8 +352,7 @@ export async function generateQuoteExcel(quote: PdfQuoteData, clientUrl: string,
                 quote.company_info?.name,
                 quote.company_info?.address,
                 quote.company_info?.phone,
-                quote.company_info?.email,
-                quote.company_info?.nit ? `NIT: ${quote.company_info.nit}` : null
+                quote.company_info?.email
             ].filter(Boolean).join('   |   '),
             '', '', ''
         ]);

@@ -20,6 +20,7 @@ import { useTemplates } from '@/features/templates/useTemplates';
 import { useQuoteActions } from '@/features/quotes/hooks/useQuoteActions';
 import { useRouter } from 'next/navigation';
 import './QuoteEditorScreen.styles.css';
+import { DeliveryPhoto } from './_delivery-photo/DeliveryPhoto';
 
 import type { QuoteEditorScreenProps } from './QuoteEditorScreen.types';
 
@@ -72,6 +73,7 @@ export function QuoteEditorScreen({ quoteId, readOnly = false }: QuoteEditorScre
     // Share Modal States
     const [isShareModalOpen, setIsShareModalOpen] = useState(false);
     const [shareMessage, setShareMessage] = useState('');
+    const [shareUrl, setShareUrl] = useState('');
 
     // Save as Template
     const [isTemplateModalOpen, setIsTemplateModalOpen] = useState(false);
@@ -158,6 +160,7 @@ export function QuoteEditorScreen({ quoteId, readOnly = false }: QuoteEditorScre
         const result = await handleSendQuote(viewType);
         if (result.success && result.defaultMessage && result.quoteUrl) {
             setShareMessage(result.defaultMessage);
+            setShareUrl(result.quoteUrl);
             setIsShareModalOpen(true);
         }
     };
@@ -362,6 +365,14 @@ export function QuoteEditorScreen({ quoteId, readOnly = false }: QuoteEditorScre
                                     resolveAmount={(item) => calculateTaxAmount(item, preTaxTotal, taxableBase)}
                                     formatAmount={formatAmount}
                                 />
+
+                                {readOnly && quoteId && (
+                                    <DeliveryPhoto
+                                        quoteId={quoteId}
+                                        initialPhotoUrl={form.deliveryPhotoUrl || null}
+                                        onPhotoUploaded={(url) => updateForm('deliveryPhotoUrl', url)}
+                                    />
+                                )}
                             </div>
                         </div>
                     </section>
@@ -372,6 +383,7 @@ export function QuoteEditorScreen({ quoteId, readOnly = false }: QuoteEditorScre
                     isOpen={isShareModalOpen}
                     onClose={() => setIsShareModalOpen(false)}
                     defaultMessage={shareMessage}
+                    shareUrl={shareUrl}
                     onCopy={async () => {
                         setIsShareModalOpen(false);
                     }}
@@ -386,9 +398,9 @@ export function QuoteEditorScreen({ quoteId, readOnly = false }: QuoteEditorScre
 
                 <ConfirmDialog
                     open={showDeleteConfirm}
-                    title="Eliminar cotización"
-                    message={`¿Estás seguro de eliminar la cotización ${form.quoteNumber}? Esta acción no se puede deshacer.`}
-                    confirmLabel="Eliminar"
+                    title="Mover a la papelera"
+                    message={`¿Estás seguro de mover la cotización ${form.quoteNumber} a la papelera? Podrás restaurarla o eliminarla permanentemente desde allí.`}
+                    confirmLabel="Mover a la papelera"
                     cancelLabel="Cancelar"
                     destructive
                     onConfirm={async () => {

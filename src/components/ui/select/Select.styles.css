@@ -31,6 +31,22 @@
     cursor: pointer;
 }
 
+.select-trigger > span:first-child {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+    flex: 1;
+    min-width: 0;
+}
+
+.select-trigger > span:last-child {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 /* ── Variant: Pill (Compact) ── */
 .select-container[data-variant="pill"] {
     width: 100%;
@@ -74,6 +90,7 @@
     position: absolute;
     top: 100%;
     left: 0;
+    min-width: 100%;
     width: 100%;
     margin-top: 8px;
     padding: 6px;

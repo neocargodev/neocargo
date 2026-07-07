@@ -18,15 +18,19 @@ export function GlassPanel({
         <Tag
             className={clsx('ui-glass-panel', className)}
             style={{
-                backdropFilter: 'blur(4px)',
-                WebkitBackdropFilter: 'blur(4px)',
+                backdropFilter: 'blur(12px)',
+                WebkitBackdropFilter: 'blur(12px)',
                 background: [
-                    'radial-gradient(ellipse 120% 80% at 20% 100%, rgba(255, 0, 51, 0.12) 0%, transparent 60%)',
-                    'radial-gradient(ellipse 80% 100% at 85% 10%, rgba(255, 0, 51, 0.08) 0%, transparent 50%)',
-                    'linear-gradient(160deg, rgba(20, 5, 8, 0.85) 0%, rgba(8, 2, 4, 0.92) 100%)',
+                    'radial-gradient(ellipse 120% 80% at 20% 100%, color-mix(in srgb, var(--primary) 10%, transparent) 0%, transparent 60%)',
+                    'radial-gradient(ellipse 80% 100% at 85% 10%, color-mix(in srgb, var(--primary) 6%, transparent) 0%, transparent 50%)',
+                    'linear-gradient(160deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%)',
                 ].join(', '),
-                border: '1px solid rgba(255, 0, 51, 0.15)',
-                boxShadow: '0 0 80px rgba(255, 0, 51, 0.12), 0 25px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.04)',
+                border: '1px solid color-mix(in srgb, var(--primary) 15%, var(--separator-opaque))',
+                boxShadow: [
+                    '0 0 80px color-mix(in srgb, var(--primary) 8%, transparent)',
+                    'var(--box-shadow-primary)',
+                    'inset 0 1px 0 rgba(255, 255, 255, 0.1)',
+                ].join(', '),
             }}
         >
             {children}

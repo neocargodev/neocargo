@@ -33,18 +33,21 @@ export function validateQuoteForm(form: {
         errors.push({ field: 'accessCode', message: 'El código de acceso es obligatorio si la aprobación del cliente está activada' });
     }
 
-    form.sections.forEach((section, sIndex) => {
-        if (section.mode === 'detailed') {
-            section.items.forEach((item, iIndex) => {
-                if (!item.name.trim()) {
-                    errors.push({
-                        field: `sections[${sIndex}].items[${iIndex}].name`,
-                        message: `El item ${iIndex + 1} de la sección ${sIndex + 1} necesita un nombre`
-                    });
-                }
-            });
-        }
-    });
+    // Only enforce item names for non-draft statuses (sent, opened, etc.)
+    if (form.status !== 'draft') {
+        form.sections.forEach((section, sIndex) => {
+            if (section.mode === 'detailed') {
+                section.items.forEach((item, iIndex) => {
+                    if (!item.name.trim()) {
+                        errors.push({
+                            field: `sections[${sIndex}].items[${iIndex}].name`,
+                            message: `El item ${iIndex + 1} de la sección ${sIndex + 1} necesita un nombre`
+                        });
+                    }
+                });
+            }
+        });
+    }
 
     return errors;
 }

@@ -26,13 +26,6 @@ export async function POST(
             );
         }
 
-        if (!isValidUUID(quoteId)) {
-            return NextResponse.json(
-                { error: 'ID de cotización inválido' },
-                { status: 400 }
-            );
-        }
-
         const supabase = createClient(
             getSupabaseUrl(),
             getSupabaseServiceRoleKey()
@@ -54,11 +47,19 @@ export async function POST(
 
         const action = rawAction as 'accepted' | 'rejected';
 
-        const { data: quote, error: fetchError } = await supabase
+        // Fetch the quote by public_uuid or quote_number
+        let query = supabase
             .from('quotes')
-            .select('id, status, public_uuid, access_code')
-            .eq('public_uuid', quoteId)
-            .single();
+            .select('id, status, public_uuid, access_code');
+
+        if (isValidUUID(quoteId)) {
+            query = query.eq('public_uuid', quoteId);
+        } else {
+            const searchPattern = quoteId.toUpperCase().startsWith('NEO-') ? quoteId : `NEO-${quoteId}`;
+            query = query.eq('quote_number', searchPattern);
+        }
+
+        const { data: quote, error: fetchError } = await query.single();
 
         if (fetchError || !quote) {
             return NextResponse.json({ error: 'Cotización no encontrada' }, { status: 404 });

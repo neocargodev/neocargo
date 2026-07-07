@@ -27,13 +27,13 @@
     text-transform: none;
     letter-spacing: 0.1em;
     font-size: var(--text-base);
-    color: #fff;
+    color: var(--color-text);
     white-space: nowrap;
 }
 
 .cq-hero__title {
     line-height: 0.95;
-    font-weight: 300;
+    font-weight: var(--font-weight-regular);
     letter-spacing: -0.03em;
     margin-bottom: 2.5rem;
     max-width: 80vw;
@@ -53,9 +53,9 @@
 }
 
 .cq-hero__desc {
-    font-size: 16px;
+    font-size: var(--text-lg);
     line-height: 1.6;
-    font-weight: 300;
+    font-weight: var(--font-weight-regular);
     color: var(--color-text-muted);
     max-width: 80%;
     margin-bottom: 4rem;
@@ -94,13 +94,14 @@
     gap: 0.5rem;
     color: var(--color-text-muted);
     font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
     text-transform: none;
 }
 
 .cq-meta-block__value {
     font-size: var(--text-xl);
     font-weight: 500;
-    color: #fff;
+    color: var(--color-text);
 }
 
 .text-accent {

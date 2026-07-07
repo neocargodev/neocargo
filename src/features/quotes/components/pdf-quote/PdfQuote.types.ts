@@ -8,6 +8,7 @@ export interface PdfQuoteProps {
 }
 
 export interface PdfQuoteData {
+    id?: string;
     quote_number: string;
     project_name: string;
     project_description?: string;
@@ -21,10 +22,10 @@ export interface PdfQuoteData {
     contact_name?: string;
     company_info?: {
         name?: string;
-        nit?: string;
         address?: string;
         phone?: string;
         email?: string;
+        logoUrl?: string | null;
     };
     data?: {
         sections?: ClientQuoteSection[];
@@ -32,4 +33,5 @@ export interface PdfQuoteData {
         taxes?: (ClientQuoteAdjustment & { isAgencyCommission?: boolean })[];
         terms?: string;
     };
+    delivery_photo_url?: string | null;
 }

@@ -67,13 +67,102 @@ export function useQuoteActions(onMutate?: () => void) {
 
     const deleteQuote = async (quoteId: string, quoteNumber: string) => {
         try {
-            const { error } = await supabase.from('quotes').delete().eq('id', quoteId);
+            // Delete delivery photo immediately from R2 when moving to trash
+            const { data: quote } = await supabase
+                .from('quotes')
+                .select('delivery_photo_url')
+                .eq('id', quoteId)
+                .single();
+
+            if (quote?.delivery_photo_url) {
+                await fetch(`/api/quotes/${quoteId}/delivery-photo`, { method: 'DELETE' });
+            }
+
+            const { error } = await supabase
+                .from('quotes')
+                .update({ deleted_at: new Date().toISOString() })
+                .eq('id', quoteId);
             if (error) throw error;
-            showToast('success', `Cotización ${quoteNumber} eliminada`);
+            showToast('success', `cotización ${quoteNumber.toLowerCase()} movida a la papelera`);
             onMutate?.();
         } catch (err: unknown) {
             const message = getErrorMessage(err);
-            showToast('error', `Error al eliminar: ${message}`);
+            showToast('error', `error al mover a la papelera: ${message.toLowerCase()}`);
+        }
+    };
+
+    const restoreQuote = async (quoteId: string, quoteNumber: string) => {
+        try {
+            const { error } = await supabase
+                .from('quotes')
+                .update({ deleted_at: null })
+                .eq('id', quoteId);
+            if (error) throw error;
+            showToast('success', `cotización ${quoteNumber.toLowerCase()} restaurada`);
+            onMutate?.();
+        } catch (err: unknown) {
+            const message = getErrorMessage(err);
+            showToast('error', `error al restaurar: ${message.toLowerCase()}`);
+        }
+    };
+
+    const permanentlyDeleteQuote = async (quoteId: string, quoteNumber: string) => {
+        try {
+            // Ensure delivery photo is deleted from R2 if it wasn't already
+            const { data: quote } = await supabase
+                .from('quotes')
+                .select('delivery_photo_url')
+                .eq('id', quoteId)
+                .single();
+
+            if (quote?.delivery_photo_url) {
+                await fetch(`/api/quotes/${quoteId}/delivery-photo`, { method: 'DELETE' });
+            }
+
+            const { error } = await supabase
+                .from('quotes')
+                .delete()
+                .eq('id', quoteId);
+            if (error) throw error;
+            showToast('success', `cotización ${quoteNumber.toLowerCase()} eliminada definitivamente`);
+            onMutate?.();
+        } catch (err: unknown) {
+            const message = getErrorMessage(err);
+            showToast('error', `error al eliminar definitivamente: ${message.toLowerCase()}`);
+        }
+    };
+
+    const emptyTrash = async () => {
+        try {
+            const { data: { user } } = await supabase.auth.getUser();
+            if (!user) throw new Error('no hay sesión activa');
+
+            // 1. Get all quotes in trash with delivery photos
+            const { data: quotesInTrash } = await supabase
+                .from('quotes')
+                .select('id, delivery_photo_url')
+                .eq('user_id', user.id)
+                .not('deleted_at', 'is', null);
+
+            // 2. Delete all photos in R2 in parallel
+            if (quotesInTrash && quotesInTrash.length > 0) {
+                const deletePromises = quotesInTrash
+                    .filter(q => q.delivery_photo_url)
+                    .map(q => fetch(`/api/quotes/${q.id}/delivery-photo`, { method: 'DELETE' }));
+                await Promise.all(deletePromises);
+            }
+
+            const { error } = await supabase
+                .from('quotes')
+                .delete()
+                .eq('user_id', user.id)
+                .not('deleted_at', 'is', null);
+            if (error) throw error;
+            showToast('success', 'papelera vaciada correctamente');
+            onMutate?.();
+        } catch (err: unknown) {
+            const message = getErrorMessage(err);
+            showToast('error', `error al vaciar la papelera: ${message.toLowerCase()}`);
         }
     };
 
@@ -137,5 +226,5 @@ export function useQuoteActions(onMutate?: () => void) {
         }
     };
 
-    return { duplicate, deleteQuote, saveAsTemplate, updateStatus, isDuplicating };
+    return { duplicate, deleteQuote, restoreQuote, permanentlyDeleteQuote, emptyTrash, saveAsTemplate, updateStatus, isDuplicating };
 }

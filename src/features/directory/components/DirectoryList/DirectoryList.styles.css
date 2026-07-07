@@ -112,3 +112,7 @@
         grid-template-columns: 1fr;
     }
 }
+
+.directory-empty-card {
+    padding: 48px 24px !important;
+}

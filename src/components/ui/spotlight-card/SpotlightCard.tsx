@@ -41,8 +41,8 @@ export function SpotlightCard({
                 className="ui-spotlight-card__glow"
                 style={{
                     opacity,
-                    // Deep red spotlight glow tracking the mouse exactly over the entire card
-                    background: `radial-gradient(800px circle at ${position.x}px ${position.y}px, rgba(255, 0, 51, 0.20), transparent 40%)`,
+                    // Dynamic spotlight glow tracking the mouse exactly over the entire card using theme accent glow variable
+                    background: `radial-gradient(800px circle at ${position.x}px ${position.y}px, var(--color-accent-glow), transparent 40%)`,
                 }}
             />
             <div

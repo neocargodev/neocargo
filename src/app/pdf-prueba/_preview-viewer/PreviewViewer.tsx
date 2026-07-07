@@ -21,11 +21,11 @@ const MOCK_QUOTE: PdfQuoteData = {
     agency_name: 'Grey Guatemala',
     contact_name: 'María Fernanda López',
     company_info: {
-        name: 'Mac Estudios S.A.',
-        nit: '123456-7',
-        address: '2a Calle 15-45 zona 13, GTM',
-        phone: '+502 2339 1617',
-        email: 'gerencia@macestudios.com'
+        name: 'Neo Cargo',
+        address: 'Ciudad de Guatemala',
+        phone: '+502 9999 - 9999',
+        email: 'info@transneocargo.com',
+        logoUrl: '/images/neo-cargo-logo.png'
     },
     data: {
         sections: [

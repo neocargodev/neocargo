@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense } from 'react';
+import { Suspense, useEffect } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'motion/react';
 import { useSearchParams } from 'next/navigation';
 import { useClientQuote } from './ClientQuoteScreen.logic';
@@ -40,12 +40,17 @@ const ScrollProgress = () => {
 function ClientQuoteInner({ quoteId }: ClientQuoteScreenProps) {
     const searchParams = useSearchParams();
     const viewType = searchParams.get('view') as 'agency' | 'client' | null;
-    const { quote, isLoading, isVerified, verifyError, verifyCode, requiresPassword } = useClientQuote(quoteId);
+    const { quote, isLoading, isVerified, verifyError, verifyCode, requiresPassword, companyInfo } = useClientQuote(quoteId);
+
+    useEffect(() => {
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.documentElement.style.colorScheme = 'light';
+    }, []);
 
     // Still checking if password is needed (meta API call in progress)
     if (requiresPassword === null) {
         return (
-            <div className="cq-root">
+            <div className="cq-root" data-theme="light">
                 <CinematicBackground />
                 <div className="cq-status">
                     <div className="cq-status__loader" />
@@ -55,12 +60,12 @@ function ClientQuoteInner({ quoteId }: ClientQuoteScreenProps) {
     }
 
     if (!isVerified) {
-        return <AccessGate onVerify={verifyCode} isLoading={isLoading} error={verifyError} requiresPassword={requiresPassword} />;
+        return <AccessGate onVerify={verifyCode} isLoading={isLoading} error={verifyError} requiresPassword={requiresPassword} companyInfo={companyInfo} />;
     }
 
     if (!quote) {
         return (
-            <div className="cq-root">
+            <div className="cq-root" data-theme="light">
                 <CinematicBackground />
                 <div className="cq-status">
                     <div className="cq-status__loader" />
@@ -81,46 +86,56 @@ function ClientQuoteInner({ quoteId }: ClientQuoteScreenProps) {
     const isClientCommissionView = hasAgencyCommission && !showAgencyCommission;
 
     return (
-        <div className="cq-root">
+        <div className="cq-root" data-theme="light">
             <CinematicBackground />
             <ScrollProgress />
 
-            <motion.main
-                variants={pageVariants}
-                initial="hidden"
-                animate="visible"
-                className="cq-main"
-                id="cq-container"
-            >
-                <QuoteHeader
-                    projectName={quote.project_name}
-                    description={quote.description}
-                    quoteNumber={quote.quote_number}
-                    createdAt={quote.created_at}
-                    brandName={quote.brand_name}
-                    agencyName={quote.agency_name}
-                    contactName={quote.contact_name}
-                />
+            <div className="cq-light-section">
+                <motion.main
+                    variants={pageVariants}
+                    initial="hidden"
+                    animate="visible"
+                    className="cq-main"
+                    id="cq-container"
+                >
+                    <QuoteHeader
+                        projectName={quote.project_name}
+                        description={quote.description}
+                        quoteNumber={quote.quote_number}
+                        createdAt={quote.created_at}
+                        brandName={quote.brand_name}
+                        agencyName={quote.agency_name}
+                        contactName={quote.contact_name}
+                    />
+                </motion.main>
+            </div>
 
-                <QuoteBody sections={sections} currency={quote.currency} hideAmounts={isClientCommissionView} />
+            <div className="cq-dark-section">
+                <motion.main
+                    variants={pageVariants}
+                    initial="hidden"
+                    animate="visible"
+                    className="cq-main"
+                >
+                    <QuoteBody sections={sections} currency={quote.currency} hideAmounts={isClientCommissionView} />
 
+                    <QuoteActions
+                        quoteId={quoteId}
+                        quote={quote}
+                        subtotal={quote.subtotal}
+                        total={quote.total}
+                        currency={quote.currency}
+                        exchangeRate={quote.exchange_rate}
+                        extras={extras}
+                        taxes={allTaxes}
+                        status={quote.status}
+                        allowClientApproval={quote.data?.allowClientApproval ?? false}
+                        showAgencyCommission={showAgencyCommission}
+                    />
+                </motion.main>
 
-                <QuoteActions
-                    quoteId={quoteId}
-                    quote={quote}
-                    subtotal={quote.subtotal}
-                    total={quote.total}
-                    currency={quote.currency}
-                    exchangeRate={quote.exchange_rate}
-                    extras={extras}
-                    taxes={allTaxes}
-                    status={quote.status}
-                    allowClientApproval={quote.data?.allowClientApproval ?? false}
-                    showAgencyCommission={showAgencyCommission}
-                />
-            </motion.main>
-
-            <QuoteCompanyInfo company={quote.company_info || null} terms={quote.data?.terms || null} />
+                <QuoteCompanyInfo company={quote.company_info || null} terms={quote.data?.terms || null} />
+            </div>
         </div>
     );
 }
@@ -129,7 +144,7 @@ function ClientQuoteInner({ quoteId }: ClientQuoteScreenProps) {
 export function ClientQuoteScreen({ quoteId }: ClientQuoteScreenProps) {
     return (
         <Suspense fallback={
-            <div className="cq-root">
+            <div className="cq-root" data-theme="light">
                 <CinematicBackground />
                 <div className="cq-status">
                     <div className="cq-status__loader" />

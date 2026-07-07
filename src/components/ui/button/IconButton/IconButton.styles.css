@@ -61,7 +61,7 @@
 }
 
 .ui-icon-button--danger:hover:not(:disabled) {
-    color: var(--primary);
+    color: var(--state-rose-fg);
     /* red-500 en dark */
     background-color: var(--state-rose-bg);
     /* bg-red-500/10 simulado */

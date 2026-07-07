@@ -370,3 +370,96 @@ input:checked+.settings-toggle-slider:before {
         grid-template-columns: 1fr;
     }
 }
+
+/* ── Settings Tax Name Input ── */
+.settings-tax-name-input {
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--radius-control) !important;
+    padding: 0 var(--spacing-2) !important;
+    font-size: var(--text-base) !important;
+    font-weight: var(--font-weight-medium) !important;
+    color: var(--label-primary) !important;
+    width: 160px !important;
+    height: 36px !important;
+    transition: all var(--duration-fast) var(--ease-default) !important;
+}
+
+.settings-tax-name-input:hover {
+    border-color: var(--separator) !important;
+    background: var(--bg-tertiary) !important;
+}
+
+.settings-tax-name-input:focus {
+    outline: none !important;
+    border-color: var(--label-secondary) !important;
+    background: var(--bg-tertiary) !important;
+}
+
+/* ── Settings Tax Controls & Actions ── */
+.settings-tax-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+.settings-tax-delete-btn {
+    margin-left: var(--spacing-2);
+}
+
+/* ── Settings Add Tax Container ── */
+.settings-add-tax-container {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--spacing-4);
+}
+
+.settings-add-tax-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background-color: var(--label-primary);
+    color: var(--bg-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: transform var(--duration-fast) var(--spring-snappy);
+}
+
+.settings-add-tax-btn:hover {
+    transform: scale(1.08);
+}
+
+/* ── Security Card Button ── */
+.btn-update-password {
+    background: var(--label-primary);
+    color: var(--bg-primary);
+    height: var(--control-height);
+    padding: 0 var(--spacing-6);
+    border-radius: var(--radius-btn);
+    border: none;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--spring-smooth);
+}
+
+.btn-update-password:hover {
+    transform: translateY(-1px);
+    opacity: 0.9;
+}
+
+.btn-update-password:active {
+    transform: translateY(0);
+}
+
+.btn-update-password:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

@@ -1,233 +1,303 @@
 @reference "../../../../globals.css";
 
 /* ═══════════════════════════════════════
-   Access Gate — Split Screen Login
+   Login Screen — Split Screen (AccessGate style)
    ═══════════════════════════════════════ */
 
-.cq-root {
-    --color-bg: #000000;
-    --color-text: #F8F8F8;
-    --color-text-muted: #888888;
-    --color-accent: #FF0033;
-    --color-accent-glow: rgba(255, 0, 51, 0.25);
+.login-root {
+    --color-bg: #000000; /* Forced to black per design requirements */
+    --color-text: var(--label-primary);
+    --color-text-muted: var(--label-secondary);
+    --color-accent: var(--primary);
+    --color-accent-glow: color-mix(in srgb, var(--primary) 25%, transparent);
 
     background-color: var(--color-bg);
     color: var(--color-text);
     min-height: 100vh;
     position: relative;
     overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
-@media (max-width: 1023px) {
-    .cq-root {
-        background-color: #090809;
+/* ── White Navbar ── */
+.login-navbar {
+    height: var(--spacing-20);
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--separator);
+    display: flex;
+    align-items: center;
+    padding: 0 var(--page-margin);
+    position: relative;
+    z-index: 20;
+    width: 100%;
+}
+
+.login-navbar__container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.login-navbar__logo {
+    height: var(--spacing-12);
+    width: auto;
+    object-fit: contain;
+}
+
+/* ── Split Screen Layout ── */
+.login-gate {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 10;
+    background-color: #000000;
+}
+
+@media (min-width: 1024px) {
+    .login-gate {
+        flex-direction: row;
     }
-    .cq-gate__video-wrap {
+}
+
+/* ── Left Panel: Brand Text & Image ── */
+.login-gate__brand {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    width: 100%;
+    background-color: #000000;
+    padding: 3rem 2rem;
+}
+
+@media (max-width: 1023px) {
+    /* Hide on mobile to prioritize the login form */
+    .login-gate__brand {
         display: none;
     }
 }
 
-/* ── Split Screen Layout ── */
-.cq-gate {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    position: relative;
-    z-index: 10;
-}
-
 @media (min-width: 1024px) {
-    .cq-gate {
-        flex-direction: row;
-        justify-content: flex-start;
+    .login-gate__brand {
+        flex: 0 0 55%;
+        min-height: calc(100vh - 140px);
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 4rem 4rem 2rem 5rem;
     }
 }
 
-/* ── Left Panel: Brand / Lottie ── */
-.cq-gate__brand {
-    position: relative;
-    z-index: 2;
+.login-gate__brand-content {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem 2rem 1.5rem;
-    min-height: auto;
-    overflow: hidden;
-}
-
-@media (min-width: 1024px) {
-    .cq-gate__brand {
-        flex: 0 0 45%;
-        min-height: 100vh;
-        position: sticky;
-        top: 0;
-    }
-}
-
-/* ── Video Background ── */
-.cq-gate__video-wrap {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-}
-
-.cq-gate__video-bg {
-    width: 100%;
+    justify-content: space-between;
     height: 100%;
-    object-fit: cover;
-    filter: brightness(0.6) contrast(1.1);
-}
-
-.cq-gate__video-overlay {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at center, transparent 0%, #000 95%);
-    opacity: 0.5;
-}
-
-/* ── Lottie Logo ── */
-.cq-gate__lottie-wrap {
-    position: relative;
-    z-index: 10;
     width: 100%;
-    max-width: 260px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    max-width: 600px;
+    gap: 2.5rem;
 }
 
-@media (min-width: 1024px) {
-    .cq-gate__lottie-wrap {
-        max-width: 340px;
-    }
-}
-
-.cq-gate__lottie {
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 0 60px rgba(255, 0, 51, 0.15));
-}
-
-/* ── Right Panel: Form ── */
-.cq-gate__form-panel {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem 1.5rem 3rem;
-    min-height: auto;
-}
-
-@media (min-width: 1024px) {
-    .cq-gate__form-panel {
-        flex: 1;
-        min-height: 100vh;
-        padding: 4rem;
-    }
-}
-
-/* ── Card ── */
-.cq-gate__card {
-    width: 100%;
-    max-width: 420px;
+.login-gate__brand-text-wrap {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     text-align: left;
 }
 
-/* ── Card Elements ── */
-.cq-gate__icon {
-    width: 48px;
-    height: 48px;
-    background: rgba(255, 0, 51, 0.05);
+.login-gate__brand-title {
+    font-size: var(--text-4xl);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    margin-bottom: 1rem;
+}
+
+@media (min-width: 1280px) {
+    .login-gate__brand-title {
+        font-size: var(--text-5xl);
+    }
+}
+
+.login-gate__brand-title--highlight {
     color: var(--color-accent);
-    border-radius: 50%;
+    font-weight: var(--font-weight-bold);
+}
+
+.login-gate__brand-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 0.5rem;
+}
+
+.login-gate__brand-badge-icon {
+    color: var(--color-accent);
+    fill: #ffffff;
+    flex-shrink: 0;
+}
+
+.login-gate__brand-badge-text {
+    color: #ffffff;
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.02em;
+}
+
+.login-gate__image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: auto;
+}
+
+.login-gate__brand-image {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* ── Right Panel: Form ── */
+.login-gate__form-panel {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 24px;
-    border: 1px solid rgba(255, 0, 51, 0.2);
-    box-shadow: inset 0 0 20px rgba(255, 0, 51, 0.1), 0 0 40px rgba(255, 0, 51, 0.15);
+    padding: 2rem 1.5rem;
+    flex: 1;
+    background-color: #000000;
 }
 
-.cq-gate__title {
-    font-size: 2rem;
-    font-weight: 300;
+@media (min-width: 1024px) {
+    .login-gate__form-panel {
+        min-height: calc(100vh - 140px);
+        padding: 4rem;
+    }
+}
+
+/* ── Card (Styled to match solid white design with blue border) ── */
+.login-gate__card {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+    padding: 3rem 2.5rem;
+    background: #ffffff !important; /* solid white card — forced, no theme dependency */
+    border: 3px solid var(--color-accent) !important; /* thick blue border */
+    border-radius: 32px !important;
+    box-shadow: 0 0 40px var(--color-accent-glow), 0 20px 50px rgba(0, 0, 0, 0.4) !important;
+    color: var(--color-gray-900);
+}
+
+/* ── Card Header & Title ── */
+.login-gate__card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+}
+
+.login-gate__card-header-icon {
+    color: #000000;
+    fill: #ffffff;
+    flex-shrink: 0;
+}
+
+.login-gate__card-title {
+    font-size: var(--text-4xl);
+    font-weight: var(--font-weight-bold);
     letter-spacing: -0.02em;
-    margin-bottom: 8px;
+    color: var(--color-gray-900);
 }
 
-.cq-gate__desc {
-    color: var(--color-text-muted);
-    font-size: 1rem;
-    line-height: 1.5;
-    margin-bottom: 32px;
-}
-
-.cq-gate__form {
+/* ── Form ── */
+.login-gate__form {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--spacing-4);
+    margin-top: var(--spacing-6);
 }
 
-/* ── Input ── */
-.cq-gate__input-wrap {
+.login-gate__desc-text {
+    color: var(--color-gray-600);
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: var(--spacing-2);
+}
+
+/* ── Input (Adjusted for white input on grey card) ── */
+.login-gate__input-wrap {
     display: flex;
     align-items: center;
-    background: rgba(0, 0, 0, 0.4);
-    border: 2px solid rgba(255, 0, 51, 0.2);
-    border-radius: 12px;
-    padding: 0 24px;
-    height: 48px;
+    background: #ffffff;
+    border: 2px solid var(--color-gray-300);
+    border-radius: var(--radius-lg);
+    padding: 0 var(--spacing-5);
+    height: var(--control-height);
     transition: all 0.3s ease;
 }
 
-.cq-gate__input-wrap:focus-within {
-    border-color: rgba(255, 0, 51, 0.6);
-    background: rgba(0, 0, 0, 0.7);
-    box-shadow: 0 0 20px rgba(255, 0, 51, 0.15), 0 0 0 4px rgba(255, 0, 51, 0.1);
+.login-gate__input-wrap:focus-within {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 12px var(--color-accent-glow), 0 0 0 3px color-mix(in srgb, var(--color-accent) 15%, transparent);
 }
 
-.cq-gate__input-wrap--error {
-    border-color: rgba(255, 0, 51, 0.8);
-    box-shadow: 0 0 10px rgba(255, 0, 51, 0.3);
-}
-
-.cq-gate__input {
+.login-gate__input {
     flex: 1;
     min-width: 0;
     background: transparent;
     border: none;
     outline: none;
-    color: #fff;
-    font-size: 1.15rem;
-    letter-spacing: 0.05em;
+    color: var(--color-gray-900);
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
     text-align: left;
 }
 
-.cq-gate__input::placeholder {
-    color: rgba(255, 255, 255, 0.15);
+.login-gate__input::placeholder {
+    color: var(--color-gray-400);
+    opacity: 0.8;
     letter-spacing: normal;
-    font-size: 1.05rem;
+    font-size: 1rem;
 }
 
-.cq-gate__input::-ms-reveal,
-.cq-gate__input::-ms-clear {
+.login-gate__input::-ms-reveal,
+.login-gate__input::-ms-clear {
     display: none;
 }
 
-.cq-gate__toggle {
+/* Force circles for password dots */
+.login-gate__input[type="password"] {
+    -webkit-text-security: disc !important;
+    letter-spacing: 0.15em;
+    font-family: Verdana, sans-serif;
+}
+
+.login-gate__input[type="password"]::placeholder {
+    letter-spacing: normal;
+    font-family: var(--font-sans);
+}
+
+/* ── Toggle (eye icon) ── */
+.login-gate__toggle {
     flex-shrink: 0;
     background: none;
     border: none;
-    color: rgba(255, 255, 255, 0.3);
+    color: var(--color-gray-400);
     cursor: pointer;
     padding: 0.5rem;
     margin-right: -0.25rem;
@@ -237,67 +307,120 @@
     justify-content: center;
 }
 
-.cq-gate__toggle:hover {
-    color: #fff;
+.login-gate__toggle:hover {
+    color: var(--color-gray-700);
 }
 
-.cq-gate__error {
+/* ── Error ── */
+.login-gate__error {
     color: #ef4444;
-    font-weight: 500;
+    font-weight: var(--font-weight-semibold);
     font-size: 0.95rem;
 }
 
+/* ── Actions Container ── */
+.login-gate__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+}
+
 /* ── Submit Button ── */
-.cq-gate__submit {
+.login-gate__submit {
     position: relative;
+    width: 100%;
     height: 48px;
     border-radius: 12px;
     border: none;
     color: #fff;
     font-size: 1.15rem;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
     overflow: hidden;
-    background: linear-gradient(135deg, #FF0033, #c50027);
+    background: linear-gradient(135deg, var(--color-accent), var(--primary-700));
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.cq-gate__submit-text {
+.login-gate__submit-text {
     position: relative;
     z-index: 2;
 }
 
-.cq-gate__submit:hover:not(:disabled) {
+.login-gate__submit:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 15px 35px rgba(255, 0, 51, 0.3);
+    box-shadow: 0 15px 35px var(--color-accent-glow);
 }
 
-.cq-gate__submit:active:not(:disabled) {
+.login-gate__submit:active:not(:disabled) {
     transform: translateY(0);
 }
 
-.cq-gate__submit:disabled {
+.login-gate__submit:disabled {
     opacity: 0.5;
     cursor: not-allowed;
-    background: rgba(255, 255, 255, 0.05);
-    color: rgba(255, 255, 255, 0.3);
+    background: var(--color-gray-300);
+    color: var(--color-gray-500);
 }
 
-.cq-gate__submit-bg {
+.login-gate__submit-bg {
     position: absolute;
     inset: 0;
     background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.3), transparent);
     background-size: 200% 100%;
-    animation: shimmer 2s infinite linear;
+    animation: login-shimmer 2s infinite linear;
     pointer-events: none;
 }
 
-@keyframes shimmer {
-    0% {
-        background-position: -200% 0;
-    }
+@keyframes login-shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
 
-    100% {
-        background-position: 200% 0;
+/* ── Blue Footer ── */
+.login-footer {
+    background-color: var(--primary); /* brand blue */
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-4) var(--page-margin);
+    z-index: 20;
+    width: 100%;
+    margin-top: auto;
+}
+
+.login-footer__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-4);
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .login-footer__container {
+        flex-direction: row;
+        gap: var(--spacing-12);
     }
+}
+
+.login-footer__item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+.login-footer__icon {
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.login-footer__text {
+    color: #ffffff;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
 }

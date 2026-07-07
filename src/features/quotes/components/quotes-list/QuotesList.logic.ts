@@ -95,7 +95,8 @@ export function useQuotesList(entityFilter?: EntityFilter) {
                     agencies (name),
                     contacts (name)
                 `, { count: 'exact' })
-                .eq('user_id', user.id);
+                .eq('user_id', user.id)
+                .is('deleted_at', null);
 
             // Filter by entity if provided
             if (entityFilter) {
@@ -267,6 +268,7 @@ export function useQuotesList(entityFilter?: EntityFilter) {
                 .from('quotes')
                 .select('created_at')
                 .eq('user_id', user.id)
+                .is('deleted_at', null)
                 .order('created_at', { ascending: true });
 
             if (data && data.length > 0) {

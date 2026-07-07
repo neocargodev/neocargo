@@ -1,11 +1,4 @@
-export interface CatalogItem {
-    id: string;
-    name: string;
-    price: number;
-    unit: string;
-    currency: 'GTQ' | 'USD';
-    category: string;
-}
+import type { CatalogItem } from '@/features/catalog/useCatalog';
 
 export interface CatalogCategory {
     name: string;

@@ -110,9 +110,9 @@ export function QuoteRow({ quote, entityFilter, onMutate }: QuoteRowProps) {
 
             <ConfirmDialog
                 open={showDeleteConfirm}
-                title="Eliminar cotización"
-                message={`¿Estás seguro de eliminar la cotización ${quote.quote_number}? Esta acción no se puede deshacer.`}
-                confirmLabel="Eliminar"
+                title="Mover a la papelera"
+                message={`¿Estás seguro de mover la cotización ${quote.quote_number} a la papelera? Podrás restaurarla o eliminarla definitivamente desde allí.`}
+                confirmLabel="Mover a la papelera"
                 cancelLabel="Cancelar"
                 destructive
                 onConfirm={handleDeleteConfirm}

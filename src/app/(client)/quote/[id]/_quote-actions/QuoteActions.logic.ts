@@ -9,10 +9,12 @@ export function useQuoteActions(quoteId: string, initialStatus?: string) {
     const [responseAction, setResponseAction] = useState<string | null>(
         alreadyResponded ? initialStatus! : null
     );
+    const [error, setError] = useState<string | null>(null);
 
     const handleRespond = useCallback(async (action: 'accepted' | 'rejected') => {
         if (responded) return; // already responded, no-op
         setResponding(true);
+        setError(null);
         try {
             const storedCode = sessionStorage.getItem(`quote_code_${quoteId}`) || '';
             const res = await fetch(`/api/quotes/${quoteId}/respond`, {
@@ -21,18 +23,18 @@ export function useQuoteActions(quoteId: string, initialStatus?: string) {
                 body: JSON.stringify({ action, code: storedCode }),
             });
             const data = await res.json();
-            if (!res.ok) throw new Error(data.error);
+            if (!res.ok) throw new Error(data.error || 'Error al procesar la respuesta');
 
             // API returns { success: true, action: 'accepted' | 'rejected' }
             setResponded(true);
             setResponseAction(data.action);
-        } catch {
-            // Silently fail — the DB protects against duplicates
-            // If something truly went wrong the user can reload and try again
+        } catch (err: unknown) {
+            const message = err instanceof Error ? err.message : 'Error desconocido. Intenta de nuevo.';
+            setError(message);
         } finally {
             setResponding(false);
         }
     }, [quoteId, responded]);
 
-    return { responding, responded, responseAction, handleRespond };
+    return { responding, responded, responseAction, handleRespond, error };
 }

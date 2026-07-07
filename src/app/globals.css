@@ -6,7 +6,7 @@
      Organizado por propósito, no por shade.
      ═══════════════════════════════════════ */
 
-  --primary: #E21C3F;
+  --primary: #0039f5;
   --primary-600: color-mix(in srgb, var(--primary) 92%, #1e1e1e);
   --primary-700: color-mix(in srgb, var(--primary) 84%, #1e1e1e);
 
@@ -16,6 +16,7 @@
   --bg-primary: #F0F0F3;
   --bg-secondary: rgba(255, 255, 255, 0.6);
   --bg-tertiary: #ffffff;
+  --color-white: #ffffff;
 
   /* ═══════════════════════════════════════
      LABELS — Texto (1 base + opacidades)
@@ -58,7 +59,7 @@
   --state-violet-bg: #E7DFF6;
   --state-violet-fg: #6D4CCF;
   --state-rose-bg: rgba(226, 28, 63, 0.12);
-  --state-rose-fg: var(--primary-700);
+  --state-rose-fg: #E21C3F;
 
   --info: var(--state-blue-fg);
   --info-soft: var(--state-blue-bg);
@@ -132,7 +133,7 @@ html[data-theme="dark"] {
   /* ═══════════════════════════════════════
      DARK MODE — Apple HIG Structure
      ═══════════════════════════════════════ */
-  --primary: #F03A4F;
+  --primary: #0039f5;
 
   --bg-primary: #0A0A0A;
   --bg-secondary: #161616;
@@ -161,6 +162,7 @@ html[data-theme="dark"] {
   --state-violet-bg: #221C30;
   --state-violet-fg: #9A7BFF;
   --state-rose-bg: rgba(240, 58, 79, 0.15);
+  --state-rose-fg: #F03A4F;
 
   --shadow-primary: 0 30px 60px -15px rgba(0, 0, 0, 0.12);
   --shadow-secondary: 0 10px 40px -10px rgba(0, 0, 0, 0.18);
@@ -171,7 +173,7 @@ html[data-theme="dark"] {
 }
 
 @theme {
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
 
   /* ═══════════════════════════════════════

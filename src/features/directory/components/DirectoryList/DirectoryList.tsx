@@ -8,6 +8,7 @@ import { DirectorySegment } from '../DirectoryHeader/DirectoryHeader.types';
 import { EntityCard } from '../EntityCard/EntityCard';
 import { AddQuoteButton } from '@/components/ui/button/AddQuoteButton/AddQuoteButton';
 import { EmptyState } from '@/components/ui/empty-state/EmptyState';
+import { Card } from '@/components/ui/card/Card';
 import './DirectoryList.styles.css';
 
 
@@ -105,21 +106,25 @@ export function DirectoryList({
                     ))}
                 </div>
             ) : error ? (
-                <EmptyState
-                    icon={AlertCircle}
-                    title="Error al cargar el directorio"
-                    description={error}
-                    className="directory-empty-state-override"
-                />
+                <Card className="directory-empty-card">
+                    <EmptyState
+                        icon={AlertCircle}
+                        title="Error al cargar el directorio"
+                        description={error}
+                        className="directory-empty-state-override"
+                    />
+                </Card>
             ) : items.length === 0 ? (
-                <EmptyState
-                    icon={FileText}
-                    title={search || activeSegment !== 'todos' ? "No se encontraron resultados" : "No hay registros en el directorio"}
-                    description={search || activeSegment !== 'todos' ? "Intenta ajustar tus filtros o búsqueda." : "Comienza agregando tu primer cliente, marca o contacto."}
-                    actionLabel={search || activeSegment !== 'todos' ? undefined : "Agregar registro"}
-                    onAction={search || activeSegment !== 'todos' ? undefined : onAdd}
-                    className="directory-empty-state-override"
-                />
+                <Card className="directory-empty-card">
+                    <EmptyState
+                        icon={FileText}
+                        title={search || activeSegment !== 'todos' ? "No se encontraron resultados" : "No hay registros en el directorio"}
+                        description={search || activeSegment !== 'todos' ? "Intenta ajustar tus filtros o búsqueda." : "Comienza agregando tu primer cliente, marca o contacto."}
+                        actionLabel={search || activeSegment !== 'todos' ? undefined : "Agregar registro"}
+                        onAction={search || activeSegment !== 'todos' ? undefined : onAdd}
+                        className="directory-empty-state-override"
+                    />
+                </Card>
             ) : (
                 <div className="directory-grid">
                     {items.map((item) => (

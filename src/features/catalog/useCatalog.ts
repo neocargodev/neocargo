@@ -72,21 +72,21 @@ export function useCatalog() {
         if (!user) return;
         const { error } = await supabase.from('item_templates').insert({ ...payload, user_id: user.id });
         if (error) { showToast('error', error.message); return; }
-        showToast('success', 'Servicio agregado');
+        showToast('success', 'Item agregado');
         await mutate();
     };
 
     const updateItem = async (id: string, payload: Partial<CatalogItem>) => {
         const { error } = await supabase.from('item_templates').update(payload).eq('id', id);
         if (error) { showToast('error', error.message); return; }
-        showToast('success', 'Servicio actualizado');
+        showToast('success', 'Item actualizado');
         await mutate();
     };
 
     const deleteItem = async (id: string) => {
         const { error } = await supabase.from('item_templates').delete().eq('id', id);
         if (error) { showToast('error', error.message); return; }
-        showToast('success', 'Servicio eliminado');
+        showToast('success', 'Item eliminado');
         await mutate();
     };
 

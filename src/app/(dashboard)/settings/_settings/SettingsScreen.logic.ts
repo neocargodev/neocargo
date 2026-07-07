@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { useSettings } from '@/features/settings/useSettings';
+import { useSupabase } from '@/hooks/useSupabase';
+import { showToast } from '@/components/ui/toast/Toast';
 import type { SettingsTab, CompanySettings, TaxSetting, NotificationPreference, TermsSettings } from './SettingsScreen.types';
 
 const DEFAULT_COMPANY: CompanySettings = {
-    name: 'MAC ESTUDIOS, S.A.',
-    address: '2a Calle 15-45 zona 13 Guatemala, C.A.',
-    phone: '(502) 2339-1617',
-    email: 'gerencia@macestudios.com',
+    name: 'NEOCARGO',
+    address: 'Ciudad de Guatemala',
+    phone: '+502 9999 - 9999',
+    email: 'info@transneocargo.com',
     defaultCurrency: 'GTQ',
     logoUrl: null,
 };
@@ -29,13 +31,13 @@ const DEFAULT_TERMS: TermsSettings = {
 };
 
 export function useSettingsScreen() {
+    const supabase = useSupabase();
     const { settings, isLoading, isSaving, saveSettings } = useSettings();
     const [activeTab, setActiveTab] = useState<SettingsTab>('empresa');
     const [company, setCompany] = useState<CompanySettings>(DEFAULT_COMPANY);
     const [taxes, setTaxes] = useState<TaxSetting[]>(DEFAULT_TAXES);
     const [notifications, setNotifications] = useState<NotificationPreference[]>(DEFAULT_NOTIFICATIONS);
     const [terms, setTerms] = useState<TermsSettings>(DEFAULT_TERMS);
-
     useEffect(() => {
         const syncTimer = window.setTimeout(() => {
             setCompany({
@@ -85,6 +87,29 @@ export function useSettingsScreen() {
         );
     };
 
+    const addTax = () => {
+        setTaxes((prev) => [
+            ...prev,
+            {
+                id: String(Date.now()),
+                name: 'Nuevo impuesto',
+                rate: 0,
+                type: 'percentage',
+                active: true,
+            },
+        ]);
+    };
+
+    const deleteTax = (id: string) => {
+        setTaxes((prev) => prev.filter((t) => t.id !== id));
+    };
+
+    const updateTaxName = (id: string, name: string) => {
+        setTaxes((prev) =>
+            prev.map((t) => (t.id === id ? { ...t, name } : t))
+        );
+    };
+
     const toggleNotification = (id: string) => {
         setNotifications((prev) =>
             prev.map((n) => (n.id === id ? { ...n, enabled: !n.enabled } : n))
@@ -129,6 +154,9 @@ export function useSettingsScreen() {
         taxes,
         toggleTax,
         updateTaxRate,
+        addTax,
+        deleteTax,
+        updateTaxName,
         notifications,
         toggleNotification,
         terms,

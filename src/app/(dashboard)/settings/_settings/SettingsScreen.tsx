@@ -1,7 +1,8 @@
 'use client';
 
-import { Save } from 'lucide-react';
+import { Save, Plus, Trash2 } from 'lucide-react';
 import { SearchableSelect } from '@/components/ui/select/SearchableSelect/SearchableSelect';
+import { IconButton } from '@/components/ui/button/IconButton/IconButton';
 import { useSettingsScreen } from './SettingsScreen.logic';
 import './SettingsScreen.styles.css';
 
@@ -15,6 +16,9 @@ export function SettingsScreen() {
         taxes,
         toggleTax,
         updateTaxRate,
+        addTax,
+        deleteTax,
+        updateTaxName,
         terms,
         updateTerms,
         saveCurrentSettings,
@@ -113,33 +117,66 @@ export function SettingsScreen() {
                                     <div className="settings-taxes-list">
                                         {taxes
                                             .filter((t) => t.type === 'percentage')
-                                            .map((tax) => (
-                                                <div key={tax.id} className={`settings-tax-row ${!tax.active ? 'is-disabled' : ''}`}>
-                                                    <div className="settings-tax-main">
-                                                        <label className="settings-toggle">
-                                                            <input
-                                                                type="checkbox"
-                                                                checked={tax.active}
-                                                                onChange={() => toggleTax(tax.id)}
-                                                            />
-                                                            <span className="settings-toggle-slider"></span>
-                                                        </label>
-                                                        <span className="settings-tax-name">{tax.name}</span>
-                                                    </div>
-                                                    <div className="settings-tax-controls">
-                                                        <div className="settings-tax-input-group">
-                                                            <input
-                                                                type="number"
-                                                                className="settings-tax-rate"
-                                                                value={tax.rate}
-                                                                disabled={!tax.active}
-                                                                onChange={(e) => updateTaxRate(tax.id, parseFloat(e.target.value) || 0)}
-                                                            />
-                                                            <span className="settings-tax-unit">%</span>
+                                            .map((tax) => {
+                                                const isIva = tax.name.trim().toUpperCase() === 'IVA';
+                                                return (
+                                                    <div key={tax.id} className={`settings-tax-row ${!tax.active ? 'is-disabled' : ''}`}>
+                                                        <div className="settings-tax-main">
+                                                            <label className="settings-toggle">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    checked={tax.active}
+                                                                    onChange={() => toggleTax(tax.id)}
+                                                                />
+                                                                <span className="settings-toggle-slider"></span>
+                                                            </label>
+                                                            {isIva ? (
+                                                                <span className="settings-tax-name">{tax.name}</span>
+                                                            ) : (
+                                                                <input
+                                                                    type="text"
+                                                                    className="settings-tax-name-input"
+                                                                    value={tax.name}
+                                                                    onChange={(e) => updateTaxName(tax.id, e.target.value)}
+                                                                    placeholder="Nombre del impuesto"
+                                                                />
+                                                            )}
+                                                        </div>
+                                                        <div className="settings-tax-controls">
+                                                            <div className="settings-tax-input-group">
+                                                                <input
+                                                                    type="number"
+                                                                    className="settings-tax-rate"
+                                                                    value={tax.rate}
+                                                                    disabled={!tax.active}
+                                                                    onChange={(e) => updateTaxRate(tax.id, parseFloat(e.target.value) || 0)}
+                                                                />
+                                                                <span className="settings-tax-unit">%</span>
+                                                            </div>
+                                                            {!isIva && (
+                                                                <IconButton
+                                                                    icon={Trash2}
+                                                                    variant="danger"
+                                                                    title="Eliminar impuesto"
+                                                                    onClick={() => deleteTax(tax.id)}
+                                                                    className="settings-tax-delete-btn"
+                                                                />
+                                                            )}
                                                         </div>
                                                     </div>
-                                                </div>
-                                            ))}
+                                                );
+                                            })}
+                                        
+                                        <div className="settings-add-tax-container">
+                                            <button
+                                                type="button"
+                                                className="settings-add-tax-btn"
+                                                onClick={addTax}
+                                                title="Agregar impuesto"
+                                            >
+                                                <Plus size={20} />
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

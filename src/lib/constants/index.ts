@@ -8,7 +8,7 @@ export const APP_ROUTES = {
 export const DEFAULT_EXCHANGE_RATE = 7.8;
 
 /** Autosave debounce interval in milliseconds */
-export const AUTOSAVE_INTERVAL_MS = 30_000;
+export const AUTOSAVE_INTERVAL_MS = 3_000;
 
 /** Minimum Y-axis value for seasonality chart */
 export const CHART_MIN_Y_AXIS = 100_000;
@@ -26,5 +26,5 @@ export const UNIT_OPTIONS = [
 /** WhatsApp template defaults (override from user settings when available) */
 export const WHATSAPP_DEFAULTS = {
     senderName: 'Marco',
-    companyName: 'Mac Estudios',
+    companyName: 'Neo Cargo',
 } as const;

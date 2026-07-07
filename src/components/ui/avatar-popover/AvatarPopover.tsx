@@ -1,6 +1,6 @@
 'use client';
 
-import { Settings, LogOut } from 'lucide-react';
+import { Settings, LogOut, Shield } from 'lucide-react';
 import { useAvatarPopoverLogic } from './AvatarPopover.logic';
 import type { AvatarPopoverProps } from './AvatarPopover.types';
 import './AvatarPopover.styles.css';
@@ -15,6 +15,7 @@ export function AvatarPopover({
     companyName,
     email,
     onSettings,
+    onSecurity,
     onLogout,
 }: AvatarPopoverProps) {
     useAvatarPopoverLogic(open, onClose);
@@ -33,6 +34,10 @@ export function AvatarPopover({
                 <button className="avatar-popover__item" onClick={() => { onSettings(); onClose(); }}>
                     <Settings size={16} />
                     Configuración
+                </button>
+                <button className="avatar-popover__item" onClick={() => { onSecurity(); onClose(); }}>
+                    <Shield size={16} />
+                    Seguridad
                 </button>
                 <div className="avatar-popover__divider" />
                 <button className="avatar-popover__item avatar-popover__item--danger" onClick={onLogout}>

@@ -1,7 +1,9 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, useSpring, useTransform, AnimatePresence } from 'motion/react';
+import { Eye, X } from 'lucide-react';
 import { SpotlightCard } from '@/components/ui/spotlight-card/SpotlightCard';
 import { scrollFadeUp, totalSpringConfig } from '../_client-quote/ClientQuoteScreen.animations';
 import { useQuoteActions } from './QuoteActions.logic';
@@ -75,10 +77,18 @@ export const QuoteActions = ({
     showAgencyCommission = false,
 }: QuoteActionsProps) => {
     const { responding, responded, responseAction, handleRespond } = useQuoteActions(quoteId, status);
+    const [showLightbox, setShowLightbox] = useState(false);
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
+
     const normalizedExchangeRate = Number(exchangeRate);
     const effectiveExchangeRate = Number.isFinite(normalizedExchangeRate) && normalizedExchangeRate > 0
         ? normalizedExchangeRate
         : DEFAULT_EXCHANGE_RATE;
+    const targetQuoteId = quote.id || quoteId;
     const extrasTotal = calculateExtrasTotal(subtotal, extras);
     const preTaxTotal = subtotal + extrasTotal;
     const { taxableBase } = calculateTaxSummary(preTaxTotal, taxes);
@@ -175,7 +185,52 @@ export const QuoteActions = ({
                     </div>
                 </SpotlightCard>
                 <ExportButtons quote={quote} showAgencyCommission={showAgencyCommission} />
+
+                {quote.delivery_photo_url && (
+                    <div className="cq-delivery-photo-section">
+                        <h3 className="cq-delivery-photo-title">Comprobante de Entrega</h3>
+                        <div 
+                            className="cq-delivery-photo-card" 
+                            onClick={() => setShowLightbox(true)}
+                            style={{ cursor: 'pointer' }}
+                        >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img 
+                                src={`/api/quotes/${targetQuoteId}/delivery-photo?k=${encodeURIComponent(quote.delivery_photo_url)}`} 
+                                alt="Comprobante de entrega" 
+                                className="cq-delivery-photo-img" 
+                            />
+                            <div className="cq-delivery-photo-overlay">
+                                <Eye size={20} />
+                                <span>Ver en pantalla completa</span>
+                            </div>
+                        </div>
+                    </div>
+                )}
             </motion.div>
+
+            {showLightbox && mounted && createPortal(
+                <div 
+                    className="cq-delivery-photo-lightbox"
+                    onClick={() => setShowLightbox(false)}
+                >
+                    <button 
+                        className="cq-delivery-photo-lightbox-close"
+                        onClick={() => setShowLightbox(false)}
+                        title="Cerrar"
+                    >
+                        <X size={18} />
+                    </button>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img 
+                        src={`/api/quotes/${targetQuoteId}/delivery-photo?k=${encodeURIComponent(quote.delivery_photo_url!)}`} 
+                        alt="Comprobante a pantalla completa" 
+                        className="cq-delivery-photo-lightbox-img" 
+                        onClick={(e) => e.stopPropagation()} 
+                    />
+                </div>,
+                document.body
+            )}
 
             {/* ── Footer / Decision ── */}
             {allowClientApproval && (

@@ -216,13 +216,17 @@ export function useQuoteEditorLogic(quoteId?: string, readOnly = false) {
 
         const currentForm = useQuoteEditorStore.getState().form;
         const savedUuid = result.data?.public_uuid || currentForm.public_uuid;
-        if (!savedUuid) {
+        if (!savedUuid && !currentForm.quoteNumber) {
             showToast('error', 'No se pudo generar el link');
             return { success: false };
         }
 
-        // Build the message with view type
-        const url = `${window.location.origin}/quote/${savedUuid}?view=${viewType}`;
+        // Build the message with view type using clean quote number (e.g., 001-07-2026)
+        const quoteNumber = currentForm.quoteNumber || '';
+        const cleanQuoteNumber = quoteNumber.toUpperCase().startsWith('NEO-')
+            ? quoteNumber.slice(4)
+            : quoteNumber;
+        const url = `${window.location.origin}/quote/${cleanQuoteNumber || savedUuid}?view=${viewType}`;
         const contactName = currentForm.contact?.name?.split(' ')[0] || '';
         const greeting = contactName ? `Hola ${contactName}` : 'Hola';
         const code = currentForm.accessCode;
@@ -281,7 +285,11 @@ export function useQuoteEditorLogic(quoteId?: string, readOnly = false) {
     const handleDownload = async (format: 'pdf' | 'excel', viewType: 'agency' | 'client' = 'client') => {
         try {
             const showAgencyCommission = viewType === 'agency';
-            const clientUrl = `${window.location.origin}/quote/${form.public_uuid || ''}?view=${viewType}`;
+            const quoteNumber = form.quoteNumber || '';
+            const cleanQuoteNumber = quoteNumber.toUpperCase().startsWith('NEO-')
+                ? quoteNumber.slice(4)
+                : quoteNumber;
+            const clientUrl = `${window.location.origin}/quote/${cleanQuoteNumber || form.public_uuid || ''}?view=${viewType}`;
 
             const quoteAdapter: PdfQuoteData = {
                 quote_number: form.quoteNumber || 'Borrador',

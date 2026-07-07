@@ -1,8 +1,10 @@
-import { useState } from 'react';
-import { Copy, GripVertical, Plus, Trash2 } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { Copy, GripVertical, Plus, Search, Trash2, X } from 'lucide-react';
+import { useCatalog } from '@/features/catalog/useCatalog';
 
 import { IconButton } from '@/components/ui/button/IconButton/IconButton';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog/ConfirmDialog';
+import { Portal } from '@/components/ui/portal/Portal';
 import { SearchableSelect } from '@/components/ui/select/SearchableSelect/SearchableSelect';
 import { UNIT_OPTIONS } from '@/lib/constants';
 import { NumericInput } from '@/components/ui/input/NumericInput';
@@ -47,6 +49,31 @@ export function EditorSections({
     onUpdateItemPrice,
     onUpdateItemUnit,
 }: EditorSectionsProps) {
+    const { items: catalogItems } = useCatalog();
+    const [catalogPickerFor, setCatalogPickerFor] = useState<{ sectionId: string; itemId: string } | null>(null);
+    const [catalogSearch, setCatalogSearch] = useState('');
+    const catalogSearchRef = useRef<HTMLInputElement>(null);
+
+    // Auto-focus search input when catalog picker opens
+    useEffect(() => {
+        if (catalogPickerFor && catalogSearchRef.current) {
+            catalogSearchRef.current.focus();
+        }
+    }, [catalogPickerFor]);
+
+    const handleOpenCatalogPicker = (sectionId: string, itemId: string) => {
+        setCatalogSearch('');
+        setCatalogPickerFor({ sectionId, itemId });
+    };
+
+    const handleSelectCatalogItem = (catItem: typeof catalogItems[number]) => {
+        if (!catalogPickerFor) return;
+        onUpdateItemName(catalogPickerFor.sectionId, catalogPickerFor.itemId, catItem.name);
+        onUpdateItemPrice(catalogPickerFor.sectionId, catalogPickerFor.itemId, catItem.price);
+        onUpdateItemUnit(catalogPickerFor.sectionId, catalogPickerFor.itemId, catItem.unit);
+        setCatalogPickerFor(null);
+    };
+
     // State for confirm dialog when switching to global with existing items
     const [confirmSwitch, setConfirmSwitch] = useState<{ sectionId: string; itemsTotal: number } | null>(null);
 
@@ -241,11 +268,21 @@ export function EditorSections({
                                     /* ── Editable item ── */
                                     <div className="item-editable">
                                         <div className="item-row-top">
+                                            <button
+                                                type="button"
+                                                className="item-row-catalog-picker-btn"
+                                                title="seleccionar del catálogo"
+                                                onClick={() => handleOpenCatalogPicker(section.id, item.id)}
+                                            >
+                                                <Plus size={12} strokeWidth={2.5} />
+                                            </button>
                                             <input
                                                 className="item-description-input"
-                                                placeholder="Descripción del item..."
+                                                placeholder="descripción del item..."
                                                 value={item.name}
-                                                onChange={(e) => onUpdateItemName(section.id, item.id, e.target.value)}
+                                                onChange={(e) => {
+                                                    onUpdateItemName(section.id, item.id, e.target.value);
+                                                }}
                                             />
                                             <IconButton icon={Trash2} variant="danger" title="Eliminar item" onClick={() => onRemoveItem(section.id, item.id)} />
                                         </div>
@@ -346,6 +383,57 @@ export function EditorSections({
             onConfirm={handleConfirmGlobalSwitch}
             onCancel={() => setConfirmSwitch(null)}
         />
+
+        {/* ─── Catalog Picker Popup ─── */}
+        {catalogPickerFor !== null && (
+            <Portal>
+                <div className="catalog-picker-overlay" onClick={() => setCatalogPickerFor(null)}>
+                    <div className="catalog-picker" onClick={(e) => e.stopPropagation()}>
+                        <div className="catalog-picker__header">
+                            <span className="catalog-picker__title">seleccionar del catálogo</span>
+                            <button className="catalog-picker__close" onClick={() => setCatalogPickerFor(null)} aria-label="Cerrar">
+                                <X size={18} />
+                            </button>
+                        </div>
+                        <div className="catalog-picker__search">
+                            <Search size={16} className="catalog-picker__search-icon" />
+                            <input
+                                ref={catalogSearchRef}
+                                className="catalog-picker__search-input"
+                                placeholder="buscar item..."
+                                value={catalogSearch}
+                                onChange={(e) => setCatalogSearch(e.target.value)}
+                            />
+                        </div>
+                        <div className="catalog-picker__list">
+                            {(() => {
+                                const filtered = catalogItems.filter(cat =>
+                                    cat.name.toLowerCase().includes(catalogSearch.toLowerCase()) ||
+                                    cat.category.toLowerCase().includes(catalogSearch.toLowerCase())
+                                );
+                                if (filtered.length === 0) {
+                                    return <p className="catalog-picker__empty">no se encontraron items</p>;
+                                }
+                                return filtered.map((catItem) => (
+                                    <button
+                                        key={catItem.id}
+                                        type="button"
+                                        className="catalog-picker__item"
+                                        onClick={() => handleSelectCatalogItem(catItem)}
+                                    >
+                                        <span className="catalog-picker__item-name">{catItem.name.toLowerCase()}</span>
+                                        <span className="catalog-picker__item-details">
+                                            <span className="catalog-picker__item-category">{catItem.category.toLowerCase()}</span>
+                                            <span className="catalog-picker__item-price">{currencySymbol}{catItem.price}</span>
+                                        </span>
+                                    </button>
+                                ));
+                            })()}
+                        </div>
+                    </div>
+                </div>
+            </Portal>
+        )}
         </>
     );
 }

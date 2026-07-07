@@ -1,0 +1,116 @@
+@reference "../../../globals.css";
+
+.catalog-form-modal__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-6);
+}
+
+.catalog-form-modal__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-4);
+}
+
+.catalog-form-modal__field {
+    min-width: 0;
+}
+
+.catalog-form-modal__field--full {
+    grid-column: 1 / -1;
+}
+
+.catalog-form-modal__label {
+    display: block;
+    margin-bottom: 8px;
+    padding-left: 2px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--label-secondary);
+}
+
+.catalog-form-modal__input {
+    width: 100%;
+    height: var(--control-height);
+    border-radius: var(--radius-control);
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--separator);
+    transition: all var(--duration-fast) var(--ease-default);
+    padding: 0 var(--spacing-4);
+    font-size: var(--text-base);
+    color: var(--label-primary);
+}
+
+.catalog-form-modal__input::placeholder {
+    color: var(--label-tertiary);
+}
+
+.catalog-form-modal__input:hover {
+    border-color: var(--label-tertiary);
+}
+
+.catalog-form-modal__input:focus {
+    outline: none;
+    border-color: var(--label-secondary);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--label-secondary) 10%, transparent);
+    background: var(--bg-tertiary);
+}
+
+.catalog-form-modal__textarea {
+    width: 100%;
+    min-height: 100px;
+    border-radius: var(--radius-control);
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--separator);
+    transition: all var(--duration-fast) var(--ease-default);
+    padding: var(--spacing-3) var(--spacing-4);
+    font-size: var(--text-base);
+    color: var(--label-primary);
+    resize: vertical;
+}
+
+.catalog-form-modal__textarea:hover {
+    border-color: var(--label-tertiary);
+}
+
+.catalog-form-modal__textarea:focus {
+    outline: none;
+    border-color: var(--label-secondary);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--label-secondary) 10%, transparent);
+    background: var(--bg-tertiary);
+}
+
+.category-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.category-suggestion-pill {
+    font-size: var(--text-xs);
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--separator-opaque);
+    color: var(--label-secondary);
+    cursor: pointer;
+    transition: all var(--duration-fast);
+}
+
+.category-suggestion-pill:hover {
+    background-color: var(--color-overlay);
+    color: var(--label-primary);
+    border-color: var(--label-tertiary);
+}
+
+@media (max-width: 768px) {
+    .catalog-form-modal__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.catalog-form-modal__field .searchable-select,
+.catalog-form-modal__field .searchable-select__input {
+    width: 100%;
+}

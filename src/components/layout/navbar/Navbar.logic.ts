@@ -17,10 +17,24 @@ export function useNavbarLogic(propActivePath?: string) {
     const { navItems } = useSidebarLogic();
     const isMobile = useIsMobile();
 
-    const isItemActive = (item: NavItem) =>
-        item.path === '/dashboard'
+    const isItemActive = (item: NavItem) => {
+        let active = item.path === '/dashboard'
             ? activePath === '/dashboard'
             : activePath.startsWith(item.path);
+
+        if (active && item.path !== '/dashboard') {
+            const moreSpecificMatch = navItems.some(
+                (other) =>
+                    other.id !== item.id &&
+                    other.path.startsWith(item.path) &&
+                    other.path.length > item.path.length &&
+                    activePath.startsWith(other.path)
+            );
+            if (moreSpecificMatch) active = false;
+        }
+
+        return active;
+    };
 
     const navigateTo = (path: string) => router.push(path);
 
