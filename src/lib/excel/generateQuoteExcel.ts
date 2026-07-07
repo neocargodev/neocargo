@@ -116,6 +116,45 @@ export async function generateQuoteExcel(quote: PdfQuoteData, clientUrl: string,
             };
         }
 
+        // Add shipping and delivery info in Excel metadata
+        const extData = quote.data as any;
+        if (extData?.shippingDate) {
+            const shipRow = sheet.addRow([]);
+            shipRow.getCell('B').value = {
+                richText: [
+                    { text: 'Fecha de envío: ', font: fontBold },
+                    { text: new Date(extData.shippingDate).toLocaleDateString('es-GT'), font: fontRegular }
+                ]
+            };
+        }
+        if (extData?.deliveryDate) {
+            const delivRow = sheet.addRow([]);
+            delivRow.getCell('B').value = {
+                richText: [
+                    { text: 'Fecha de entrega: ', font: fontBold },
+                    { text: new Date(extData.deliveryDate).toLocaleDateString('es-GT'), font: fontRegular }
+                ]
+            };
+        }
+        if (extData?.shippingAddress?.details || extData?.shippingAddress?.municipality) {
+            const formatAddress = (addr?: { department?: string; municipality?: string; zone?: string; details?: string }) => {
+                if (!addr) return '';
+                const parts = [];
+                if (addr.details) parts.push(addr.details);
+                if (addr.zone && addr.zone !== 'none' && addr.zone !== '') parts.push(`Zona ${addr.zone}`);
+                if (addr.municipality) parts.push(addr.municipality);
+                if (addr.department) parts.push(addr.department);
+                return parts.join(', ');
+            };
+            const addrRow = sheet.addRow([]);
+            addrRow.getCell('B').value = {
+                richText: [
+                    { text: 'Dirección de envío: ', font: fontBold },
+                    { text: formatAddress(extData.shippingAddress), font: fontRegular }
+                ]
+            };
+        }
+
         sheet.addRow([]);
 
         // Project Title & Description (with top border to mirror PDF headerBottom line)

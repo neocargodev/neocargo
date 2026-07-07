@@ -14,7 +14,8 @@ export function Select({
     placeholder = 'Seleccionar...',
     className = '',
     variant = 'default',
-    width
+    width,
+    disabled = false
 }: SelectProps) {
     const { isOpen, toggleOpen, close, containerRef, activeIndex, setActiveIndex } = useSelectLogic();
 
@@ -74,6 +75,7 @@ export function Select({
                 type="button"
                 className="select-trigger"
                 onClick={toggleOpen}
+                disabled={disabled}
                 aria-haspopup="listbox"
                 aria-expanded={isOpen}
                 data-state={isOpen ? 'open' : 'closed'}

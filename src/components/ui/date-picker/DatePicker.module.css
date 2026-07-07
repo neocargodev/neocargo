@@ -1,0 +1,205 @@
+.container {
+  position: relative;
+  width: 100%;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--bg-tertiary);
+  padding: 0 16px; 
+  border-radius: 8px;
+  border: 1px solid var(--separator);
+  height: var(--control-height, 48px);
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: left;
+}
+
+.trigger:hover, .triggerActive {
+  border-color: var(--label-tertiary);
+  box-shadow: none;
+}
+
+.value {
+  font-family: inherit;
+  font-size: var(--text-base);
+  color: var(--label-primary);
+  font-weight: 500;
+}
+
+.placeholder {
+  color: var(--label-tertiary);
+  font-weight: 400;
+}
+
+/* ── Calendar Popover ──────────────── */
+.popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 280px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--separator);
+  border-radius: 16px;
+  box-shadow: var(--shadow-secondary);
+  z-index: 1000;
+  padding: 16px;
+  color: var(--label-primary);
+  animation: slideIn 0.2s ease-out;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.monthTitle {
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: capitalize;
+  cursor: pointer;
+  padding: 4px 12px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--label-primary);
+}
+
+.monthTitle:hover {
+  background: var(--fill-primary);
+}
+
+.monthTitle span {
+  pointer-events: none;
+}
+
+.navBtn {
+  background: transparent;
+  border: none;
+  color: var(--label-secondary);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.navBtn:hover {
+  background: var(--fill-primary);
+  color: var(--label-primary);
+}
+
+.daysRow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 8px;
+}
+
+.dayLabel {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--label-secondary);
+  opacity: 0.8;
+}
+
+.calendarBody {
+  display: flex;
+  flex-direction: column;
+}
+
+.weekRow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--label-primary);
+}
+
+.cell:hover:not(.disabledCell) {
+  background: var(--fill-primary);
+}
+
+.disabledCell {
+  color: var(--label-tertiary);
+  opacity: 0.3;
+  cursor: default;
+}
+
+.selectedCell {
+  background: var(--primary) !important;
+  color: white !important;
+}
+
+.number {
+  pointer-events: none;
+}
+
+/* ── Year Selector ──────────────── */
+.yearGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 8px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--label-tertiary) transparent;
+}
+
+.yearGrid::-webkit-scrollbar {
+  width: 6px;
+}
+
+.yearGrid::-webkit-scrollbar-thumb {
+  background: var(--label-tertiary);
+  border-radius: 10px;
+}
+
+.yearCell {
+  padding: 8px;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 8px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transition: all 0.2s ease;
+  color: var(--label-primary);
+}
+
+.yearCell:hover {
+  background: var(--fill-primary);
+}
+
+.selectedYear {
+  background: var(--primary) !important;
+  color: white !important;
+  font-weight: 700;
+}

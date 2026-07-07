@@ -113,6 +113,9 @@ const createInitialData = (): QuoteFormData => ({
     observations: '',
     terms: '',
     deliveryPhotoUrl: null,
+    shippingDate: '',
+    deliveryDate: '',
+    shippingAddress: { department: '', municipality: '', zone: '', details: '' },
 });
 
 export const useQuoteEditorStore = create<QuoteEditorState>((set, get) => ({
@@ -307,6 +310,9 @@ export const useQuoteEditorStore = create<QuoteEditorState>((set, get) => ({
                     observations: q.notes || '',
                     terms: quoteData?.terms || '',
                     deliveryPhotoUrl: q.delivery_photo_url || null,
+                    shippingDate: quoteData?.shippingDate || '',
+                    deliveryDate: quoteData?.deliveryDate || '',
+                    shippingAddress: quoteData?.shippingAddress || { department: '', municipality: '', zone: '', details: '' },
                 }
             });
         } catch (err: unknown) {
@@ -389,7 +395,10 @@ export const useQuoteEditorStore = create<QuoteEditorState>((set, get) => ({
                     extras: form.extras,
                     taxes: normalizeTaxes(form.taxes),
                     terms: form.terms,
-                    allowClientApproval: form.allowClientApproval
+                    allowClientApproval: form.allowClientApproval,
+                    shippingDate: form.shippingDate || null,
+                    deliveryDate: form.deliveryDate || null,
+                    shippingAddress: form.shippingAddress || null,
                 }
             };
 

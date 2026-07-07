@@ -16,6 +16,14 @@ export interface EditorSectionsProps {
     hideHeaderCard?: boolean;
     projectName: string;
     description: string;
+    shippingDate?: string;
+    deliveryDate?: string;
+    shippingAddress?: {
+        department: string;
+        municipality: string;
+        zone?: string;
+        details: string;
+    };
     sections: QuoteSection[];
     options: EditorEntityOptions;
     selectedBrandId?: string;
@@ -35,6 +43,9 @@ export interface EditorSectionsProps {
     onCreateContact: (name: string) => Promise<void>;
     onProjectNameChange: (value: string) => void;
     onDescriptionChange: (value: string) => void;
+    onShippingDateChange?: (value: string) => void;
+    onDeliveryDateChange?: (value: string) => void;
+    onShippingAddressChange?: (value: { department: string; municipality: string; zone?: string; details: string }) => void;
     onAddSection: () => void;
     onDuplicateSection: (sectionId: string) => void;
     onRemoveSection: (sectionId: string) => void;

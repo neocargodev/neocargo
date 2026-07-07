@@ -8,6 +8,14 @@ export interface QuoteHeaderProps {
     brandName?: string;
     agencyName?: string;
     contactName?: string;
+    shippingDate?: string;
+    deliveryDate?: string;
+    shippingAddress?: {
+        department: string;
+        municipality: string;
+        zone?: string;
+        details: string;
+    };
 }
 
 export interface QuoteBodyProps {

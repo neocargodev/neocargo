@@ -87,6 +87,14 @@ export interface QuoteFormData {
     observations: string;
     terms: string;
     deliveryPhotoUrl?: string | null;
+    shippingDate?: string;
+    deliveryDate?: string;
+    shippingAddress?: {
+        department: string;
+        municipality: string;
+        zone?: string;
+        details: string;
+    };
 }
 
 // ── Canonical DB Row Types ──
@@ -113,7 +121,21 @@ export interface QuoteRow {
     total_final: number | null;
     total_base: number;
     notes: string | null;
-    data: { sections: QuoteSection[]; extras: QuoteExtra[]; taxes: QuoteTax[]; terms?: string; allowClientApproval?: boolean } | null;
+    data: { 
+        sections: QuoteSection[]; 
+        extras: QuoteExtra[]; 
+        taxes: QuoteTax[]; 
+        terms?: string; 
+        allowClientApproval?: boolean;
+        shippingDate?: string;
+        deliveryDate?: string;
+        shippingAddress?: {
+            department: string;
+            municipality: string;
+            zone?: string;
+            details: string;
+        };
+    } | null;
     project_name: string;
     description: string | null;
     access_code: string | null;

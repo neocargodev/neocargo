@@ -216,6 +216,9 @@ export function QuoteEditorScreen({ quoteId, readOnly = false }: QuoteEditorScre
                                     readOnly={readOnly}
                                     projectName={form.projectName}
                                     description={form.description}
+                                    shippingDate={form.shippingDate}
+                                    deliveryDate={form.deliveryDate}
+                                    shippingAddress={form.shippingAddress}
                                     sections={form.sections}
                                     options={options}
                                     selectedBrandId={form.brand?.id}
@@ -252,6 +255,9 @@ export function QuoteEditorScreen({ quoteId, readOnly = false }: QuoteEditorScre
                                     }}
                                     onProjectNameChange={(value) => updateForm('projectName', value)}
                                     onDescriptionChange={(value) => updateForm('description', value)}
+                                    onShippingDateChange={(value) => updateForm('shippingDate', value)}
+                                    onDeliveryDateChange={(value) => updateForm('deliveryDate', value)}
+                                    onShippingAddressChange={(value) => updateForm('shippingAddress', value)}
                                     onAddSection={addSection}
                                     onDuplicateSection={duplicateSection}
                                     onRemoveSection={removeSection}

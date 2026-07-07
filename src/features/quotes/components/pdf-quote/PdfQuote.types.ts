@@ -32,6 +32,14 @@ export interface PdfQuoteData {
         extras?: ClientQuoteAdjustment[];
         taxes?: (ClientQuoteAdjustment & { isAgencyCommission?: boolean })[];
         terms?: string;
+        shippingDate?: string;
+        deliveryDate?: string;
+        shippingAddress?: {
+            department: string;
+            municipality: string;
+            zone?: string;
+            details: string;
+        };
     };
     delivery_photo_url?: string | null;
 }

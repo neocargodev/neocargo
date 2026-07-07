@@ -12,4 +12,5 @@ export interface SelectProps {
     className?: string;
     variant?: 'default' | 'pill' | 'field';
     width?: string | number;
+    disabled?: boolean;
 }

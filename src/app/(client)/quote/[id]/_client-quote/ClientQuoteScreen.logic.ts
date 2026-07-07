@@ -31,6 +31,14 @@ interface ClientQuoteData {
     taxes: ClientQuoteEntity[];
     terms?: string;
     allowClientApproval?: boolean;
+    shippingDate?: string;
+    deliveryDate?: string;
+    shippingAddress?: {
+        department: string;
+        municipality: string;
+        zone?: string;
+        details: string;
+    };
 }
 
 interface ClientQuote {

@@ -102,6 +102,37 @@ export const PdfQuote = ({ quote, qrBase64, showAgencyCommission = false }: PdfQ
                                 <Text style={styles.detailsText}>Correo: {quote.company_info.email.toLowerCase()}</Text>
                             )}
                         </View>
+
+                        {/* Columna 3: Envío y Entrega */}
+                        {(quote.data?.shippingDate || quote.data?.deliveryDate || (quote.data?.shippingAddress?.details || quote.data?.shippingAddress?.municipality)) && (
+                            <View style={styles.detailsCol}>
+                                <Text style={styles.detailsHeading}>Envío y Entrega:</Text>
+                                {quote.data?.shippingDate && (
+                                    <Text style={styles.detailsText}>
+                                        F. Envío: {new Date(quote.data.shippingDate).toLocaleDateString('es-GT', { day: '2-digit', month: '2-digit', year: 'numeric' })}
+                                    </Text>
+                                )}
+                                {quote.data?.deliveryDate && (
+                                    <Text style={styles.detailsText}>
+                                        F. Entrega: {new Date(quote.data.deliveryDate).toLocaleDateString('es-GT', { day: '2-digit', month: '2-digit', year: 'numeric' })}
+                                    </Text>
+                                )}
+                                {(quote.data?.shippingAddress?.details || quote.data?.shippingAddress?.municipality) && (
+                                    <Text style={styles.detailsText}>
+                                        Destino: {(() => {
+                                            const addr = quote.data?.shippingAddress;
+                                            if (!addr) return '';
+                                            const parts = [];
+                                            if (addr.details) parts.push(addr.details);
+                                            if (addr.zone && addr.zone !== 'none' && addr.zone !== '') parts.push(`Zona ${addr.zone}`);
+                                            if (addr.municipality) parts.push(addr.municipality);
+                                            if (addr.department) parts.push(addr.department);
+                                            return parts.join(', ').toUpperCase();
+                                        })()}
+                                    </Text>
+                                )}
+                            </View>
+                        )}
                     </View>
 
                     {/* ── Tabla de Items ── */}

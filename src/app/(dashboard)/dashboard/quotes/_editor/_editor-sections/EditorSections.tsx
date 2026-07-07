@@ -12,11 +12,20 @@ import { NumericInput } from '@/components/ui/input/NumericInput';
 import type { EditorSectionsProps } from './EditorSections.types';
 import './EditorSections.styles.css';
 
+// New imports for logistics
+import { DatePicker } from '@/components/ui/date-picker/DatePicker';
+import { DEPARTAMENTOS } from '@/lib/constants/guatemala';
+import { cn } from '@/lib/utils/cn';
+import { Select } from '@/components/ui/select/Select';
+
 export function EditorSections({
     readOnly = false,
     hideHeaderCard = false,
     projectName,
     description,
+    shippingDate,
+    deliveryDate,
+    shippingAddress = { department: '', municipality: '', zone: '', details: '' },
     sections,
     options,
     selectedBrandId,
@@ -36,6 +45,9 @@ export function EditorSections({
     onCreateContact,
     onProjectNameChange,
     onDescriptionChange,
+    onShippingDateChange,
+    onDeliveryDateChange,
+    onShippingAddressChange,
     onAddSection,
     onDuplicateSection,
     onRemoveSection,
@@ -188,6 +200,137 @@ export function EditorSections({
                                 placeholder="Detalles del proyecto..."
                                 value={description}
                                 onChange={(event) => onDescriptionChange(event.target.value)}
+                            />
+                        )}
+                    </div>
+
+                    {/* Sección de Logística de Envío y Entrega */}
+                    <div className="form-group full">
+                        <div style={{ borderTop: '1px solid var(--separator)', margin: '16px 0 8px 0' }} />
+                    </div>
+
+                    <div className="form-group">
+                        <label className="form-label">Fecha de envío</label>
+                        {readOnly ? (
+                            <p className="form-value">{shippingDate ? new Date(shippingDate).toLocaleDateString('es-GT', { day: '2-digit', month: 'short', year: 'numeric' }) : '—'}</p>
+                        ) : (
+                            <DatePicker
+                                value={shippingDate || ''}
+                                onChange={(value) => onShippingDateChange?.(value)}
+                                placeholder="Fecha de envío..."
+                            />
+                        )}
+                    </div>
+
+                    <div className="form-group">
+                        <label className="form-label">Fecha de entrega</label>
+                        {readOnly ? (
+                            <p className="form-value">{deliveryDate ? new Date(deliveryDate).toLocaleDateString('es-GT', { day: '2-digit', month: 'short', year: 'numeric' }) : '—'}</p>
+                        ) : (
+                            <DatePicker
+                                value={deliveryDate || ''}
+                                onChange={(value) => onDeliveryDateChange?.(value)}
+                                placeholder="Fecha de entrega..."
+                            />
+                        )}
+                    </div>
+
+                    <div className="form-group">
+                        <label className="form-label">Departamento</label>
+                        {readOnly ? (
+                            <p className="form-value">{shippingAddress?.department || '—'}</p>
+                        ) : (
+                            <Select
+                                value={shippingAddress?.department || ''}
+                                placeholder="Departamento..."
+                                options={DEPARTAMENTOS.map((d) => ({ value: d.name, label: d.name }))}
+                                variant="field"
+                                onChange={(value) => {
+                                    onShippingAddressChange?.({
+                                        department: value,
+                                        municipality: '', // reset municipality
+                                        zone: '', // reset zone
+                                        details: shippingAddress?.details || ''
+                                    });
+                                }}
+                            />
+                        )}
+                    </div>
+
+                    <div className="form-group">
+                        <label className="form-label">Municipio</label>
+                        {readOnly ? (
+                            <p className="form-value">{shippingAddress?.municipality || '—'}</p>
+                        ) : (
+                            <Select
+                                value={shippingAddress?.municipality || ''}
+                                placeholder="Municipio..."
+                                options={DEPARTAMENTOS.find(d => d.name === shippingAddress?.department)?.municipios.map((m) => ({
+                                    value: m.name,
+                                    label: m.name
+                                })) || []}
+                                variant="field"
+                                disabled={!shippingAddress?.department}
+                                onChange={(value) => {
+                                    onShippingAddressChange?.({
+                                        department: shippingAddress?.department || '',
+                                        municipality: value,
+                                        zone: '', // reset zone
+                                        details: shippingAddress?.details || ''
+                                    });
+                                }}
+                            />
+                        )}
+                    </div>
+
+                    {/* Mostrar Zona sólo si aplica para este municipio */}
+                    {(() => {
+                        const selectedDept = DEPARTAMENTOS.find(d => d.name === shippingAddress?.department);
+                        const selectedMuni = selectedDept?.municipios.find(m => m.name === shippingAddress?.municipality);
+                        const muniZones = selectedMuni?.zones;
+                        const hasZones = muniZones && muniZones.length > 0;
+
+                        if (!hasZones) return null;
+
+                        return (
+                            <div className="form-group">
+                                <label className="form-label">Zona</label>
+                                {readOnly ? (
+                                    <p className="form-value">{shippingAddress?.zone ? `Zona ${shippingAddress.zone}` : '—'}</p>
+                                ) : (
+                                    <Select
+                                        value={shippingAddress?.zone || ''}
+                                        placeholder="Zona..."
+                                        options={muniZones.map((z) => ({ value: z.toString(), label: `Zona ${z}` }))}
+                                        variant="field"
+                                        onChange={(value) => {
+                                            onShippingAddressChange?.({
+                                                ...shippingAddress,
+                                                zone: value
+                                            });
+                                        }}
+                                    />
+                                )}
+                            </div>
+                        );
+                    })()}
+
+                    <div className="form-group full">
+                        <label className="form-label">Dirección detallada (Calle, avenida, aldea, caserío, colonia, casa...)</label>
+                        {readOnly ? (
+                            <p className="form-value">{shippingAddress?.details || '—'}</p>
+                        ) : (
+                            <input
+                                type="text"
+                                className="form-control"
+                                placeholder="Ej. Km 14.5 Carretera a El Salvador, Condominio Las Luces, Casa 25"
+                                value={shippingAddress?.details || ''}
+                                onChange={(e) => {
+                                    onShippingAddressChange?.({
+                                        ...shippingAddress,
+                                        details: e.target.value
+                                    });
+                                }}
                             />
                         )}
                     </div>

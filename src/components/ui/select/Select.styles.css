@@ -31,6 +31,12 @@
     cursor: pointer;
 }
 
+.select-trigger:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: var(--fill-secondary);
+}
+
 .select-trigger > span:first-child {
     white-space: nowrap;
     overflow: hidden;

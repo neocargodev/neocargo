@@ -106,6 +106,9 @@ function ClientQuoteInner({ quoteId }: ClientQuoteScreenProps) {
                         brandName={quote.brand_name}
                         agencyName={quote.agency_name}
                         contactName={quote.contact_name}
+                        shippingDate={quote.data?.shippingDate}
+                        deliveryDate={quote.data?.deliveryDate}
+                        shippingAddress={quote.data?.shippingAddress}
                     />
                 </motion.main>
             </div>
