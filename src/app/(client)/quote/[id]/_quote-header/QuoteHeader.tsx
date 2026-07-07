@@ -51,14 +51,13 @@ export const QuoteHeader = ({
 
     const logisticsItems = [
         shippingDate && { label: 'F. Envío', value: formatDate(shippingDate), color: '#3b82f6' },
-        deliveryDate && { label: 'F. Entrega', value: formatDate(deliveryDate), color: '#10b981' },
+        deliveryDate && { label: 'F. Entrega', value: formatDate(deliveryDate), color: '#3b82f6' },
         (shippingAddress?.details || shippingAddress?.municipality) && {
-            label: 'Lugar de Envío',
+            label: 'Lugar de Entrega',
             value: formatAddress(shippingAddress),
-            color: '#f59e0b',
-            isFullWidth: true
+            color: '#3b82f6'
         },
-    ].filter(Boolean) as { label: string; value: string; color: string; isFullWidth?: boolean }[];
+    ].filter(Boolean) as { label: string; value: string; color: string }[];
 
     const titleClass = (projectName?.length || 0) > 35 ? 'cq-hero__title--long' :
         (projectName?.length || 0) > 15 ? 'cq-hero__title--medium' : 'cq-hero__title--short';
@@ -126,8 +125,7 @@ export const QuoteHeader = ({
                             className="cq-meta-block" 
                             style={{ 
                                 '--meta-color': item.color,
-                                width: item.isFullWidth ? '100%' : 'auto',
-                                maxWidth: item.isFullWidth ? 'none' : '220px'
+                                maxWidth: '400px'
                             } as React.CSSProperties}
                         >
                             <div className="cq-meta-block__header">
@@ -136,7 +134,7 @@ export const QuoteHeader = ({
                             <span 
                                 className="cq-meta-block__value" 
                                 style={{ 
-                                    fontSize: item.isFullWidth ? 'var(--text-base)' : 'var(--text-lg)',
+                                    fontSize: 'var(--text-lg)',
                                     lineHeight: 1.4
                                 }}
                             >

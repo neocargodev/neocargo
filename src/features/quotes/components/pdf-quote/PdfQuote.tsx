@@ -106,7 +106,7 @@ export const PdfQuote = ({ quote, qrBase64, showAgencyCommission = false }: PdfQ
                         {/* Columna 3: Envío y Entrega */}
                         {(quote.data?.shippingDate || quote.data?.deliveryDate || (quote.data?.shippingAddress?.details || quote.data?.shippingAddress?.municipality)) && (
                             <View style={styles.detailsCol}>
-                                <Text style={styles.detailsHeading}>Envío y Entrega:</Text>
+                                <Text style={styles.detailsHeading}>Entrega y Logística:</Text>
                                 {quote.data?.shippingDate && (
                                     <Text style={styles.detailsText}>
                                         F. Envío: {new Date(quote.data.shippingDate).toLocaleDateString('es-GT', { day: '2-digit', month: '2-digit', year: 'numeric' })}
@@ -119,7 +119,7 @@ export const PdfQuote = ({ quote, qrBase64, showAgencyCommission = false }: PdfQ
                                 )}
                                 {(quote.data?.shippingAddress?.details || quote.data?.shippingAddress?.municipality) && (
                                     <Text style={styles.detailsText}>
-                                        Destino: {(() => {
+                                        Lugar de Entrega: {(() => {
                                             const addr = quote.data?.shippingAddress;
                                             if (!addr) return '';
                                             const parts = [];

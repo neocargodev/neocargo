@@ -146,13 +146,13 @@ export async function generateQuoteExcel(quote: PdfQuoteData, clientUrl: string,
                 if (addr.department) parts.push(addr.department);
                 return parts.join(', ');
             };
-            const addrRow = sheet.addRow([]);
-            addrRow.getCell('B').value = {
-                richText: [
-                    { text: 'Dirección de envío: ', font: fontBold },
-                    { text: formatAddress(extData.shippingAddress), font: fontRegular }
-                ]
-            };
+             const addrRow = sheet.addRow([]);
+             addrRow.getCell('B').value = {
+                 richText: [
+                     { text: 'Dirección de entrega: ', font: fontBold },
+                     { text: formatAddress(extData.shippingAddress), font: fontRegular }
+                 ]
+             };
         }
 
         sheet.addRow([]);
