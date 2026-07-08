@@ -12,8 +12,26 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://neocargo.vercel.app'),
   title: "Neo Cargo",
   description: "Sistema de gestión y cotizaciones premium para Neo Cargo",
+  icons: {
+    icon: "/images/neo-cargo-isotipo-bg.jpg",
+    shortcut: "/images/neo-cargo-isotipo-bg.jpg",
+    apple: "/images/neo-cargo-isotipo-bg.jpg",
+  },
+  openGraph: {
+    title: "Neo Cargo",
+    description: "Sistema de gestión y cotizaciones premium para Neo Cargo",
+    images: [
+      {
+        url: "/images/OG Image_01.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Neo Cargo",
+      },
+    ],
+  },
 };
 
 export default async function RootLayout({
