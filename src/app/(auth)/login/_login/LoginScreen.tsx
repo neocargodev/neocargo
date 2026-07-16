@@ -86,8 +86,8 @@ export function LoginScreen() {
                             <Image
                                 src="/images/login_image.png"
                                 alt="Neo Cargo Trucks"
-                                width={550}
-                                height={320}
+                                width={1000}
+                                height={580}
                                 className="login-gate__brand-image"
                                 priority
                             />
