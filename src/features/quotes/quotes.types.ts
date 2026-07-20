@@ -87,6 +87,7 @@ export interface QuoteFormData {
     observations: string;
     terms: string;
     deliveryPhotoUrl?: string | null;
+    deliveryNotes?: string | null;
     shippingDate?: string;
     deliveryDate?: string;
     shippingAddress?: {
@@ -149,13 +150,14 @@ export interface QuoteRow {
     agencies: QuoteJoinEntity | QuoteJoinEntity[] | null;
     contacts: QuoteJoinEntity | QuoteJoinEntity[] | null;
     delivery_photo_url: string | null;
+    delivery_notes: string | null;
 }
 
 /** Used by the quote editor store. */
 export type EditorQuoteRow = Pick<QuoteRow,
     'id' | 'quote_number' | 'public_uuid' | 'status' | 'currency' | 'exchange_rate' |
     'subtotal' | 'tax' | 'total' | 'notes' | 'data' | 'project_name' | 'description' |
-    'access_code' | 'brand_id' | 'agency_id' | 'contact_id' | 'brands' | 'agencies' | 'contacts' | 'delivery_photo_url'
+    'access_code' | 'brand_id' | 'agency_id' | 'contact_id' | 'brands' | 'agencies' | 'contacts' | 'delivery_photo_url' | 'delivery_notes'
 >;
 
 /** Used by the quotes list screen. */

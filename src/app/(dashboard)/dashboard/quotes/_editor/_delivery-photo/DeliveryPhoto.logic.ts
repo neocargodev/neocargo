@@ -9,12 +9,19 @@ import { compressReceiptImage } from '@/hooks/useImageCompressor';
 export function useDeliveryPhotoLogic(
     quoteId: string,
     initialPhotoUrl: string | null,
-    onPhotoUploaded: (url: string | null) => void
+    initialNotes: string | null,
+    onPhotoUploaded: (url: string | null) => void,
+    onNotesUpdated?: (notes: string | null) => void
 ) {
     const supabase = useSupabase();
     const [photoUrl, setPhotoUrl] = useState<string | null>(initialPhotoUrl);
     const [isUploading, setIsUploading] = useState(false);
     const [isImageLoading, setIsImageLoading] = useState(!!initialPhotoUrl);
+
+    // Notes states
+    const [notes, setNotes] = useState<string>(initialNotes || '');
+    const [isEditingNotes, setIsEditingNotes] = useState(false);
+    const [isSavingNotes, setIsSavingNotes] = useState(false);
 
     // Sync state with props when parent loads the data
     useEffect(() => {
@@ -25,6 +32,13 @@ export function useDeliveryPhotoLogic(
             setIsImageLoading(false);
         }
     }, [initialPhotoUrl]);
+
+    // Sync notes state with props when not editing
+    useEffect(() => {
+        if (!isEditingNotes) {
+            setNotes(initialNotes || '');
+        }
+    }, [initialNotes, isEditingNotes]);
 
     const uploadPhoto = useCallback(async (file: File) => {
         // Validate it's an image
@@ -99,12 +113,55 @@ export function useDeliveryPhotoLogic(
         }
     }, [quoteId, onPhotoUploaded]);
 
+    const saveNotes = useCallback(async (text: string) => {
+        setIsSavingNotes(true);
+        try {
+            const res = await fetch(`/api/quotes/${quoteId}/delivery-notes`, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ notes: text.trim() }),
+            });
+
+            if (!res.ok) {
+                const errData = await res.json();
+                throw new Error(errData.error || 'error al guardar comentario');
+            }
+
+            const data = await res.json();
+            setNotes(data.deliveryNotes || '');
+            if (onNotesUpdated) {
+                onNotesUpdated(data.deliveryNotes || null);
+            }
+            setIsEditingNotes(false);
+            showToast('success', 'comentario interno guardado');
+        } catch (err: unknown) {
+            const msg = getErrorMessage(err);
+            showToast('error', `error al guardar comentario: ${msg.toLowerCase()}`);
+        } finally {
+            setIsSavingNotes(false);
+        }
+    }, [quoteId, onNotesUpdated]);
+
+    const cancelEditNotes = useCallback(() => {
+        setNotes(initialNotes || '');
+        setIsEditingNotes(false);
+    }, [initialNotes]);
+
     return {
         photoUrl,
         isUploading,
         isImageLoading,
+        notes,
+        setNotes,
+        isEditingNotes,
+        setIsEditingNotes,
+        isSavingNotes,
         setIsImageLoading,
         uploadPhoto,
         deletePhoto,
+        saveNotes,
+        cancelEditNotes,
     };
 }

@@ -372,11 +372,13 @@ export function QuoteEditorScreen({ quoteId, readOnly = false }: QuoteEditorScre
                                     formatAmount={formatAmount}
                                 />
 
-                                {readOnly && quoteId && (
+                                {quoteId && (
                                     <DeliveryPhoto
                                         quoteId={quoteId}
                                         initialPhotoUrl={form.deliveryPhotoUrl || null}
+                                        initialNotes={form.deliveryNotes || null}
                                         onPhotoUploaded={(url) => updateForm('deliveryPhotoUrl', url)}
+                                        onNotesUpdated={(notes) => updateForm('deliveryNotes', notes)}
                                     />
                                 )}
                             </div>

@@ -113,6 +113,7 @@ const createInitialData = (): QuoteFormData => ({
     observations: '',
     terms: '',
     deliveryPhotoUrl: null,
+    deliveryNotes: '',
     shippingDate: '',
     deliveryDate: '',
     shippingAddress: { department: '', municipality: '', zone: '', details: '' },
@@ -271,7 +272,7 @@ export const useQuoteEditorStore = create<QuoteEditorState>((set, get) => ({
                 .select(`
                     id, quote_number, public_uuid, status, currency, exchange_rate,
                     subtotal, tax, total, notes, data, project_name, description, access_code,
-                    brand_id, agency_id, contact_id, delivery_photo_url,
+                    brand_id, agency_id, contact_id, delivery_photo_url, delivery_notes,
                     brands (id, name),
                     agencies (id, name),
                     contacts (id, name)
@@ -310,6 +311,7 @@ export const useQuoteEditorStore = create<QuoteEditorState>((set, get) => ({
                     observations: q.notes || '',
                     terms: quoteData?.terms || '',
                     deliveryPhotoUrl: q.delivery_photo_url || null,
+                    deliveryNotes: q.delivery_notes || '',
                     shippingDate: quoteData?.shippingDate || '',
                     deliveryDate: quoteData?.deliveryDate || '',
                     shippingAddress: quoteData?.shippingAddress || { department: '', municipality: '', zone: '', details: '' },
@@ -379,6 +381,7 @@ export const useQuoteEditorStore = create<QuoteEditorState>((set, get) => ({
                 description: form.description,
                 access_code: form.accessCode || null,
                 delivery_photo_url: form.deliveryPhotoUrl || null,
+                delivery_notes: form.deliveryNotes || null,
                 brand_id: form.brand?.id || null,
                 agency_id: form.agency?.id || null,
                 contact_id: form.contact?.id || null,

@@ -184,4 +184,184 @@
     border-radius: var(--radius-md);
 }
 
+/* Divider between photo and notes */
+.delivery-photo-divider {
+    border: none;
+    border-top: 1px solid var(--border-glass-highlight);
+    opacity: 0.5;
+    margin: var(--spacing-2) 0;
+}
+
+/* Notes section layout */
+.delivery-notes-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+}
+
+.delivery-notes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.delivery-notes-title {
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--label-secondary);
+}
+
+.delivery-notes-privacy {
+    display: inline-flex;
+    align-items: center;
+    font-size: 10px;
+    font-weight: var(--font-weight-medium);
+    color: #eab308;
+    background-color: rgba(234, 179, 8, 0.1);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(234, 179, 8, 0.15);
+}
+
+/* Notes Display State */
+.delivery-notes-display-box {
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-glass-highlight);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-3);
+    cursor: pointer;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    transition: background-color var(--duration-fast) var(--ease-default), border-color var(--duration-fast);
+}
+
+.delivery-notes-display-box:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: var(--primary);
+}
+
+.delivery-notes-text-wrapper {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+}
+
+.delivery-notes-text {
+    font-size: var(--text-xs);
+    color: var(--label-primary);
+    white-space: pre-wrap;
+    line-height: 1.5;
+    flex: 1;
+    text-align: left;
+}
+
+.delivery-notes-edit-hint {
+    display: inline-flex;
+    align-items: center;
+    font-size: 10px;
+    color: var(--label-tertiary);
+    opacity: 0;
+    transition: opacity var(--duration-fast);
+    padding-top: 2px;
+}
+
+.delivery-notes-display-box:hover .delivery-notes-edit-hint {
+    opacity: 1;
+}
+
+.delivery-notes-placeholder {
+    font-size: var(--text-xs);
+    color: var(--label-tertiary);
+    display: flex;
+    align-items: center;
+    width: 100%;
+    text-align: left;
+}
+
+/* Notes Editing State */
+.delivery-notes-editor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+}
+
+.delivery-notes-textarea {
+    width: 100%;
+    min-height: 72px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border-glass-highlight);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-3);
+    font-size: var(--text-xs);
+    color: var(--label-primary);
+    line-height: 1.5;
+    resize: vertical;
+    outline: none;
+    transition: border-color var(--duration-fast);
+}
+
+.delivery-notes-textarea:focus {
+    border-color: var(--primary);
+}
+
+.delivery-notes-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-2);
+}
+
+/* Button styles */
+.delivery-notes-btn-cancel,
+.delivery-notes-btn-save {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: var(--font-weight-medium);
+    padding: 6px 12px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--duration-fast);
+}
+
+.delivery-notes-btn-cancel {
+    background-color: transparent;
+    border: 1px solid var(--border-glass-highlight);
+    color: var(--label-secondary);
+}
+
+.delivery-notes-btn-cancel:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--label-primary);
+}
+
+.delivery-notes-btn-save {
+    background-color: var(--primary);
+    border: 1px solid var(--primary);
+    color: #ffffff;
+}
+
+.delivery-notes-btn-save:hover:not(:disabled) {
+    background-color: var(--primary-hover, #0070f3);
+    border-color: var(--primary-hover, #0070f3);
+}
+
+.delivery-notes-btn-save:disabled,
+.delivery-notes-btn-cancel:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(2px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.15s ease-out forwards;
+}
+
 
