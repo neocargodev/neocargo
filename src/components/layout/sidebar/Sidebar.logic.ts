@@ -17,7 +17,7 @@ export function useSidebarLogic() {
     const navItems: NavItem[] = [
         { id: 'dashboard', path: '/dashboard', icon: Grid2x2, label: 'Dashboard' },
         { id: 'quotes', path: '/dashboard/quotes', icon: FileText, label: 'Cotizaciones' },
-        { id: 'notas-envio', path: '/dashboard/notas-envio', icon: Truck, label: 'envíos' },
+        { id: 'notas-envio', path: '/dashboard/notas-envio', icon: Truck, label: 'Notas de Envío' },
         { id: 'directory', path: '/directory', icon: Users, label: 'Directorio' },
         { id: 'templates', path: '/templates', icon: ListChecks, label: 'Templates' },
         { id: 'catalog', path: '/catalog', icon: Package, label: 'Inventario' },

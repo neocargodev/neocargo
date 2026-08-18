@@ -19,13 +19,11 @@
     font-weight: 700;
     color: var(--label-primary);
     margin-bottom: var(--spacing-1);
-    text-transform: lowercase;
 }
 
 .notas-list-subtitle {
     font-size: var(--text-sm);
     color: var(--label-secondary);
-    text-transform: lowercase;
 }
 
 .notas-list-filter-row {
@@ -68,7 +66,6 @@
     font-size: var(--text-sm);
     color: var(--label-primary);
     transition: all var(--duration-fast) ease;
-    text-transform: lowercase;
 }
 
 .search-input:focus {
@@ -97,7 +94,6 @@
     padding: var(--spacing-16) var(--spacing-6);
     color: var(--label-secondary);
     gap: var(--spacing-3);
-    text-transform: lowercase;
 }
 
 .notas-list-loading span,
@@ -135,7 +131,6 @@
     padding: var(--spacing-4);
     background-color: var(--fill-primary);
     border-bottom: 1px solid var(--separator-opaque);
-    text-transform: lowercase;
 }
 
 .th-center {
@@ -200,7 +195,6 @@
     font-weight: 600;
     cursor: pointer;
     transition: all var(--duration-fast) ease;
-    text-transform: lowercase;
 }
 
 .notas-list-download-btn:hover:not(:disabled) {
