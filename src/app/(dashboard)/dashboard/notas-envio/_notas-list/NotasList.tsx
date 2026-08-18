@@ -38,8 +38,8 @@ export function NotasList() {
         <div className="notas-list-wrapper">
             <div className="notas-list-header-row">
                 <div>
-                    <h1 className="notas-list-title">notas de envío</h1>
-                    <p className="notas-list-subtitle">listado histórico de traslados y entregas</p>
+                    <h1 className="notas-list-title">Notas de Envío</h1>
+                    <p className="notas-list-subtitle">Listado histórico de traslados y entregas</p>
                 </div>
             </div>
 
@@ -49,7 +49,7 @@ export function NotasList() {
                     <Search className="search-icon" size={18} />
                     <input
                         type="text"
-                        placeholder="buscar por número de envío, contacto, dirección..."
+                        placeholder="Buscar por número de envío, contacto, dirección..."
                         className="search-input"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
@@ -62,21 +62,21 @@ export function NotasList() {
                 {isLoading ? (
                     <div className="notas-list-loading">
                         <Loader2 className="animate-spin" size={32} />
-                        <span>cargando notas de envío...</span>
+                        <span>Cargando notas de envío...</span>
                     </div>
                 ) : error ? (
                     <div className="notas-list-error">
                         <AlertCircle size={32} />
-                        <span>error al cargar notas de envío: {error.toLowerCase()}</span>
+                        <span>Error al cargar notas de envío: {error}</span>
                     </div>
                 ) : notes.length === 0 ? (
                     <div className="notas-list-empty">
                         <FileText size={48} />
-                        <h3>no hay notas de envío</h3>
+                        <h3>No hay notas de envío</h3>
                         <p>
                             {searchQuery
-                                ? 'no se encontraron resultados para los filtros aplicados.'
-                                : 'las notas de envío creadas por los pilotos aparecerán aquí.'}
+                                ? 'No se encontraron resultados para los filtros aplicados.'
+                                : 'Las notas de envío creadas aparecerán aquí.'}
                         </p>
                     </div>
                 ) : (
@@ -84,12 +84,12 @@ export function NotasList() {
                         <table className="notas-table">
                             <thead>
                                 <tr>
-                                    <th>fecha</th>
-                                    <th>número de envío</th>
-                                    <th>retiro (origen)</th>
-                                    <th>entrega (destino)</th>
-                                    <th>unidad</th>
-                                    <th className="th-center">acciones</th>
+                                    <th>Fecha</th>
+                                    <th>Número de envío</th>
+                                    <th>Retiro (Origen)</th>
+                                    <th>Entrega (Destino)</th>
+                                    <th>Unidad</th>
+                                    <th className="th-center">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -116,14 +116,14 @@ export function NotasList() {
                                                 onClick={() => handleDownloadPdf(note)}
                                                 className="notas-list-download-btn"
                                                 disabled={downloadingNoteId === note.id}
-                                                aria-label={`descargar pdf de nota ${note.delivery_number}`}
+                                                aria-label={`Descargar PDF de nota ${note.delivery_number}`}
                                             >
                                                 {downloadingNoteId === note.id ? (
                                                     <Loader2 className="animate-spin" size={16} />
                                                 ) : (
                                                     <Download size={16} />
                                                 )}
-                                                <span>{downloadingNoteId === note.id ? 'generando...' : 'descargar'}</span>
+                                                <span>{downloadingNoteId === note.id ? 'Generando...' : 'Descargar'}</span>
                                             </button>
                                         </td>
                                     </tr>

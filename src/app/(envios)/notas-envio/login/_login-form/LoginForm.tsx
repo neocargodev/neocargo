@@ -34,13 +34,13 @@ export function LoginForm() {
                 <GlassPanel className="envios-login-card">
                     <div className="envios-login-card-header">
                         <ShieldCheck size={28} className="envios-login-icon" />
-                        <h1 className="envios-login-title">acceso seguro</h1>
-                        <p className="envios-login-subtitle">ingresa tus credenciales para crear notas de envío</p>
+                        <h1 className="envios-login-title">Acceso Seguro</h1>
+                        <p className="envios-login-subtitle">Ingresa tus credenciales para crear notas de envío</p>
                     </div>
 
                     <form onSubmit={handleLogin} className="envios-login-form">
                         <FormField
-                            label="correo electrónico"
+                            label="Correo electrónico"
                             type="email"
                             placeholder="ejemplo@transneocargo.com"
                             value={state.email}
@@ -51,7 +51,7 @@ export function LoginForm() {
 
                         <div className="password-field-wrapper">
                             <FormField
-                                label="contraseña"
+                                label="Contraseña"
                                 type={state.showPassword ? 'text' : 'password'}
                                 placeholder="••••••••"
                                 value={state.password}
@@ -64,7 +64,7 @@ export function LoginForm() {
                                 className="password-toggle-btn"
                                 onClick={toggleShowPassword}
                                 tabIndex={-1}
-                                aria-label={state.showPassword ? 'ocultar contraseña' : 'mostrar contraseña'}
+                                aria-label={state.showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
                             >
                                 {state.showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                             </button>
@@ -73,7 +73,7 @@ export function LoginForm() {
                         {state.error && (
                             <div className="envios-login-error">
                                 <AlertCircle size={16} />
-                                <span>{state.error.toLowerCase()}</span>
+                                <span>{state.error}</span>
                             </div>
                         )}
 
@@ -82,7 +82,7 @@ export function LoginForm() {
                             className="envios-login-submit-btn"
                             disabled={state.isLoading}
                         >
-                            <span>{state.isLoading ? 'iniciando sesión...' : 'iniciar sesión'}</span>
+                            <span>{state.isLoading ? 'Iniciando sesión...' : 'Iniciar Sesión'}</span>
                         </button>
                     </form>
                 </GlassPanel>

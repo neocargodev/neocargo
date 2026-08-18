@@ -62,7 +62,6 @@
     font-weight: 700;
     color: var(--label-primary);
     margin-bottom: var(--spacing-2);
-    text-transform: lowercase;
 }
 
 .success-modal-description {
@@ -70,7 +69,6 @@
     color: var(--label-secondary);
     line-height: 1.5;
     margin-bottom: var(--spacing-6);
-    text-transform: lowercase;
 }
 
 .success-modal-actions {
@@ -92,7 +90,6 @@
     cursor: pointer;
     transition: all var(--duration-normal) ease;
     text-decoration: none;
-    text-transform: lowercase;
     width: 100%;
     border: none;
 }

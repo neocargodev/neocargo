@@ -9,9 +9,7 @@ import type { DeliveryFormState } from './DeliveryForm.types';
 // Helper to get Guatemala Date (GMT-6)
 export function getGuatemalaDate() {
     const d = new Date();
-    // UTC time in ms
     const utc = d.getTime() + (d.getTimezoneOffset() * 60000);
-    // Guatemala offset is GMT-6
     const guatemalaOffset = -6;
     const gtDate = new Date(utc + (3600000 * guatemalaOffset));
     
@@ -31,11 +29,9 @@ const initialFormState = (): DeliveryFormState => ({
     entrega_telefono: '',
     entrega_direccion: '',
     items: [
-        { cantidad: '', descripcion: '' },
-        { cantidad: '', descripcion: '' },
-        { cantidad: '', descripcion: '' },
-        { cantidad: '', descripcion: '' },
-        { cantidad: '', descripcion: '' },
+        { cantidad: '1', descripcion: '' },
+        { cantidad: '1', descripcion: '' },
+        { cantidad: '1', descripcion: '' },
     ],
     firma_entrega_nombre: '',
     firma_entrega_data: null,
@@ -85,13 +81,13 @@ export function useDeliveryFormLogic() {
     const addItemRow = () => {
         setForm(prev => ({
             ...prev,
-            items: [...prev.items, { cantidad: '', descripcion: '' }]
+            items: [...prev.items, { cantidad: '1', descripcion: '' }]
         }));
     };
 
     const removeItemRow = (index: number) => {
         setForm(prev => {
-            if (prev.items.length <= 1) return prev; // Keep at least 1 row
+            if (prev.items.length <= 1) return prev;
             return {
                 ...prev,
                 items: prev.items.filter((_, i) => i !== index)
@@ -111,12 +107,12 @@ export function useDeliveryFormLogic() {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        // Filter out completely empty items before saving
-        const filteredItems = form.items.filter(item => item.cantidad.trim() !== '' || item.descripcion.trim() !== '');
+        // Filter out items with empty description
+        const filteredItems = form.items.filter(item => item.descripcion.trim() !== '');
 
         const inputData = {
             ...form,
-            items: filteredItems.length > 0 ? filteredItems : [{ cantidad: '1', descripcion: 'envío general' }],
+            items: filteredItems.length > 0 ? filteredItems : [{ cantidad: '1', descripcion: 'Envío general' }],
             firma_entrega_data: form.firma_entrega_data || '',
             firma_recibe_data: form.firma_recibe_data || '',
             firma_piloto_data: form.firma_piloto_data || '',

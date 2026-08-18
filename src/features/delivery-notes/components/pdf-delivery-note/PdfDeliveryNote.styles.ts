@@ -47,7 +47,6 @@ export const styles = StyleSheet.create({
         fontSize: 6.5,
         color: '#4B5563',
         marginBottom: 1,
-        textTransform: 'lowercase',
     },
     numberValue: {
         fontSize: 10,
@@ -71,7 +70,6 @@ export const styles = StyleSheet.create({
         color: '#FFFFFF',
         fontSize: 6.5,
         fontWeight: 'bold',
-        textTransform: 'lowercase',
     },
     dateValueBox: {
         padding: '3 0',
@@ -102,7 +100,6 @@ export const styles = StyleSheet.create({
         fontWeight: 'bold',
         textAlign: 'center',
         marginBottom: 5,
-        textTransform: 'lowercase',
         alignSelf: 'flex-start',
     },
     fieldRow: {
@@ -149,7 +146,7 @@ export const styles = StyleSheet.create({
         borderRadius: 8,
         overflow: 'hidden',
         marginBottom: 8,
-        flex: 1, // Let the table occupy the remaining vertical space
+        flex: 1,
         minHeight: 180,
     },
     tableHeader: {
@@ -161,7 +158,6 @@ export const styles = StyleSheet.create({
         color: '#FFFFFF',
         fontSize: 7,
         fontWeight: 'bold',
-        textTransform: 'lowercase',
     },
     colCant: {
         width: 50,
@@ -213,7 +209,7 @@ export const styles = StyleSheet.create({
         width: '100%',
         borderTopWidth: 0.8,
         borderTopColor: '#4B5563',
-        marginTop: 20, // Space for signature drawing
+        marginTop: 20,
         alignItems: 'center',
         paddingTop: 3,
     },
@@ -221,15 +217,19 @@ export const styles = StyleSheet.create({
         height: 25,
         width: 80,
         objectFit: 'contain',
-        marginBottom: -15, // Overlay signature on top of the line
+        marginBottom: -15,
         zIndex: 5,
     },
     signatureLabel: {
         fontSize: 6,
+        color: '#111827',
+        textAlign: 'center',
+    },
+    signatureLabelBold: {
+        fontSize: 6.5,
         fontWeight: 'bold',
         color: '#111827',
         textAlign: 'center',
-        textTransform: 'lowercase',
     },
     signatureName: {
         fontSize: 6,
@@ -260,14 +260,12 @@ export const styles = StyleSheet.create({
         fontSize: 6.5,
         fontWeight: 'bold',
         color: '#0039f5',
-        textTransform: 'uppercase',
         letterSpacing: 0.5,
     },
     footerPageTypeGray: {
         fontSize: 6.5,
         fontWeight: 'bold',
         color: '#6B7280',
-        textTransform: 'uppercase',
         letterSpacing: 0.5,
     },
 });

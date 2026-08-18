@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState, useEffect } from 'react';
-import { Trash2 } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import type { SignaturePadProps } from './SignaturePad.types';
 import './SignaturePad.styles.css';
 
@@ -26,7 +26,7 @@ export function SignaturePad({ label, onSignatureChange }: SignaturePadProps) {
             const ctx = canvas.getContext('2d');
             if (ctx) {
                 ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
-                ctx.strokeStyle = '#111827'; // Corporate charcoal ink
+                ctx.strokeStyle = '#0f172a'; // Deep crisp ink
                 ctx.lineWidth = 2.5;
                 ctx.lineCap = 'round';
                 ctx.lineJoin = 'round';
@@ -72,7 +72,6 @@ export function SignaturePad({ label, onSignatureChange }: SignaturePadProps) {
     };
 
     const startDrawing = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
-        // Prevent scrolling on touch screens when signing
         if (e.cancelable) {
             e.preventDefault();
         }
@@ -111,7 +110,6 @@ export function SignaturePad({ label, onSignatureChange }: SignaturePadProps) {
         if (!isDrawing) return;
         setIsDrawing(false);
         
-        // Notify parent with current signature data
         const canvas = canvasRef.current;
         if (canvas && !isEmpty) {
             onSignatureChange(canvas.toDataURL('image/png'));
@@ -133,7 +131,20 @@ export function SignaturePad({ label, onSignatureChange }: SignaturePadProps) {
 
     return (
         <div className="signature-pad-container">
-            <span className="signature-pad-label">{label}</span>
+            <div className="signature-pad-header">
+                <span className="signature-pad-label">{label}</span>
+                <button
+                    type="button"
+                    onClick={clearCanvas}
+                    className="signature-reset-btn"
+                    title="Restablecer firma"
+                    disabled={isEmpty}
+                >
+                    <RotateCcw size={13} />
+                    <span>Restablecer</span>
+                </button>
+            </div>
+            
             <div className="canvas-wrapper">
                 <canvas
                     ref={canvasRef}
@@ -146,17 +157,9 @@ export function SignaturePad({ label, onSignatureChange }: SignaturePadProps) {
                     onTouchMove={draw}
                     onTouchEnd={stopDrawing}
                 />
-                {!isEmpty && (
-                    <button
-                        type="button"
-                        onClick={clearCanvas}
-                        className="canvas-clear-btn"
-                        aria-label="limpiar firma"
-                    >
-                        <Trash2 size={14} />
-                        <span>limpiar</span>
-                    </button>
-                )}
+                <div className="signature-guide-line">
+                    <span>Firma aquí</span>
+                </div>
             </div>
         </div>
     );

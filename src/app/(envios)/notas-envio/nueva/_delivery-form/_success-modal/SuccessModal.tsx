@@ -22,9 +22,9 @@ export function SuccessModal({ isOpen, note, onClose }: SuccessModalProps) {
                 <div className="success-modal-content">
                     <CheckCircle2 size={56} className="success-modal-success-icon" />
                     
-                    <h2 className="success-modal-title">¡nota de envío creada!</h2>
+                    <h2 className="success-modal-title">¡Nota de Envío Creada!</h2>
                     <p className="success-modal-description">
-                        la nota de envío <span className="font-bold">{note.delivery_number}</span> ha sido guardada en el sistema con éxito.
+                        La nota de envío <span className="font-bold">{note.delivery_number}</span> ha sido guardada en el sistema con éxito.
                     </p>
 
                     <div className="success-modal-actions">
@@ -36,7 +36,7 @@ export function SuccessModal({ isOpen, note, onClose }: SuccessModalProps) {
                             {({ loading }) => (
                                 <>
                                     <Download size={18} />
-                                    <span>{loading ? 'generando pdf...' : 'descargar nota'}</span>
+                                    <span>{loading ? 'Generando PDF...' : 'Descargar Nota de Envío'}</span>
                                 </>
                             )}
                         </PDFDownloadLink>
@@ -47,7 +47,7 @@ export function SuccessModal({ isOpen, note, onClose }: SuccessModalProps) {
                             className="success-modal-btn success-modal-btn--secondary"
                         >
                             <PlusCircle size={18} />
-                            <span>crear otra nueva nota</span>
+                            <span>Crear otra nueva nota</span>
                         </button>
                     </div>
                 </div>
