@@ -1,0 +1,219 @@
+import React from 'react';
+import { Document, Page, Text, View, Image } from '@react-pdf/renderer';
+import type { DeliveryNote } from '../../delivery-notes.types';
+import { styles } from './PdfDeliveryNote.styles';
+
+interface PdfDeliveryNoteProps {
+    note: DeliveryNote;
+}
+
+export const PdfDeliveryNote = ({ note }: PdfDeliveryNoteProps) => {
+    // Format Date: e.g., DD/MM/YYYY
+    const formatDate = (dateStr: string) => {
+        try {
+            const parts = dateStr.split('-');
+            if (parts.length === 3) {
+                return `${parts[2]}/${parts[1]}/${parts[0]}`;
+            }
+            return new Date(dateStr).toLocaleDateString('es-GT', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+        } catch {
+            return dateStr;
+        }
+    };
+
+    const formattedDate = formatDate(note.date);
+    const logoPath = '/images/neo-cargo-logo.png';
+
+    // We want to draw a table of exactly 15 rows to replicate the physical delivery note form height
+    const maxRows = 15;
+    const items = note.items || [];
+    const emptyRowsCount = Math.max(0, maxRows - items.length);
+    const emptyRows = Array.from({ length: emptyRowsCount });
+
+    const renderPageContent = (pageType: 'original' | 'copia' | 'duplicado') => {
+        return (
+            <View style={{ flex: 1, justifyContent: 'space-between' }}>
+                {/* ── Header ── */}
+                <View style={styles.headerRow}>
+                    <View style={styles.headerLeft}>
+                        <Image src={logoPath} style={styles.logoImg} />
+                        <Text style={styles.contactText}>envios@transneocargo.com</Text>
+                        <Text style={styles.contactText}>5966-0698 / 3691-9598</Text>
+                    </View>
+                    <View style={styles.headerRight}>
+                        <View style={styles.numberBox}>
+                            <Text style={styles.numberLabel}>número de envío</Text>
+                            <Text style={styles.numberValue}>{note.delivery_number}</Text>
+                        </View>
+                        <View style={styles.dateBox}>
+                            <View style={styles.dateBanner}>
+                                <Text style={styles.dateBannerText}>fecha:</Text>
+                            </View>
+                            <View style={styles.dateValueBox}>
+                                <Text style={styles.dateValue}>{formattedDate}</Text>
+                            </View>
+                        </View>
+                    </View>
+                </View>
+
+                {/* ── Addresses: Retiro & Entrega ── */}
+                <View style={styles.addressSection}>
+                    <View style={styles.addressCol}>
+                        <Text style={styles.pillTitle}>datos de retiro</Text>
+                        <View style={styles.fieldRow}>
+                            <Text style={styles.fieldLabel}>entrega:</Text>
+                            <Text style={styles.fieldValue}>{note.retiro_entrega || ''}</Text>
+                        </View>
+                        <View style={styles.fieldRow}>
+                            <Text style={styles.fieldLabel}>teléfono:</Text>
+                            <Text style={styles.fieldValue}>{note.retiro_telefono || ''}</Text>
+                        </View>
+                        <View style={styles.fieldRow}>
+                            <Text style={styles.fieldLabel}>dirección:</Text>
+                            <Text style={styles.fieldValue}>{note.retiro_direccion || ''}</Text>
+                        </View>
+                    </View>
+
+                    <View style={styles.addressCol}>
+                        <Text style={styles.pillTitle}>datos de entrega</Text>
+                        <View style={styles.fieldRow}>
+                            <Text style={styles.fieldLabel}>entrega:</Text>
+                            <Text style={styles.fieldValue}>{note.entrega_entrega || ''}</Text>
+                        </View>
+                        <View style={styles.fieldRow}>
+                            <Text style={styles.fieldLabel}>teléfono:</Text>
+                            <Text style={styles.fieldValue}>{note.entrega_telefono || ''}</Text>
+                        </View>
+                        <View style={styles.fieldRow}>
+                            <Text style={styles.fieldLabel}>dirección:</Text>
+                            <Text style={styles.fieldValue}>{note.entrega_direccion || ''}</Text>
+                        </View>
+                    </View>
+                </View>
+
+                {/* ── Unidad Row (Below columns) ── */}
+                <View style={styles.unidadRow}>
+                    <Text style={styles.unidadLabel}>datos de unidad:</Text>
+                    <Text style={styles.unidadValue}>{note.retiro_unidad || ''}</Text>
+                </View>
+
+                {/* ── Items Table ── */}
+                <View style={styles.tableWrapper}>
+                    <View style={styles.tableHeader}>
+                        <View style={styles.colCant}>
+                            <Text style={styles.tableHeaderCell}>cantidad</Text>
+                        </View>
+                        <View style={styles.colDesc}>
+                            <Text style={styles.tableHeaderCell}>descripción</Text>
+                        </View>
+                    </View>
+
+                    {/* Render filled rows */}
+                    {items.map((item, idx) => (
+                        <View key={`item-${idx}`} style={styles.tableRow}>
+                            <View style={styles.colCant}>
+                                <Text style={[styles.tableCell, styles.cellCant]}>{item.cantidad}</Text>
+                            </View>
+                            <View style={styles.colDesc}>
+                                <Text style={[styles.tableCell, styles.cellDesc]}>{item.descripcion}</Text>
+                            </View>
+                        </View>
+                    ))}
+
+                    {/* Render empty rows to fill grid */}
+                    {emptyRows.map((_, idx) => (
+                        <View key={`empty-${idx}`} style={styles.tableRow}>
+                            <View style={styles.colCant}>
+                                <Text style={[styles.tableCell, styles.cellCant]}></Text>
+                            </View>
+                            <View style={styles.colDesc}>
+                                <Text style={[styles.tableCell, styles.cellDesc]}></Text>
+                            </View>
+                        </View>
+                    ))}
+                </View>
+
+                {/* ── Signatures ── */}
+                <View style={styles.signatureSection}>
+                    {/* Entrega */}
+                    <View style={styles.signatureCol}>
+                        {note.firma_entrega_data ? (
+                            <Image src={note.firma_entrega_data} style={styles.signatureImg} />
+                        ) : null}
+                        <View style={styles.signatureLine}>
+                            <Text style={styles.signatureLabel}>nombre y firma</Text>
+                            <Text style={styles.signatureLabel}>entrega</Text>
+                            {note.firma_entrega_nombre ? (
+                                <Text style={styles.signatureName}>({note.firma_entrega_nombre})</Text>
+                            ) : null}
+                        </View>
+                    </View>
+
+                    {/* Recibe */}
+                    <View style={styles.signatureCol}>
+                        {note.firma_recibe_data ? (
+                            <Image src={note.firma_recibe_data} style={styles.signatureImg} />
+                        ) : null}
+                        <View style={styles.signatureLine}>
+                            <Text style={styles.signatureLabel}>nombre y firma</Text>
+                            <Text style={styles.signatureLabel}>recibe</Text>
+                            {note.firma_recibe_nombre ? (
+                                <Text style={styles.signatureName}>({note.firma_recibe_nombre})</Text>
+                            ) : null}
+                        </View>
+                    </View>
+
+                    {/* Piloto */}
+                    <View style={styles.signatureCol}>
+                        {note.firma_piloto_data ? (
+                            <Image src={note.firma_piloto_data} style={styles.signatureImg} />
+                        ) : null}
+                        <View style={styles.signatureLine}>
+                            <Text style={styles.signatureLabel}>nombre y firma</Text>
+                            <Text style={styles.signatureLabel}>piloto</Text>
+                            {note.firma_piloto_nombre ? (
+                                <Text style={styles.signatureName}>({note.firma_piloto_nombre})</Text>
+                            ) : null}
+                        </View>
+                    </View>
+                </View>
+
+                {/* ── Footer ── */}
+                <View style={styles.footer}>
+                    <Image src={logoPath} style={styles.footerLogo} />
+                    <Text style={styles.footerLocation}>ciudad de guatemala, guatemala</Text>
+                    {pageType === 'original' ? (
+                        <Text style={styles.footerPageType}>original - cliente</Text>
+                    ) : pageType === 'copia' ? (
+                        <Text style={styles.footerPageTypeGray}>copia</Text>
+                    ) : (
+                        <Text style={styles.footerPageTypeGray}>duplicado</Text>
+                    )}
+                </View>
+            </View>
+        );
+    };
+
+    return (
+        <Document>
+            {/* Page 1: Original - Cliente */}
+            <Page size={[396, 612]} style={styles.page}>
+                {renderPageContent('original')}
+            </Page>
+
+            {/* Page 2: Copia */}
+            <Page size={[396, 612]} style={styles.page}>
+                {renderPageContent('copia')}
+            </Page>
+
+            {/* Page 3: Duplicado */}
+            <Page size={[396, 612]} style={styles.page}>
+                {renderPageContent('duplicado')}
+            </Page>
+        </Document>
+    );
+};

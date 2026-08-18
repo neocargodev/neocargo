@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { FileText, Grid2x2, ListChecks, Users, Package, Trash2 } from 'lucide-react';
+import { FileText, Grid2x2, ListChecks, Users, Package, Trash2, Truck } from 'lucide-react';
 import { useSupabase } from '@/hooks/useSupabase';
 import { showToast } from '@/components/ui/toast/Toast';
 import type { NavItem } from './Sidebar.types';
@@ -17,6 +17,7 @@ export function useSidebarLogic() {
     const navItems: NavItem[] = [
         { id: 'dashboard', path: '/dashboard', icon: Grid2x2, label: 'Dashboard' },
         { id: 'quotes', path: '/dashboard/quotes', icon: FileText, label: 'Cotizaciones' },
+        { id: 'notas-envio', path: '/dashboard/notas-envio', icon: Truck, label: 'envíos' },
         { id: 'directory', path: '/directory', icon: Users, label: 'Directorio' },
         { id: 'templates', path: '/templates', icon: ListChecks, label: 'Templates' },
         { id: 'catalog', path: '/catalog', icon: Package, label: 'Inventario' },
