@@ -76,7 +76,7 @@ export function NotasList() {
                         <p>
                             {searchQuery
                                 ? 'No se encontraron resultados para los filtros aplicados.'
-                                : 'Las notas de envío creadas aparecerán aquí.'}
+                                : 'Las notas de envío creadas por los pilotos aparecerán aquí.'}
                         </p>
                     </div>
                 ) : (
