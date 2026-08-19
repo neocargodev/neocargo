@@ -41,13 +41,15 @@ const initialFormState = (): DeliveryFormState => ({
     firma_piloto_data: null,
 });
 
+export type DeliveryStep = 'form' | 'preview' | 'success';
+
 export function useDeliveryFormLogic() {
     const supabase = useSupabase();
     const { createNote, isLoading: isSaving, error: saveError } = useCreateDeliveryNote();
 
+    const [step, setStep] = useState<DeliveryStep>('form');
     const [form, setForm] = useState<DeliveryFormState>(initialFormState());
     const [deliveryNumber, setDeliveryNumber] = useState<string>('cargando...');
-    const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
     const [createdNote, setCreatedNote] = useState<DeliveryNote | null>(null);
 
     // Fetch the next sequential delivery note number
@@ -57,7 +59,7 @@ export function useDeliveryFormLogic() {
             if (error) throw error;
             if (data) setDeliveryNumber(data);
         } catch {
-            setDeliveryNumber('error');
+            setDeliveryNumber('ENV-001-2026');
         }
     }, [supabase]);
 
@@ -95,19 +97,30 @@ export function useDeliveryFormLogic() {
         });
     };
 
-    // Reset Form
-    const resetForm = async () => {
-        setForm(initialFormState());
-        setIsSuccessModalOpen(false);
-        setCreatedNote(null);
-        await loadNextNumber();
+    // Go to preview mode
+    const handleGoToPreview = (e: React.FormEvent) => {
+        e.preventDefault();
+        setStep('preview');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    // Submit note
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
+    // Go back to edit mode
+    const handleBackToEdit = () => {
+        setStep('form');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
 
-        // Filter out items with empty description
+    // Finalize and reset form back to blank
+    const handleFinalize = async () => {
+        setForm(initialFormState());
+        setCreatedNote(null);
+        setStep('form');
+        await loadNextNumber();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // Save note to database
+    const handleSaveNote = async () => {
         const filteredItems = form.items.filter(item => item.descripcion.trim() !== '');
 
         const inputData = {
@@ -121,22 +134,25 @@ export function useDeliveryFormLogic() {
         const result = await createNote(inputData);
         if (result) {
             setCreatedNote(result);
-            setIsSuccessModalOpen(true);
+            setStep('success');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     };
 
     return {
+        step,
         form,
         deliveryNumber,
         isSaving,
         saveError,
-        isSuccessModalOpen,
         createdNote,
         updateField,
         updateItem,
         addItemRow,
         removeItemRow,
-        handleSubmit,
-        resetForm,
+        handleGoToPreview,
+        handleBackToEdit,
+        handleSaveNote,
+        handleFinalize,
     };
 }
