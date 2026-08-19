@@ -149,6 +149,13 @@
     text-align: center;
 }
 
+.table-actions-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-2);
+}
+
 .text-muted {
     color: var(--label-secondary);
 }
@@ -204,4 +211,11 @@
 .notas-list-download-btn:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+}
+
+.delete-modal-text {
+    font-size: var(--text-sm);
+    color: var(--label-secondary);
+    line-height: 1.5;
+    margin: var(--spacing-2) 0;
 }

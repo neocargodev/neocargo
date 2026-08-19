@@ -1,8 +1,10 @@
 'use client';
 
 import React from 'react';
-import { Search, Download, AlertCircle, FileText, Loader2 } from 'lucide-react';
+import { Search, Download, AlertCircle, FileText, Loader2, Trash2 } from 'lucide-react';
 import { Card } from '@/components/ui/card/Card';
+import { Modal } from '@/components/ui/modal/Modal';
+import { IconButton } from '@/components/ui/button/IconButton/IconButton';
 import { useNotasListLogic } from './NotasList.logic';
 import './NotasList.styles.css';
 
@@ -15,6 +17,11 @@ export function NotasList() {
         setSearchQuery,
         downloadingNoteId,
         handleDownloadPdf,
+        noteToDelete,
+        isDeleting,
+        openDeleteModal,
+        closeDeleteModal,
+        handleConfirmDelete,
     } = useNotasListLogic();
 
     // Format Date: e.g., DD/MM/YYYY
@@ -111,20 +118,31 @@ export function NotasList() {
                                         </td>
                                         <td className="text-muted">{note.retiro_unidad}</td>
                                         <td className="td-center">
-                                            <button
-                                                type="button"
-                                                onClick={() => handleDownloadPdf(note)}
-                                                className="notas-list-download-btn"
-                                                disabled={downloadingNoteId === note.id}
-                                                aria-label={`Descargar PDF de nota ${note.delivery_number}`}
-                                            >
-                                                {downloadingNoteId === note.id ? (
-                                                    <Loader2 className="animate-spin" size={16} />
-                                                ) : (
-                                                    <Download size={16} />
-                                                )}
-                                                <span>{downloadingNoteId === note.id ? 'Generando...' : 'Descargar'}</span>
-                                            </button>
+                                            <div className="table-actions-cell">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => handleDownloadPdf(note)}
+                                                    className="notas-list-download-btn"
+                                                    disabled={downloadingNoteId === note.id}
+                                                    aria-label={`Descargar PDF de nota ${note.delivery_number}`}
+                                                >
+                                                    {downloadingNoteId === note.id ? (
+                                                        <Loader2 className="animate-spin" size={15} />
+                                                    ) : (
+                                                        <Download size={15} />
+                                                    )}
+                                                    <span>{downloadingNoteId === note.id ? 'Generando...' : 'Descargar'}</span>
+                                                </button>
+
+                                                <IconButton
+                                                    icon={Trash2}
+                                                    variant="danger"
+                                                    size="sm"
+                                                    title="Eliminar nota de envío"
+                                                    ariaLabel="Eliminar nota de envío"
+                                                    onClick={() => openDeleteModal(note)}
+                                                />
+                                            </div>
                                         </td>
                                     </tr>
                                 ))}
@@ -133,6 +151,25 @@ export function NotasList() {
                     </div>
                 )}
             </Card>
+
+            {/* Confirmation Modal */}
+            <Modal
+                isOpen={Boolean(noteToDelete)}
+                onClose={closeDeleteModal}
+                title="Eliminar Nota de Envío"
+                description="Esta acción es irreversible."
+                primaryActionLabel="Eliminar"
+                secondaryActionLabel="Cancelar"
+                primaryActionDestructive={true}
+                isPrimaryLoading={isDeleting}
+                onPrimaryAction={handleConfirmDelete}
+            >
+                <p className="delete-modal-text">
+                    ¿Estás seguro de que deseas eliminar la nota de envío{' '}
+                    <strong>{noteToDelete?.delivery_number}</strong>? Los datos y firmas
+                    se eliminarán permanentemente y no se podrán recuperar.
+                </p>
+            </Modal>
         </div>
     );
 }

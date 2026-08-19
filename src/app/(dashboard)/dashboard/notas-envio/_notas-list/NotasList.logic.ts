@@ -5,9 +5,11 @@ import { useDeliveryNotes } from '@/features/delivery-notes/delivery-notes.hooks
 import type { DeliveryNote } from '@/features/delivery-notes/delivery-notes.types';
 
 export function useNotasListLogic() {
-    const { notes, isLoading, error, refresh } = useDeliveryNotes();
+    const { notes, isLoading, error, refresh, deleteNote } = useDeliveryNotes();
     const [searchQuery, setSearchQuery] = useState('');
     const [downloadingNoteId, setDownloadingNoteId] = useState<string | null>(null);
+    const [noteToDelete, setNoteToDelete] = useState<DeliveryNote | null>(null);
+    const [isDeleting, setIsDeleting] = useState(false);
 
     // Filter notes by search query
     const filteredNotes = useMemo(() => {
@@ -43,9 +45,31 @@ export function useNotasListLogic() {
             document.body.removeChild(link);
             URL.revokeObjectURL(url);
         } catch (err) {
-            console.error('error al descargar el pdf:', err);
+            console.error('Error al descargar el PDF:', err);
         } finally {
             setDownloadingNoteId(null);
+        }
+    };
+
+    const openDeleteModal = (note: DeliveryNote) => {
+        setNoteToDelete(note);
+    };
+
+    const closeDeleteModal = () => {
+        if (isDeleting) return;
+        setNoteToDelete(null);
+    };
+
+    const handleConfirmDelete = async () => {
+        if (!noteToDelete) return;
+        setIsDeleting(true);
+        try {
+            const success = await deleteNote(noteToDelete.id);
+            if (success) {
+                setNoteToDelete(null);
+            }
+        } finally {
+            setIsDeleting(false);
         }
     };
 
@@ -57,6 +81,11 @@ export function useNotasListLogic() {
         setSearchQuery,
         downloadingNoteId,
         handleDownloadPdf,
+        noteToDelete,
+        isDeleting,
+        openDeleteModal,
+        closeDeleteModal,
+        handleConfirmDelete,
         refresh,
     };
 }

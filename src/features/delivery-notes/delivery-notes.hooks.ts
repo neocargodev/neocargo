@@ -42,6 +42,25 @@ export function useDeliveryNotes() {
         }
     }, [supabase]);
 
+    const deleteNote = useCallback(async (id: string): Promise<boolean> => {
+        try {
+            const { error: dbError } = await supabase
+                .from('delivery_notes')
+                .update({ deleted_at: new Date().toISOString() })
+                .eq('id', id);
+
+            if (dbError) throw dbError;
+
+            setNotes(prev => prev.filter(n => n.id !== id));
+            showToast('success', 'Nota de envío eliminada');
+            return true;
+        } catch (err: unknown) {
+            const msg = getErrorMessage(err);
+            showToast('error', msg || 'Error al eliminar la nota de envío');
+            return false;
+        }
+    }, [supabase]);
+
     useEffect(() => {
         fetchNotes();
     }, [fetchNotes]);
@@ -51,6 +70,7 @@ export function useDeliveryNotes() {
         isLoading,
         error,
         refresh: fetchNotes,
+        deleteNote,
     };
 }
 
@@ -98,12 +118,12 @@ export function useCreateDeliveryNote() {
 
             if (insertError) throw insertError;
 
-            showToast('success', 'nota de envío creada con éxito');
+            showToast('success', 'Nota de envío creada con éxito');
             return data as DeliveryNote;
         } catch (err: unknown) {
             const msg = getErrorMessage(err);
             setError(msg);
-            showToast('error', msg || 'error al crear la nota de envío');
+            showToast('error', msg || 'Error al crear la nota de envío');
             return null;
         } finally {
             setIsLoading(false);
