@@ -141,41 +141,43 @@ export function DeliveryForm() {
 
             <main className="delivery-form-main">
                 {/* ═══════════════════════════════════════════════
-                    STEP 1: FORM EDITING MODE
+                    STEP 1: FORM EDITING MODE (SEPARATE SECTION CARDS)
                     ═══════════════════════════════════════════════ */}
                 {step === 'form' && (
-                    <form onSubmit={handleGoToPreview} className="delivery-form-card">
-                        {/* Title and Top Fields */}
-                        <div className="delivery-form-top-row">
-                            <div className="delivery-form-title-wrap">
-                                <h1 className="delivery-form-title">Nueva Nota de Envío</h1>
-                                <p className="delivery-form-subtitle">Ingresa los datos del traslado de carga</p>
-                            </div>
-                            
-                            <div className="delivery-form-meta-fields">
-                                <div className="meta-box number-box">
-                                    <span className="meta-label">Número de envío</span>
-                                    <span className="meta-value">{deliveryNumber}</span>
+                    <form onSubmit={handleGoToPreview} className="delivery-form-sections-stack">
+                        {/* Card 1: Top Header & Metadata */}
+                        <div className="delivery-section-card">
+                            <div className="delivery-form-top-row">
+                                <div className="delivery-form-title-wrap">
+                                    <h1 className="delivery-form-title">Nueva Nota de Envío</h1>
+                                    <p className="delivery-form-subtitle">Ingresa los datos del traslado de carga</p>
                                 </div>
+                                
+                                <div className="delivery-form-meta-fields">
+                                    <div className="meta-box number-box">
+                                        <span className="meta-label">Número de envío</span>
+                                        <span className="meta-value">{deliveryNumber}</span>
+                                    </div>
 
-                                <div className="meta-box date-box">
-                                    <label htmlFor="delivery-date" className="meta-label">Fecha</label>
-                                    <input
-                                        id="delivery-date"
-                                        type="date"
-                                        className="date-input"
-                                        value={form.date}
-                                        onChange={(e) => updateField('date', e.target.value)}
-                                        required
-                                    />
+                                    <div className="meta-box date-box">
+                                        <label htmlFor="delivery-date" className="meta-label">Fecha</label>
+                                        <input
+                                            id="delivery-date"
+                                            type="date"
+                                            className="date-input"
+                                            value={form.date}
+                                            onChange={(e) => updateField('date', e.target.value)}
+                                            required
+                                        />
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        {/* Retiro vs Entrega Grid */}
+                        {/* Card 2 & 3: Retiro & Entrega Grid */}
                         <div className="delivery-address-grid">
-                            {/* Datos de Retiro */}
-                            <div className="address-section-card">
+                            {/* Card 2: Datos de Retiro */}
+                            <div className="delivery-section-card">
                                 <h2 className="address-section-title">Datos de Retiro</h2>
                                 <div className="address-fields">
                                     <FormField
@@ -205,8 +207,8 @@ export function DeliveryForm() {
                                 </div>
                             </div>
 
-                            {/* Datos de Entrega */}
-                            <div className="address-section-card">
+                            {/* Card 3: Datos de Entrega */}
+                            <div className="delivery-section-card">
                                 <h2 className="address-section-title">Datos de Entrega</h2>
                                 <div className="address-fields">
                                     <FormField
@@ -237,10 +239,11 @@ export function DeliveryForm() {
                             </div>
                         </div>
 
-                        {/* Datos de Unidad (Spans full width) */}
-                        <div className="delivery-unit-card">
+                        {/* Card 4: Datos de Unidad */}
+                        <div className="delivery-section-card">
+                            <h2 className="address-section-title">Datos de Unidad</h2>
                             <FormField
-                                label="Datos de Unidad"
+                                label="Vehículo / Placas / Furgón"
                                 type="text"
                                 placeholder="Placas, tipo de cabezal, furgón o vehículo"
                                 value={form.retiro_unidad}
@@ -249,110 +252,113 @@ export function DeliveryForm() {
                             />
                         </div>
 
-                        {/* Table of Items */}
-                        <div className="delivery-items-card">
-                            <h2 className="address-section-title">Artículos de Envío</h2>
-                            <div className="table-responsive">
-                                <table className="items-table">
-                                <thead>
-                                    <tr>
-                                        <th className="th-cant">Cantidad</th>
-                                        <th className="th-desc">Descripción</th>
-                                        <th className="th-actions"></th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {form.items.map((item, index) => (
-                                        <tr key={index}>
-                                            <td className="td-cant">
+                        {/* Card 5: Artículos de Envío (Cantidad arriba, Descripción amplia abajo) */}
+                        <div className="delivery-section-card">
+                            <div className="section-header-row">
+                                <h2 className="address-section-title">Artículos de Envío</h2>
+                                <span className="items-count-badge">
+                                    {form.items.length} {form.items.length === 1 ? 'artículo' : 'artículos'}
+                                </span>
+                            </div>
+
+                            <div className="items-cards-list">
+                                {form.items.map((item, index) => (
+                                    <div key={index} className="item-card-row">
+                                        <div className="item-card-top">
+                                            <div className="item-stepper-wrap">
+                                                <span className="item-stepper-label">Cantidad</span>
                                                 <HorizontalStepper
                                                     value={parseInt(item.cantidad) || 1}
                                                     onChange={(val) => updateItem(index, 'cantidad', String(val))}
                                                     min={1}
                                                     step={1}
                                                 />
-                                            </td>
-                                            <td className="td-desc">
-                                                <input
-                                                    type="text"
-                                                    placeholder="Descripción de la carga o paquete"
-                                                    className="table-input"
-                                                    value={item.descripcion}
-                                                    onChange={(e) => updateItem(index, 'descripcion', e.target.value)}
-                                                />
-                                            </td>
-                                            <td className="td-actions">
-                                                {form.items.length > 1 && (
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => removeItemRow(index)}
-                                                        className="row-delete-btn"
-                                                        aria-label="Eliminar fila"
-                                                    >
-                                                        <Trash2 size={16} />
-                                                    </button>
-                                                )}
-                                            </td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                                </table>
+                                            </div>
+
+                                            {form.items.length > 1 && (
+                                                <button
+                                                    type="button"
+                                                    onClick={() => removeItemRow(index)}
+                                                    className="item-delete-btn"
+                                                    aria-label="Eliminar artículo"
+                                                    title="Eliminar artículo"
+                                                >
+                                                    <Trash2 size={16} />
+                                                </button>
+                                            )}
+                                        </div>
+
+                                        <div className="item-card-bottom">
+                                            <textarea
+                                                placeholder="Descripción detallada de la carga o paquete..."
+                                                className="item-desc-textarea"
+                                                rows={2}
+                                                value={item.descripcion}
+                                                onChange={(e) => updateItem(index, 'descripcion', e.target.value)}
+                                            />
+                                        </div>
+                                    </div>
+                                ))}
                             </div>
+
                             <button
                                 type="button"
                                 onClick={addItemRow}
                                 className="add-row-btn"
                             >
                                 <Plus size={16} />
-                                <span>Agregar fila</span>
+                                <span>Agregar artículo</span>
                             </button>
                         </div>
 
-                        {/* Signature Pads */}
-                        <div className="signatures-grid">
-                            <div className="signature-pad-card">
-                                <SignaturePad
-                                    label="Firma Entrega"
-                                    onSignatureChange={(val) => updateField('firma_entrega_data', val)}
-                                />
-                                <FormField
-                                    label="Nombre Entrega"
-                                    type="text"
-                                    placeholder="Nombre completo"
-                                    value={form.firma_entrega_nombre}
-                                    onChange={(e) => updateField('firma_entrega_nombre', e.target.value)}
-                                    required
-                                />
-                            </div>
+                        {/* Card 6: Firmas Digitales */}
+                        <div className="delivery-section-card">
+                            <h2 className="address-section-title">Firmas Digitales</h2>
+                            <div className="signatures-grid">
+                                <div className="signature-pad-card">
+                                    <SignaturePad
+                                        label="Firma Entrega"
+                                        onSignatureChange={(val) => updateField('firma_entrega_data', val)}
+                                    />
+                                    <FormField
+                                        label="Nombre Entrega"
+                                        type="text"
+                                        placeholder="Nombre completo"
+                                        value={form.firma_entrega_nombre}
+                                        onChange={(e) => updateField('firma_entrega_nombre', e.target.value)}
+                                        required
+                                    />
+                                </div>
 
-                            <div className="signature-pad-card">
-                                <SignaturePad
-                                    label="Firma Recibe"
-                                    onSignatureChange={(val) => updateField('firma_recibe_data', val)}
-                                />
-                                <FormField
-                                    label="Nombre Recibe"
-                                    type="text"
-                                    placeholder="Nombre completo"
-                                    value={form.firma_recibe_nombre}
-                                    onChange={(e) => updateField('firma_recibe_nombre', e.target.value)}
-                                    required
-                                />
-                            </div>
+                                <div className="signature-pad-card">
+                                    <SignaturePad
+                                        label="Firma Recibe"
+                                        onSignatureChange={(val) => updateField('firma_recibe_data', val)}
+                                    />
+                                    <FormField
+                                        label="Nombre Recibe"
+                                        type="text"
+                                        placeholder="Nombre completo"
+                                        value={form.firma_recibe_nombre}
+                                        onChange={(e) => updateField('firma_recibe_nombre', e.target.value)}
+                                        required
+                                    />
+                                </div>
 
-                            <div className="signature-pad-card">
-                                <SignaturePad
-                                    label="Firma Piloto"
-                                    onSignatureChange={(val) => updateField('firma_piloto_data', val)}
-                                />
-                                <FormField
-                                    label="Nombre Piloto"
-                                    type="text"
-                                    placeholder="Nombre completo"
-                                    value={form.firma_piloto_nombre}
-                                    onChange={(e) => updateField('firma_piloto_nombre', e.target.value)}
-                                    required
-                                />
+                                <div className="signature-pad-card">
+                                    <SignaturePad
+                                        label="Firma Piloto"
+                                        onSignatureChange={(val) => updateField('firma_piloto_data', val)}
+                                    />
+                                    <FormField
+                                        label="Nombre Piloto"
+                                        type="text"
+                                        placeholder="Nombre completo"
+                                        value={form.firma_piloto_nombre}
+                                        onChange={(e) => updateField('firma_piloto_nombre', e.target.value)}
+                                        required
+                                    />
+                                </div>
                             </div>
                         </div>
 
@@ -370,32 +376,35 @@ export function DeliveryForm() {
                 )}
 
                 {/* ═══════════════════════════════════════════════
-                    STEP 2: PREVIEW MODE
+                    STEP 2: PREVIEW MODE (SEPARATE SECTION CARDS)
                     ═══════════════════════════════════════════════ */}
                 {step === 'preview' && (
-                    <div className="delivery-form-card preview-card">
-                        <div className="delivery-form-top-row">
-                            <div className="delivery-form-title-wrap">
-                                <h1 className="delivery-form-title">Vista Previa de la Nota</h1>
-                                <p className="delivery-form-subtitle">Verifica que todos los datos sean correctos antes de guardar</p>
-                            </div>
-                            
-                            <div className="delivery-form-meta-fields">
-                                <div className="meta-box number-box">
-                                    <span className="meta-label">Número de envío</span>
-                                    <span className="meta-value">{deliveryNumber}</span>
+                    <div className="delivery-form-sections-stack preview-stack">
+                        {/* Card 1: Top Header & Metadata */}
+                        <div className="delivery-section-card">
+                            <div className="delivery-form-top-row">
+                                <div className="delivery-form-title-wrap">
+                                    <h1 className="delivery-form-title">Vista Previa de la Nota</h1>
+                                    <p className="delivery-form-subtitle">Verifica que todos los datos sean correctos antes de guardar</p>
                                 </div>
+                                
+                                <div className="delivery-form-meta-fields">
+                                    <div className="meta-box number-box">
+                                        <span className="meta-label">Número de envío</span>
+                                        <span className="meta-value">{deliveryNumber}</span>
+                                    </div>
 
-                                <div className="meta-box date-box">
-                                    <span className="meta-label">Fecha</span>
-                                    <span className="meta-value">{formattedDate}</span>
+                                    <div className="meta-box date-box">
+                                        <span className="meta-label">Fecha</span>
+                                        <span className="meta-value">{formattedDate}</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        {/* Retiro vs Entrega Preview */}
+                        {/* Card 2 & 3: Retiro & Entrega Preview */}
                         <div className="delivery-address-grid">
-                            <div className="preview-section-box">
+                            <div className="delivery-section-card">
                                 <h2 className="address-section-title">Datos de Retiro</h2>
                                 <div className="preview-field-list">
                                     <div className="preview-field-item">
@@ -413,7 +422,7 @@ export function DeliveryForm() {
                                 </div>
                             </div>
 
-                            <div className="preview-section-box">
+                            <div className="delivery-section-card">
                                 <h2 className="address-section-title">Datos de Entrega</h2>
                                 <div className="preview-field-list">
                                     <div className="preview-field-item">
@@ -432,8 +441,8 @@ export function DeliveryForm() {
                             </div>
                         </div>
 
-                        {/* Unidad Preview */}
-                        <div className="preview-section-box">
+                        {/* Card 4: Unidad Preview */}
+                        <div className="delivery-section-card">
                             <h2 className="address-section-title">Datos de Unidad</h2>
                             <div className="preview-field-item">
                                 <span className="preview-field-label">Vehículo / Placas:</span>
@@ -441,73 +450,66 @@ export function DeliveryForm() {
                             </div>
                         </div>
 
-                        {/* Items Table Preview */}
-                        <div className="preview-section-box">
+                        {/* Card 5: Items Preview */}
+                        <div className="delivery-section-card">
                             <h2 className="address-section-title">Artículos de Envío</h2>
-                            <div className="table-responsive">
-                                <table className="items-table">
-                                    <thead>
-                                        <tr>
-                                            <th className="th-cant">Cantidad</th>
-                                            <th className="th-desc">Descripción</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {form.items
-                                            .filter(item => item.descripcion.trim() !== '')
-                                            .map((item, index) => (
-                                                <tr key={index}>
-                                                    <td className="td-cant font-semibold">{item.cantidad}</td>
-                                                    <td className="td-desc">{item.descripcion}</td>
-                                                </tr>
-                                            ))}
-                                    </tbody>
-                                </table>
+                            <div className="preview-items-list">
+                                {form.items
+                                    .filter(item => item.descripcion.trim() !== '')
+                                    .map((item, index) => (
+                                        <div key={index} className="preview-item-box">
+                                            <span className="preview-item-qty">Cant. {item.cantidad}</span>
+                                            <p className="preview-item-desc">{item.descripcion}</p>
+                                        </div>
+                                    ))}
                             </div>
                         </div>
 
-                        {/* Signatures Preview */}
-                        <div className="signatures-grid">
-                            <div className="preview-signature-box">
-                                <span className="preview-signature-role">Entrega</span>
-                                {form.firma_entrega_data ? (
-                                    <img
-                                        src={form.firma_entrega_data}
-                                        alt="Firma Entrega"
-                                        className="preview-signature-img"
-                                    />
-                                ) : (
-                                    <div className="preview-no-signature">Sin firma</div>
-                                )}
-                                <span className="preview-signature-name">{form.firma_entrega_nombre || '-'}</span>
-                            </div>
+                        {/* Card 6: Signatures Preview */}
+                        <div className="delivery-section-card">
+                            <h2 className="address-section-title">Firmas Digitales</h2>
+                            <div className="signatures-grid">
+                                <div className="preview-signature-box">
+                                    <span className="preview-signature-role">Entrega</span>
+                                    {form.firma_entrega_data ? (
+                                        <img
+                                            src={form.firma_entrega_data}
+                                            alt="Firma Entrega"
+                                            className="preview-signature-img"
+                                        />
+                                    ) : (
+                                        <div className="preview-no-signature">Sin firma</div>
+                                    )}
+                                    <span className="preview-signature-name">{form.firma_entrega_nombre || '-'}</span>
+                                </div>
 
-                            <div className="preview-signature-box">
-                                <span className="preview-signature-role">Recibe</span>
-                                {form.firma_recibe_data ? (
-                                    <img
-                                        src={form.firma_recibe_data}
-                                        alt="Firma Recibe"
-                                        className="preview-signature-img"
-                                    />
-                                ) : (
-                                    <div className="preview-no-signature">Sin firma</div>
-                                )}
-                                <span className="preview-signature-name">{form.firma_recibe_nombre || '-'}</span>
-                            </div>
+                                <div className="preview-signature-box">
+                                    <span className="preview-signature-role">Recibe</span>
+                                    {form.firma_recibe_data ? (
+                                        <img
+                                            src={form.firma_recibe_data}
+                                            alt="Firma Recibe"
+                                            className="preview-signature-img"
+                                        />
+                                    ) : (
+                                        <div className="preview-no-signature">Sin firma</div>
+                                    )}
+                                    <span className="preview-signature-name">{form.firma_recibe_nombre || '-'}</span>
+                                </div>
 
-                            <div className="preview-signature-box">
-                                <span className="preview-signature-role">Piloto</span>
-                                {form.firma_piloto_data ? (
-                                    <img
-                                        src={form.firma_piloto_data}
-                                        alt="Firma Piloto"
-                                        className="preview-signature-img"
-                                    />
-                                ) : (
-                                    <div className="preview-no-signature">Sin firma</div>
-                                )}
-                                <span className="preview-signature-name">{form.firma_piloto_nombre || '-'}</span>
+                                <div className="preview-signature-box">
+                                    <span className="preview-signature-role">Piloto</span>
+                                    {form.firma_piloto_data ? (
+                                        <img
+                                            src={form.firma_piloto_data}
+                                            alt="Firma Piloto"
+                                            className="preview-signature-img"
+                                        />
+                                    ) : (
+                                        <div className="preview-no-signature">Sin firma</div>
+                                    )}
+                                    <span className="preview-signature-name">{form.firma_piloto_nombre || '-'}</span>
+                                </div>
                             </div>
                         </div>
 
@@ -537,10 +539,10 @@ export function DeliveryForm() {
                 )}
 
                 {/* ═══════════════════════════════════════════════
-                    STEP 3: SUCCESS & DOWNLOAD MODE
+                    STEP 3: SUCCESS & DOWNLOAD MODE (STANDALONE CARD)
                     ═══════════════════════════════════════════════ */}
                 {step === 'success' && createdNote && (
-                    <div className="delivery-form-card success-card-container">
+                    <div className="delivery-section-card success-card-container">
                         <div className="success-card-content">
                             <CheckCircle2 size={64} className="success-icon-pulsing" />
                             <h1 className="delivery-form-title">¡Nota de Envío Guardada!</h1>
