@@ -369,7 +369,7 @@ export function DeliveryForm() {
                                 className="form-submit-btn"
                             >
                                 <Eye size={18} />
-                                <span>Crear Nota de Envío</span>
+                                <span>Crear Nota</span>
                             </button>
                         </div>
                     </form>
@@ -522,7 +522,7 @@ export function DeliveryForm() {
                                 disabled={isSaving}
                             >
                                 <Save size={18} />
-                                <span>{isSaving ? 'Guardando...' : 'Guardar Nota de Envío'}</span>
+                                <span>{isSaving ? 'Guardando...' : 'Guardar'}</span>
                             </button>
 
                             <button
@@ -532,7 +532,7 @@ export function DeliveryForm() {
                                 disabled={isSaving}
                             >
                                 <ArrowLeft size={16} />
-                                <span>Regresar a Editar</span>
+                                <span>Regresar</span>
                             </button>
                         </div>
                     </div>
@@ -559,7 +559,7 @@ export function DeliveryForm() {
                                     {({ loading }) => (
                                         <>
                                             <Download size={18} />
-                                            <span>{loading ? 'Generando PDF...' : 'Descargar Nota de Envío (PDF)'}</span>
+                                            <span>{loading ? 'Generando PDF...' : 'Descargar'}</span>
                                         </>
                                     )}
                                 </PDFDownloadLink>
@@ -570,7 +570,7 @@ export function DeliveryForm() {
                                     className="form-secondary-btn"
                                 >
                                     <RotateCcw size={16} />
-                                    <span>Finalizar y Crear Nueva Nota</span>
+                                    <span>Finalizar</span>
                                 </button>
                             </div>
                         </div>

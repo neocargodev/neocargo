@@ -1,7 +1,7 @@
 import React from 'react';
 import { Document, Page, Text, View, Image } from '@react-pdf/renderer';
 import type { DeliveryNote } from '../../delivery-notes.types';
-import { styles } from './PdfDeliveryNote.styles';
+import { getDeliveryNoteStyles } from './PdfDeliveryNote.styles';
 
 interface PdfDeliveryNoteProps {
     note: DeliveryNote;
@@ -35,9 +35,12 @@ export const PdfDeliveryNote = ({ note }: PdfDeliveryNoteProps) => {
     const emptyRows = Array.from({ length: emptyRowsCount });
 
     const renderPageContent = (pageType: 'original' | 'copia' | 'duplicado') => {
+        const isColor = pageType === 'original';
+        const styles = getDeliveryNoteStyles(isColor);
+
         return (
             <View style={{ flex: 1, justifyContent: 'space-between' }}>
-                {/* ── Header ── */}
+                {/* ── Header: Symmetric 2-Column Grid ── */}
                 <View style={styles.headerRow}>
                     <View style={styles.headerLeft}>
                         <Image src={logoPath} style={styles.logoImg} />
@@ -95,7 +98,7 @@ export const PdfDeliveryNote = ({ note }: PdfDeliveryNoteProps) => {
                     </View>
                 </View>
 
-                {/* ── Unidad Row (Below columns) ── */}
+                {/* ── Unidad Row ── */}
                 <View style={styles.unidadRow}>
                     <Text style={styles.unidadLabel}>Datos de Unidad:</Text>
                     <Text style={styles.unidadValue}>{note.retiro_unidad || ''}</Text>
@@ -137,7 +140,7 @@ export const PdfDeliveryNote = ({ note }: PdfDeliveryNoteProps) => {
                     ))}
                 </View>
 
-                {/* ── Signatures ── */}
+                {/* ── Signatures: 3 Equal Columns ── */}
                 <View style={styles.signatureSection}>
                     {/* Entrega */}
                     <View style={styles.signatureCol}>
@@ -198,20 +201,23 @@ export const PdfDeliveryNote = ({ note }: PdfDeliveryNoteProps) => {
         );
     };
 
+    const colorStyles = getDeliveryNoteStyles(true);
+    const bwStyles = getDeliveryNoteStyles(false);
+
     return (
         <Document>
-            {/* Page 1: Original - Cliente */}
-            <Page size={[396, 612]} style={styles.page}>
+            {/* Page 1: Original - Cliente (Color) */}
+            <Page size={[396, 612]} style={colorStyles.page}>
                 {renderPageContent('original')}
             </Page>
 
-            {/* Page 2: Copia */}
-            <Page size={[396, 612]} style={styles.page}>
+            {/* Page 2: Copia (Blanco y Negro) */}
+            <Page size={[396, 612]} style={bwStyles.page}>
                 {renderPageContent('copia')}
             </Page>
 
-            {/* Page 3: Duplicado */}
-            <Page size={[396, 612]} style={styles.page}>
+            {/* Page 3: Duplicado (Blanco y Negro) */}
+            <Page size={[396, 612]} style={bwStyles.page}>
                 {renderPageContent('duplicado')}
             </Page>
         </Document>
