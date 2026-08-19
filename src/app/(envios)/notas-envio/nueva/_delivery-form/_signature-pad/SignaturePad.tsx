@@ -158,7 +158,7 @@ export function SignaturePad({ label, onSignatureChange }: SignaturePadProps) {
                     onTouchEnd={stopDrawing}
                 />
                 <div className="signature-guide-line">
-                    <span>Firma aquí</span>
+                    <span className="signature-guide-tag">Firma aquí</span>
                 </div>
             </div>
         </div>
