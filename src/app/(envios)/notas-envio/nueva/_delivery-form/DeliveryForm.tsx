@@ -9,7 +9,8 @@ import {
     Pencil,
     PenLine,
     Loader2,
-    CheckCircle2
+    CheckCircle2,
+    Download
 } from 'lucide-react';
 import { FormField } from '@/components/ui/form-field/FormField';
 import { HorizontalStepper } from '@/components/ui/horizontal-stepper/HorizontalStepper';
@@ -22,6 +23,7 @@ export function DeliveryForm() {
     const {
         form,
         deliveryNumber,
+        isReadOnly,
         isSaving,
         isAutoSaving,
         activeSignatureModal,
@@ -37,6 +39,7 @@ export function DeliveryForm() {
         handleClearSignature,
         setIsPdfPreviewOpen,
         handleSaveAndFinalize,
+        handleManualDownload,
     } = useDeliveryFormLogic();
 
     return (
@@ -48,22 +51,34 @@ export function DeliveryForm() {
                         <div className="delivery-form-top-row">
                             <div className="delivery-form-title-wrap">
                                 <div className="flex items-center gap-3">
-                                    <h1 className="delivery-form-title">Nueva Nota de Envío</h1>
-                                    <span className="autosave-badge">
-                                        {isAutoSaving ? (
-                                            <>
-                                                <Loader2 size={12} className="animate-spin" />
-                                                <span>Guardando...</span>
-                                            </>
-                                        ) : (
-                                            <>
-                                                <CheckCircle2 size={12} className="text-success" />
-                                                <span>Autoguardado</span>
-                                            </>
-                                        )}
-                                    </span>
+                                    <h1 className="delivery-form-title">
+                                        {isReadOnly ? 'Nota de Envío' : 'Nueva Nota de Envío'}
+                                    </h1>
+                                    {isReadOnly ? (
+                                        <span className="nota-status-badge nota-status-badge--completed">
+                                            Descargada (Solo Lectura)
+                                        </span>
+                                    ) : (
+                                        <span className="autosave-badge">
+                                            {isAutoSaving ? (
+                                                <>
+                                                    <Loader2 size={12} className="animate-spin" />
+                                                    <span>Guardando...</span>
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <CheckCircle2 size={12} className="text-success" />
+                                                    <span>Autoguardado</span>
+                                                </>
+                                            )}
+                                        </span>
+                                    )}
                                 </div>
-                                <p className="delivery-form-subtitle">Ingresa los datos del traslado de carga</p>
+                                <p className="delivery-form-subtitle">
+                                    {isReadOnly
+                                        ? 'Esta nota de envío ha sido finalizada y descargada'
+                                        : 'Ingresa los datos del traslado de carga'}
+                                </p>
                             </div>
                             
                             <div className="delivery-form-meta-fields">
@@ -80,6 +95,7 @@ export function DeliveryForm() {
                                         className="date-input"
                                         value={form.date}
                                         onChange={(e) => updateField('date', e.target.value)}
+                                        disabled={isReadOnly}
                                         required
                                     />
                                 </div>
@@ -99,6 +115,7 @@ export function DeliveryForm() {
                                     placeholder="Nombre del contacto de retiro"
                                     value={form.retiro_entrega}
                                     onChange={(e) => updateField('retiro_entrega', e.target.value)}
+                                    disabled={isReadOnly}
                                     required
                                 />
                                 <FormField
@@ -107,6 +124,7 @@ export function DeliveryForm() {
                                     placeholder="Teléfono de contacto"
                                     value={form.retiro_telefono}
                                     onChange={(e) => updateField('retiro_telefono', e.target.value)}
+                                    disabled={isReadOnly}
                                     required
                                 />
                                 <FormField
@@ -115,6 +133,7 @@ export function DeliveryForm() {
                                     placeholder="Dirección de retiro"
                                     value={form.retiro_direccion}
                                     onChange={(e) => updateField('retiro_direccion', e.target.value)}
+                                    disabled={isReadOnly}
                                     required
                                 />
                             </div>
@@ -130,6 +149,7 @@ export function DeliveryForm() {
                                     placeholder="Nombre de quién recibe"
                                     value={form.entrega_entrega}
                                     onChange={(e) => updateField('entrega_entrega', e.target.value)}
+                                    disabled={isReadOnly}
                                     required
                                 />
                                 <FormField
@@ -138,6 +158,7 @@ export function DeliveryForm() {
                                     placeholder="Teléfono de contacto"
                                     value={form.entrega_telefono}
                                     onChange={(e) => updateField('entrega_telefono', e.target.value)}
+                                    disabled={isReadOnly}
                                     required
                                 />
                                 <FormField
@@ -146,6 +167,7 @@ export function DeliveryForm() {
                                     placeholder="Dirección de entrega"
                                     value={form.entrega_direccion}
                                     onChange={(e) => updateField('entrega_direccion', e.target.value)}
+                                    disabled={isReadOnly}
                                     required
                                 />
                             </div>
@@ -161,6 +183,7 @@ export function DeliveryForm() {
                             placeholder="Placas, tipo de cabezal, furgón o vehículo"
                             value={form.retiro_unidad}
                             onChange={(e) => updateField('retiro_unidad', e.target.value)}
+                            disabled={isReadOnly}
                             required
                         />
                     </div>
@@ -180,15 +203,19 @@ export function DeliveryForm() {
                                     <div className="item-card-top">
                                         <div className="item-stepper-wrap">
                                             <span className="item-stepper-label">Cantidad</span>
-                                            <HorizontalStepper
-                                                value={parseInt(item.cantidad) || 1}
-                                                onChange={(val) => updateItem(index, 'cantidad', String(val))}
-                                                min={1}
-                                                step={1}
-                                            />
+                                            {isReadOnly ? (
+                                                <span className="font-bold text-base px-2">{item.cantidad}</span>
+                                            ) : (
+                                                <HorizontalStepper
+                                                    value={parseInt(item.cantidad) || 1}
+                                                    onChange={(val) => updateItem(index, 'cantidad', String(val))}
+                                                    min={1}
+                                                    step={1}
+                                                />
+                                            )}
                                         </div>
 
-                                        {form.items.length > 1 && (
+                                        {!isReadOnly && form.items.length > 1 && (
                                             <button
                                                 type="button"
                                                 onClick={() => removeItemRow(index)}
@@ -208,23 +235,26 @@ export function DeliveryForm() {
                                             rows={2}
                                             value={item.descripcion}
                                             onChange={(e) => updateItem(index, 'descripcion', e.target.value)}
+                                            disabled={isReadOnly}
                                         />
                                     </div>
                                 </div>
                             ))}
                         </div>
 
-                        <button
-                            type="button"
-                            onClick={addItemRow}
-                            className="add-row-btn"
-                        >
-                            <Plus size={16} />
-                            <span>Agregar artículo</span>
-                        </button>
+                        {!isReadOnly && (
+                            <button
+                                type="button"
+                                onClick={addItemRow}
+                                className="add-row-btn"
+                            >
+                                <Plus size={16} />
+                                <span>Agregar artículo</span>
+                            </button>
+                        )}
                     </div>
 
-                    {/* ── Card 6: Firmas Digitales con Modal y Lápiz ── */}
+                    {/* ── Card 6: Firmas Digitales ── */}
                     <div className="delivery-section-card">
                         <h2 className="address-section-title">Firmas Digitales</h2>
                         <div className="signatures-grid">
@@ -232,7 +262,7 @@ export function DeliveryForm() {
                             <div className="signature-pad-card">
                                 <div className="signature-box-header">
                                     <span className="signature-role-label">Firma Entrega</span>
-                                    {form.firma_entrega_data && (
+                                    {!isReadOnly && form.firma_entrega_data && (
                                         <div className="signature-header-actions">
                                             <button
                                                 type="button"
@@ -259,14 +289,18 @@ export function DeliveryForm() {
                                 {form.firma_entrega_data ? (
                                     <div
                                         className="signature-preview-box"
-                                        onClick={() => openSignatureModal('entrega')}
-                                        title="Clic para modificar firma"
+                                        onClick={() => !isReadOnly && openSignatureModal('entrega')}
+                                        title={isReadOnly ? 'Firma registrada' : 'Clic para modificar firma'}
                                     >
                                         <img
                                             src={form.firma_entrega_data}
                                             alt="Firma Entrega"
                                             className="signature-preview-img"
                                         />
+                                    </div>
+                                ) : isReadOnly ? (
+                                    <div className="signature-preview-box text-muted text-xs">
+                                        Sin firma registrada
                                     </div>
                                 ) : (
                                     <button
@@ -285,6 +319,7 @@ export function DeliveryForm() {
                                     placeholder="Nombre completo"
                                     value={form.firma_entrega_nombre}
                                     onChange={(e) => updateField('firma_entrega_nombre', e.target.value)}
+                                    disabled={isReadOnly}
                                     required
                                 />
                             </div>
@@ -293,7 +328,7 @@ export function DeliveryForm() {
                             <div className="signature-pad-card">
                                 <div className="signature-box-header">
                                     <span className="signature-role-label">Firma Recibe</span>
-                                    {form.firma_recibe_data && (
+                                    {!isReadOnly && form.firma_recibe_data && (
                                         <div className="signature-header-actions">
                                             <button
                                                 type="button"
@@ -320,14 +355,18 @@ export function DeliveryForm() {
                                 {form.firma_recibe_data ? (
                                     <div
                                         className="signature-preview-box"
-                                        onClick={() => openSignatureModal('recibe')}
-                                        title="Clic para modificar firma"
+                                        onClick={() => !isReadOnly && openSignatureModal('recibe')}
+                                        title={isReadOnly ? 'Firma registrada' : 'Clic para modificar firma'}
                                     >
                                         <img
                                             src={form.firma_recibe_data}
                                             alt="Firma Recibe"
                                             className="signature-preview-img"
                                         />
+                                    </div>
+                                ) : isReadOnly ? (
+                                    <div className="signature-preview-box text-muted text-xs">
+                                        Sin firma registrada
                                     </div>
                                 ) : (
                                     <button
@@ -346,6 +385,7 @@ export function DeliveryForm() {
                                     placeholder="Nombre completo"
                                     value={form.firma_recibe_nombre}
                                     onChange={(e) => updateField('firma_recibe_nombre', e.target.value)}
+                                    disabled={isReadOnly}
                                     required
                                 />
                             </div>
@@ -354,7 +394,7 @@ export function DeliveryForm() {
                             <div className="signature-pad-card">
                                 <div className="signature-box-header">
                                     <span className="signature-role-label">Firma Piloto</span>
-                                    {form.firma_piloto_data && (
+                                    {!isReadOnly && form.firma_piloto_data && (
                                         <div className="signature-header-actions">
                                             <button
                                                 type="button"
@@ -381,14 +421,18 @@ export function DeliveryForm() {
                                 {form.firma_piloto_data ? (
                                     <div
                                         className="signature-preview-box"
-                                        onClick={() => openSignatureModal('piloto')}
-                                        title="Clic para modificar firma"
+                                        onClick={() => !isReadOnly && openSignatureModal('piloto')}
+                                        title={isReadOnly ? 'Firma registrada' : 'Clic para modificar firma'}
                                     >
                                         <img
                                             src={form.firma_piloto_data}
                                             alt="Firma Piloto"
                                             className="signature-preview-img"
                                         />
+                                    </div>
+                                ) : isReadOnly ? (
+                                    <div className="signature-preview-box text-muted text-xs">
+                                        Sin firma registrada
                                     </div>
                                 ) : (
                                     <button
@@ -407,13 +451,14 @@ export function DeliveryForm() {
                                     placeholder="Nombre completo"
                                     value={form.firma_piloto_nombre}
                                     onChange={(e) => updateField('firma_piloto_nombre', e.target.value)}
+                                    disabled={isReadOnly}
                                     required
                                 />
                             </div>
                         </div>
                     </div>
 
-                    {/* ── Action Buttons: Previsualizar + Guardar (Auto-Descarga) ── */}
+                    {/* ── Action Buttons: Previsualizar + Guardar / Descargar ── */}
                     <div className="delivery-form-bottom-actions">
                         <button
                             type="button"
@@ -424,47 +469,60 @@ export function DeliveryForm() {
                             <span>Previsualizar</span>
                         </button>
 
-                        <button
-                            type="submit"
-                            disabled={isSaving}
-                            className="form-action-btn form-action-btn--save"
-                        >
-                            {isSaving ? (
-                                <>
-                                    <Loader2 className="animate-spin" size={18} />
-                                    <span>Guardando y Descargando...</span>
-                                </>
-                            ) : (
-                                <>
-                                    <Save size={18} />
-                                    <span>Guardar</span>
-                                </>
-                            )}
-                        </button>
+                        {isReadOnly ? (
+                            <button
+                                type="button"
+                                onClick={handleManualDownload}
+                                className="form-action-btn form-action-btn--save"
+                            >
+                                <Download size={18} />
+                                <span>Descargar PDF</span>
+                            </button>
+                        ) : (
+                            <button
+                                type="submit"
+                                disabled={isSaving}
+                                className="form-action-btn form-action-btn--save"
+                            >
+                                {isSaving ? (
+                                    <>
+                                        <Loader2 className="animate-spin" size={18} />
+                                        <span>Guardando y Descargando...</span>
+                                    </>
+                                ) : (
+                                    <>
+                                        <Save size={18} />
+                                        <span>Guardar</span>
+                                    </>
+                                )}
+                            </button>
+                        )}
                     </div>
                 </form>
             </main>
 
             {/* ── Active Signature Modal ── */}
-            <SignatureModal
-                isOpen={activeSignatureModal !== null}
-                onClose={closeSignatureModal}
-                onSaveSignature={handleSaveSignature}
-                title={
-                    activeSignatureModal === 'entrega'
-                        ? 'Firma Entrega'
-                        : activeSignatureModal === 'recibe'
-                        ? 'Firma Recibe'
-                        : 'Firma Piloto'
-                }
-                initialSignature={
-                    activeSignatureModal === 'entrega'
-                        ? form.firma_entrega_data
-                        : activeSignatureModal === 'recibe'
-                        ? form.firma_recibe_data
-                        : form.firma_piloto_data
-                }
-            />
+            {!isReadOnly && (
+                <SignatureModal
+                    isOpen={activeSignatureModal !== null}
+                    onClose={closeSignatureModal}
+                    onSaveSignature={handleSaveSignature}
+                    title={
+                        activeSignatureModal === 'entrega'
+                            ? 'Firma Entrega'
+                            : activeSignatureModal === 'recibe'
+                            ? 'Firma Recibe'
+                            : 'Firma Piloto'
+                    }
+                    initialSignature={
+                        activeSignatureModal === 'entrega'
+                            ? form.firma_entrega_data
+                            : activeSignatureModal === 'recibe'
+                            ? form.firma_recibe_data
+                            : form.firma_piloto_data
+                    }
+                />
+            )}
 
             {/* ── PDF Preview Viewer Modal ── */}
             <PdfPreviewModal

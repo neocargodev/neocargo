@@ -133,8 +133,7 @@ export function useDeliveryFormLogic() {
     };
 
     useEffect(() => {
-        if (isInitialMount.current) {
-            isInitialMount.current = false;
+        if (noteStatus === 'completed') {
             return;
         }
 
@@ -352,6 +351,8 @@ export function useDeliveryFormLogic() {
         currentNoteId,
         form,
         deliveryNumber,
+        noteStatus,
+        isReadOnly: noteStatus === 'completed',
         isSaving,
         isAutoSaving,
         activeSignatureModal,
@@ -367,5 +368,6 @@ export function useDeliveryFormLogic() {
         handleClearSignature,
         setIsPdfPreviewOpen,
         handleSaveAndFinalize,
+        handleManualDownload: () => triggerPdfDownload(previewNote),
     };
 }

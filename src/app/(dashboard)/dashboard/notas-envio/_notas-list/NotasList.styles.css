@@ -134,7 +134,7 @@
     border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
 }
 
-/* ── Desktop Table (Standalone, No mother wrapper) ── */
+/* ── Desktop Table ── */
 .notas-table-container {
     width: 100%;
     overflow-x: auto;
@@ -192,6 +192,7 @@
     gap: var(--spacing-2);
 }
 
+.notas-list-preview-btn,
 .notas-list-edit-btn {
     display: inline-flex;
     align-items: center;
@@ -207,6 +208,7 @@
     transition: all var(--duration-fast) ease;
 }
 
+.notas-list-preview-btn:hover,
 .notas-list-edit-btn:hover {
     background-color: var(--overlay);
 }
@@ -236,7 +238,7 @@
     cursor: not-allowed;
 }
 
-/* ── Mobile Responsive View: Each Delivery Note is an Individual Standalone Card ── */
+/* ── Mobile Responsive View ── */
 .notas-mobile-cards-list {
     display: none;
 }
@@ -335,12 +337,14 @@
         transition: all var(--duration-fast) ease;
     }
 
+    .notas-mobile-btn--preview,
     .notas-mobile-btn--edit {
         background-color: var(--fill-secondary);
         border: 1px solid var(--separator-opaque);
         color: var(--label-primary);
     }
 
+    .notas-mobile-btn--preview:hover,
     .notas-mobile-btn--edit:hover {
         background-color: var(--overlay);
     }
