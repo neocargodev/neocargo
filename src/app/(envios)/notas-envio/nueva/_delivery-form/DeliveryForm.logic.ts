@@ -50,8 +50,8 @@ export function useDeliveryFormLogic() {
     const [deliveryNumber, setDeliveryNumber] = useState('NE-0001');
     const [noteStatus, setNoteStatus] = useState<'draft' | 'completed'>('draft');
     const [activeSignatureModal, setActiveSignatureModal] = useState<'entrega' | 'recibe' | 'piloto' | null>(null);
-    const [isPdfPreviewOpen, setIsPdfPreviewOpen] = useState(false);
     const [isAutoSaving, setIsAutoSaving] = useState(false);
+    const [isPreviewing, setIsPreviewing] = useState(false);
 
     const isInitialMount = useRef(true);
     const isSavingInProgress = useRef(false);
@@ -115,7 +115,6 @@ export function useDeliveryFormLogic() {
     }, [noteIdParam, loadNoteById, fetchNextNumber]);
 
     // 3. Server-side Debounced Auto-save to Supabase
-    // Only auto-saves if at least one field has content
     const hasAnyContent = (formData: typeof form) => {
         return Boolean(
             formData.retiro_entrega?.trim() ||
@@ -134,6 +133,11 @@ export function useDeliveryFormLogic() {
 
     useEffect(() => {
         if (noteStatus === 'completed') {
+            return;
+        }
+
+        if (isInitialMount.current) {
+            isInitialMount.current = false;
             return;
         }
 
@@ -182,7 +186,7 @@ export function useDeliveryFormLogic() {
         }, 600);
 
         return () => clearTimeout(timer);
-    }, [form, currentNoteId, saveDeliveryNote]);
+    }, [form, currentNoteId, noteStatus, saveDeliveryNote]);
 
     // Field Updaters
     const updateField = (field: keyof typeof form, value: unknown) => {
@@ -238,17 +242,7 @@ export function useDeliveryFormLogic() {
         closeSignatureModal();
     };
 
-    const handleClearSignature = (type: 'entrega' | 'recibe' | 'piloto') => {
-        if (type === 'entrega') {
-            updateField('firma_entrega_data', null);
-        } else if (type === 'recibe') {
-            updateField('firma_recibe_data', null);
-        } else if (type === 'piloto') {
-            updateField('firma_piloto_data', null);
-        }
-    };
-
-    // Construct live DeliveryNote object for PDF preview
+    // Construct live DeliveryNote object for PDF preview/download
     const previewNote: DeliveryNote = {
         id: currentNoteId || 'preview-temp-id',
         user_id: '',
@@ -274,6 +268,26 @@ export function useDeliveryFormLogic() {
         deleted_at: null,
     };
 
+    // Open PDF directly in a new browser tab (blob URL)
+    const handleOpenPreviewTab = async () => {
+        setIsPreviewing(true);
+        try {
+            const { pdf } = await import('@react-pdf/renderer');
+            const { PdfDeliveryNote } = await import('@/features/delivery-notes/components/pdf-delivery-note/PdfDeliveryNote');
+            
+            const doc = PdfDeliveryNote({ note: previewNote });
+            const blob = await pdf(doc).toBlob();
+            
+            const url = URL.createObjectURL(blob);
+            window.open(url, '_blank');
+        } catch (err) {
+            console.error('Error al generar la vista previa del PDF:', err);
+            showToast('error', 'Error al abrir la vista previa del PDF');
+        } finally {
+            setIsPreviewing(false);
+        }
+    };
+
     // Trigger PDF download in browser
     const triggerPdfDownload = async (noteToDownload: DeliveryNote) => {
         try {
@@ -296,7 +310,7 @@ export function useDeliveryFormLogic() {
         }
     };
 
-    // Finalize: Update status to 'completed' + Auto Download PDF + Reset
+    // Finalize: Update status to 'completed' + Auto Download PDF + Redirect to /notas-envio
     const handleSaveAndFinalize = async (e?: React.FormEvent) => {
         if (e) e.preventDefault();
 
@@ -336,14 +350,8 @@ export function useDeliveryFormLogic() {
             // 1. Trigger automatic download of the PDF
             await triggerPdfDownload(completedNote);
 
-            // 2. Reset state for next note
-            setCurrentNoteId(null);
-            setForm({
-                ...initialFormState,
-                date: getTodayGuatemala(),
-            });
-            window.history.replaceState(null, '', '/notas-envio/nueva');
-            fetchNextNumber();
+            // 2. Redirect to /notas-envio
+            router.push('/notas-envio');
         }
     };
 
@@ -355,8 +363,8 @@ export function useDeliveryFormLogic() {
         isReadOnly: noteStatus === 'completed',
         isSaving,
         isAutoSaving,
+        isPreviewing,
         activeSignatureModal,
-        isPdfPreviewOpen,
         previewNote,
         updateField,
         updateItem,
@@ -365,8 +373,7 @@ export function useDeliveryFormLogic() {
         openSignatureModal,
         closeSignatureModal,
         handleSaveSignature,
-        handleClearSignature,
-        setIsPdfPreviewOpen,
+        handleOpenPreviewTab,
         handleSaveAndFinalize,
         handleManualDownload: () => triggerPdfDownload(previewNote),
     };

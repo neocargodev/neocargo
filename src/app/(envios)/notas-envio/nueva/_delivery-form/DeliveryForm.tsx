@@ -15,7 +15,6 @@ import {
 import { FormField } from '@/components/ui/form-field/FormField';
 import { HorizontalStepper } from '@/components/ui/horizontal-stepper/HorizontalStepper';
 import { SignatureModal } from './_signature-modal/SignatureModal';
-import { PdfPreviewModal } from './_pdf-preview-modal/PdfPreviewModal';
 import { useDeliveryFormLogic } from './DeliveryForm.logic';
 import './DeliveryForm.styles.css';
 
@@ -26,9 +25,8 @@ export function DeliveryForm() {
         isReadOnly,
         isSaving,
         isAutoSaving,
+        isPreviewing,
         activeSignatureModal,
-        isPdfPreviewOpen,
-        previewNote,
         updateField,
         updateItem,
         addItemRow,
@@ -36,8 +34,7 @@ export function DeliveryForm() {
         openSignatureModal,
         closeSignatureModal,
         handleSaveSignature,
-        handleClearSignature,
-        setIsPdfPreviewOpen,
+        handleOpenPreviewTab,
         handleSaveAndFinalize,
         handleManualDownload,
     } = useDeliveryFormLogic();
@@ -273,15 +270,6 @@ export function DeliveryForm() {
                                             >
                                                 <Pencil size={14} />
                                             </button>
-                                            <button
-                                                type="button"
-                                                onClick={() => handleClearSignature('entrega')}
-                                                className="signature-icon-action-btn signature-icon-action-btn--danger"
-                                                title="Eliminar firma"
-                                                aria-label="Eliminar firma entrega"
-                                            >
-                                                <Trash2 size={14} />
-                                            </button>
                                         </div>
                                     )}
                                 </div>
@@ -338,15 +326,6 @@ export function DeliveryForm() {
                                                 aria-label="Cambiar firma recibe"
                                             >
                                                 <Pencil size={14} />
-                                            </button>
-                                            <button
-                                                type="button"
-                                                onClick={() => handleClearSignature('recibe')}
-                                                className="signature-icon-action-btn signature-icon-action-btn--danger"
-                                                title="Eliminar firma"
-                                                aria-label="Eliminar firma recibe"
-                                            >
-                                                <Trash2 size={14} />
                                             </button>
                                         </div>
                                     )}
@@ -405,15 +384,6 @@ export function DeliveryForm() {
                                             >
                                                 <Pencil size={14} />
                                             </button>
-                                            <button
-                                                type="button"
-                                                onClick={() => handleClearSignature('piloto')}
-                                                className="signature-icon-action-btn signature-icon-action-btn--danger"
-                                                title="Eliminar firma"
-                                                aria-label="Eliminar firma piloto"
-                                            >
-                                                <Trash2 size={14} />
-                                            </button>
                                         </div>
                                     )}
                                 </div>
@@ -462,10 +432,15 @@ export function DeliveryForm() {
                     <div className="delivery-form-bottom-actions">
                         <button
                             type="button"
-                            onClick={() => setIsPdfPreviewOpen(true)}
+                            onClick={handleOpenPreviewTab}
+                            disabled={isPreviewing}
                             className="form-action-btn form-action-btn--preview"
                         >
-                            <Eye size={18} />
+                            {isPreviewing ? (
+                                <Loader2 className="animate-spin" size={18} />
+                            ) : (
+                                <Eye size={18} />
+                            )}
                             <span>Previsualizar</span>
                         </button>
 
@@ -523,13 +498,6 @@ export function DeliveryForm() {
                     }
                 />
             )}
-
-            {/* ── PDF Preview Viewer Modal ── */}
-            <PdfPreviewModal
-                isOpen={isPdfPreviewOpen}
-                onClose={() => setIsPdfPreviewOpen(false)}
-                note={previewNote}
-            />
         </div>
     );
 }

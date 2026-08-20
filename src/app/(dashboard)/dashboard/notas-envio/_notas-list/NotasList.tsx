@@ -5,7 +5,6 @@ import { useRouter, usePathname } from 'next/navigation';
 import { Search, Download, AlertCircle, FileText, Loader2, Trash2, Pencil, MapPin, Truck, Eye } from 'lucide-react';
 import { Modal } from '@/components/ui/modal/Modal';
 import { IconButton } from '@/components/ui/button/IconButton/IconButton';
-import { PdfPreviewModal } from '@/app/(envios)/notas-envio/nueva/_delivery-form/_pdf-preview-modal/PdfPreviewModal';
 import type { DeliveryNote } from '@/features/delivery-notes/delivery-notes.types';
 import { useNotasListLogic } from './NotasList.logic';
 import './NotasList.styles.css';
@@ -34,7 +33,7 @@ export function NotasList({ allowDelete }: NotasListProps = {}) {
         handleConfirmDelete,
     } = useNotasListLogic();
 
-    const [previewNote, setPreviewNote] = useState<DeliveryNote | null>(null);
+    const [previewingNoteId, setPreviewingNoteId] = useState<string | null>(null);
 
     // Format Date: e.g., DD/MM/YYYY
     const formatDate = (dateStr: string) => {
@@ -53,9 +52,28 @@ export function NotasList({ allowDelete }: NotasListProps = {}) {
         }
     };
 
+    // Open PDF preview directly in a new browser tab
+    const handleOpenPreviewTab = async (note: DeliveryNote) => {
+        setPreviewingNoteId(note.id);
+        try {
+            const { pdf } = await import('@react-pdf/renderer');
+            const { PdfDeliveryNote } = await import('@/features/delivery-notes/components/pdf-delivery-note/PdfDeliveryNote');
+            
+            const doc = PdfDeliveryNote({ note });
+            const blob = await pdf(doc).toBlob();
+            
+            const url = URL.createObjectURL(blob);
+            window.open(url, '_blank');
+        } catch (err) {
+            console.error('Error al previsualizar el PDF:', err);
+        } finally {
+            setPreviewingNoteId(null);
+        }
+    };
+
     const handleRowClick = (note: DeliveryNote) => {
         if (note.status === 'completed') {
-            setPreviewNote(note);
+            handleOpenPreviewTab(note);
         } else {
             router.push(`/notas-envio/nueva?id=${note.id}`);
         }
@@ -155,12 +173,17 @@ export function NotasList({ allowDelete }: NotasListProps = {}) {
                                                         <>
                                                             <button
                                                                 type="button"
-                                                                onClick={() => setPreviewNote(note)}
+                                                                onClick={() => handleOpenPreviewTab(note)}
+                                                                disabled={previewingNoteId === note.id}
                                                                 className="notas-list-preview-btn"
-                                                                title="Previsualizar nota"
+                                                                title="Previsualizar nota en nueva pestaña"
                                                                 aria-label="Previsualizar nota"
                                                             >
-                                                                <Eye size={14} />
+                                                                {previewingNoteId === note.id ? (
+                                                                    <Loader2 className="animate-spin" size={14} />
+                                                                ) : (
+                                                                    <Eye size={14} />
+                                                                )}
                                                                 <span>Previsualizar</span>
                                                             </button>
 
@@ -269,10 +292,15 @@ export function NotasList({ allowDelete }: NotasListProps = {}) {
                                                 <>
                                                     <button
                                                         type="button"
-                                                        onClick={() => setPreviewNote(note)}
+                                                        onClick={() => handleOpenPreviewTab(note)}
+                                                        disabled={previewingNoteId === note.id}
                                                         className="notas-mobile-btn notas-mobile-btn--preview"
                                                     >
-                                                        <Eye size={14} />
+                                                        {previewingNoteId === note.id ? (
+                                                            <Loader2 className="animate-spin" size={14} />
+                                                        ) : (
+                                                            <Eye size={14} />
+                                                        )}
                                                         <span>Previsualizar</span>
                                                     </button>
 
@@ -339,15 +367,6 @@ export function NotasList({ allowDelete }: NotasListProps = {}) {
                         se eliminarán permanentemente y no se podrán recuperar.
                     </p>
                 </Modal>
-            )}
-
-            {/* PDF Preview Modal for completed notes */}
-            {previewNote && (
-                <PdfPreviewModal
-                    isOpen={Boolean(previewNote)}
-                    onClose={() => setPreviewNote(null)}
-                    note={previewNote}
-                />
             )}
         </div>
     );
