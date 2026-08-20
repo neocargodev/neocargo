@@ -8,7 +8,8 @@ import {
     Eye,
     Pencil,
     PenLine,
-    Loader2
+    Loader2,
+    CheckCircle2
 } from 'lucide-react';
 import { FormField } from '@/components/ui/form-field/FormField';
 import { HorizontalStepper } from '@/components/ui/horizontal-stepper/HorizontalStepper';
@@ -22,6 +23,7 @@ export function DeliveryForm() {
         form,
         deliveryNumber,
         isSaving,
+        isAutoSaving,
         activeSignatureModal,
         isPdfPreviewOpen,
         previewNote,
@@ -45,7 +47,22 @@ export function DeliveryForm() {
                     <div className="delivery-section-card">
                         <div className="delivery-form-top-row">
                             <div className="delivery-form-title-wrap">
-                                <h1 className="delivery-form-title">Nueva Nota de Envío</h1>
+                                <div className="flex items-center gap-3">
+                                    <h1 className="delivery-form-title">Nueva Nota de Envío</h1>
+                                    <span className="autosave-badge">
+                                        {isAutoSaving ? (
+                                            <>
+                                                <Loader2 size={12} className="animate-spin" />
+                                                <span>Guardando...</span>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <CheckCircle2 size={12} className="text-success" />
+                                                <span>Autoguardado</span>
+                                            </>
+                                        )}
+                                    </span>
+                                </div>
                                 <p className="delivery-form-subtitle">Ingresa los datos del traslado de carga</p>
                             </div>
                             

@@ -17,9 +17,17 @@ export function SignatureModal({
     const [isDrawing, setIsDrawing] = useState(false);
     const [isEmpty, setIsEmpty] = useState(true);
 
-    // Initialize canvas when modal opens
+    // Lock background scroll when modal is open
     useEffect(() => {
         if (!isOpen) return;
+
+        const originalBodyOverflow = document.body.style.overflow;
+        const originalHtmlOverflow = document.documentElement.style.overflow;
+        const originalTouchAction = document.body.style.touchAction;
+
+        document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.touchAction = 'none';
 
         const canvas = canvasRef.current;
         if (!canvas) return;
@@ -50,9 +58,14 @@ export function SignatureModal({
             }
         };
 
-        // Small timeout to ensure modal is mounted and layout is calculated
         const timer = setTimeout(setupCanvas, 50);
-        return () => clearTimeout(timer);
+
+        return () => {
+            clearTimeout(timer);
+            document.body.style.overflow = originalBodyOverflow;
+            document.documentElement.style.overflow = originalHtmlOverflow;
+            document.body.style.touchAction = originalTouchAction;
+        };
     }, [isOpen, initialSignature]);
 
     if (!isOpen) return null;
@@ -143,7 +156,11 @@ export function SignatureModal({
 
     return (
         <Portal>
-            <div className="signature-modal-overlay" onClick={onClose}>
+            <div
+                className="signature-modal-overlay"
+                onClick={onClose}
+                onTouchMove={(e) => e.stopPropagation()}
+            >
                 <div
                     className="signature-modal"
                     role="dialog"

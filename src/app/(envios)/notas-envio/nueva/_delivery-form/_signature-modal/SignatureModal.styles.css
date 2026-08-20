@@ -3,15 +3,17 @@
 .signature-modal-overlay {
     position: fixed;
     inset: 0;
-    z-index: 100;
-    background-color: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    z-index: 999999;
+    background-color: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: var(--spacing-4);
-    animation: modal-fade-in 200ms ease-out forwards;
+    animation: modal-fade-in 180ms ease-out forwards;
+    touch-action: none;
+    overscroll-behavior: contain;
 }
 
 @keyframes modal-fade-in {
@@ -25,15 +27,17 @@
 
 .signature-modal {
     width: 100%;
-    max-width: 540px;
-    background-color: var(--bg-secondary);
+    max-width: 560px;
+    background-color: var(--bg-primary);
     border: 1px solid var(--border-glass-highlight);
     border-radius: var(--card-radius-level-1);
-    box-shadow: var(--box-shadow-primary);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
     overflow: hidden;
     display: flex;
     flex-direction: column;
     animation: modal-scale-in 200ms var(--spring-smooth) forwards;
+    position: relative;
+    z-index: 1000000;
 }
 
 @media (max-width: 768px) {
@@ -46,7 +50,7 @@
 @keyframes modal-scale-in {
     from {
         opacity: 0;
-        transform: scale(0.95) translateY(8px);
+        transform: scale(0.96) translateY(10px);
     }
     to {
         opacity: 1;
@@ -60,7 +64,7 @@
     align-items: center;
     padding: var(--spacing-4) var(--spacing-5);
     border-bottom: 1px solid var(--separator-opaque);
-    background-color: var(--bg-tertiary);
+    background-color: var(--bg-secondary);
 }
 
 .signature-modal__title-box {
@@ -96,8 +100,8 @@
     font-size: var(--text-sm);
     font-weight: 500;
     cursor: pointer;
-    padding: 6px 10px;
-    border-radius: var(--radius-sm);
+    padding: 6px 12px;
+    border-radius: var(--radius-btn);
     transition: all var(--duration-fast) ease;
 }
 
@@ -113,8 +117,8 @@
 }
 
 .signature-modal__close-btn {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -135,17 +139,20 @@
     padding: var(--spacing-5);
     display: flex;
     flex-direction: column;
+    background-color: var(--bg-primary);
 }
 
 .signature-modal__canvas-wrapper {
     position: relative;
     width: 100%;
-    height: 220px;
+    height: 240px;
     background-color: var(--fill-secondary);
-    border: 1px solid var(--separator-opaque);
+    border: 1.5px solid var(--separator-opaque);
     border-radius: var(--radius-lg);
     overflow: hidden;
     touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 .signature-modal__canvas {
@@ -155,11 +162,12 @@
     display: block;
     position: relative;
     z-index: 2;
+    touch-action: none;
 }
 
 .signature-modal__guide-line {
     position: absolute;
-    bottom: 24px;
+    bottom: 28px;
     left: 16px;
     right: 16px;
     border-bottom: 1px dashed var(--separator-opaque);
@@ -186,12 +194,12 @@
     gap: var(--spacing-3);
     padding: var(--spacing-4) var(--spacing-5);
     border-top: 1px solid var(--separator-opaque);
-    background-color: var(--bg-tertiary);
+    background-color: var(--bg-secondary);
 }
 
 .signature-modal__cancel-btn {
     height: 38px;
-    padding: 0 var(--spacing-4);
+    padding: 0 var(--spacing-5);
     background-color: transparent;
     border: 1px solid var(--separator-opaque);
     border-radius: var(--radius-btn);

@@ -1,16 +1,19 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { useSearchParams, useRouter } from 'next/navigation';
 import { useSupabase } from '@/hooks/useSupabase';
 import { useCreateDeliveryNote } from '@/features/delivery-notes/delivery-notes.hooks';
 import { showToast } from '@/components/ui/toast/Toast';
 import type { DeliveryItem, DeliveryNote } from '@/features/delivery-notes/delivery-notes.types';
 
-const DRAFT_STORAGE_KEY = 'neocargo_delivery_draft_v2';
-
 export function useDeliveryFormLogic() {
     const supabase = useSupabase();
-    const { createNote, isLoading: isSaving } = useCreateDeliveryNote();
+    const searchParams = useSearchParams();
+    const router = useRouter();
+    const noteIdParam = searchParams.get('id');
+
+    const { saveDeliveryNote, isLoading: isSaving } = useCreateDeliveryNote();
 
     // Default Date to GMT-6 (Guatemala local time YYYY-MM-DD)
     const getTodayGuatemala = () => {
@@ -42,13 +45,56 @@ export function useDeliveryFormLogic() {
         firma_piloto_data: null as string | null,
     };
 
+    const [currentNoteId, setCurrentNoteId] = useState<string | null>(noteIdParam);
     const [form, setForm] = useState(initialFormState);
     const [deliveryNumber, setDeliveryNumber] = useState('NE-0001');
+    const [noteStatus, setNoteStatus] = useState<'draft' | 'completed'>('draft');
     const [activeSignatureModal, setActiveSignatureModal] = useState<'entrega' | 'recibe' | 'piloto' | null>(null);
     const [isPdfPreviewOpen, setIsPdfPreviewOpen] = useState(false);
-    const isInitialMount = useRef(true);
+    const [isAutoSaving, setIsAutoSaving] = useState(false);
 
-    // 1. Fetch next correlativo from DB
+    const isInitialMount = useRef(true);
+    const isSavingInProgress = useRef(false);
+
+    // 1. Fetch note if editing an existing draft or note
+    const loadNoteById = useCallback(async (id: string) => {
+        try {
+            const { data, error } = await supabase
+                .from('delivery_notes')
+                .select('*')
+                .eq('id', id)
+                .single();
+
+            if (!error && data) {
+                setCurrentNoteId(data.id);
+                setDeliveryNumber(data.delivery_number);
+                setNoteStatus(data.status || 'draft');
+                setForm({
+                    date: data.date,
+                    retiro_entrega: data.retiro_entrega || '',
+                    retiro_telefono: data.retiro_telefono || '',
+                    retiro_direccion: data.retiro_direccion || '',
+                    retiro_unidad: data.retiro_unidad || '',
+                    entrega_entrega: data.entrega_entrega || '',
+                    entrega_telefono: data.entrega_telefono || '',
+                    entrega_direccion: data.entrega_direccion || '',
+                    items: Array.isArray(data.items) && data.items.length > 0
+                        ? data.items
+                        : [{ cantidad: '1', descripcion: '' }],
+                    firma_entrega_nombre: data.firma_entrega_nombre || '',
+                    firma_entrega_data: data.firma_entrega_data || null,
+                    firma_recibe_nombre: data.firma_recibe_nombre || '',
+                    firma_recibe_data: data.firma_recibe_data || null,
+                    firma_piloto_nombre: data.firma_piloto_nombre || '',
+                    firma_piloto_data: data.firma_piloto_data || null,
+                });
+            }
+        } catch (err) {
+            console.error('Error al cargar la nota de envío:', err);
+        }
+    }, [supabase]);
+
+    // 2. Fetch new correlativo for a blank note
     const fetchNextNumber = useCallback(async () => {
         try {
             const { data, error } = await supabase.rpc('generate_delivery_number');
@@ -60,47 +106,84 @@ export function useDeliveryFormLogic() {
         }
     }, [supabase]);
 
-    // 2. Load draft from localStorage on mount
     useEffect(() => {
-        try {
-            const savedDraft = localStorage.getItem(DRAFT_STORAGE_KEY);
-            if (savedDraft) {
-                const parsed = JSON.parse(savedDraft);
-                if (parsed && typeof parsed === 'object') {
-                    setForm((prev) => ({
-                        ...prev,
-                        ...parsed,
-                        // Ensure at least 1 item exists
-                        items: Array.isArray(parsed.items) && parsed.items.length > 0
-                            ? parsed.items
-                            : prev.items,
-                    }));
-                }
-            }
-        } catch (err) {
-            console.error('Error al cargar borrador:', err);
+        if (noteIdParam) {
+            loadNoteById(noteIdParam);
+        } else {
+            fetchNextNumber();
         }
+    }, [noteIdParam, loadNoteById, fetchNextNumber]);
 
-        fetchNextNumber();
-    }, [fetchNextNumber]);
+    // 3. Server-side Debounced Auto-save to Supabase
+    // Only auto-saves if at least one field has content
+    const hasAnyContent = (formData: typeof form) => {
+        return Boolean(
+            formData.retiro_entrega?.trim() ||
+            formData.retiro_direccion?.trim() ||
+            formData.retiro_telefono?.trim() ||
+            formData.retiro_unidad?.trim() ||
+            formData.entrega_entrega?.trim() ||
+            formData.entrega_direccion?.trim() ||
+            formData.entrega_telefono?.trim() ||
+            formData.items.some(i => i.descripcion.trim() !== '') ||
+            formData.firma_entrega_data ||
+            formData.firma_recibe_data ||
+            formData.firma_piloto_data
+        );
+    };
 
-    // 3. Auto-save form changes to localStorage (debounced)
     useEffect(() => {
         if (isInitialMount.current) {
             isInitialMount.current = false;
             return;
         }
 
-        const timer = setTimeout(() => {
+        if (!hasAnyContent(form)) {
+            return;
+        }
+
+        const timer = setTimeout(async () => {
+            if (isSavingInProgress.current) return;
+            isSavingInProgress.current = true;
+            setIsAutoSaving(true);
+
             try {
-                localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(form));
+                const saved = await saveDeliveryNote(currentNoteId, {
+                    date: form.date,
+                    status: 'draft',
+                    retiro_entrega: form.retiro_entrega,
+                    retiro_telefono: form.retiro_telefono,
+                    retiro_direccion: form.retiro_direccion,
+                    retiro_unidad: form.retiro_unidad,
+                    entrega_entrega: form.entrega_entrega,
+                    entrega_telefono: form.entrega_telefono,
+                    entrega_direccion: form.entrega_direccion,
+                    items: form.items,
+                    firma_entrega_nombre: form.firma_entrega_nombre,
+                    firma_entrega_data: form.firma_entrega_data,
+                    firma_recibe_nombre: form.firma_recibe_nombre,
+                    firma_recibe_data: form.firma_recibe_data,
+                    firma_piloto_nombre: form.firma_piloto_nombre,
+                    firma_piloto_data: form.firma_piloto_data,
+                }, 'draft');
+
+                if (saved) {
+                    if (!currentNoteId) {
+                        setCurrentNoteId(saved.id);
+                        setDeliveryNumber(saved.delivery_number);
+                        window.history.replaceState(null, '', `/notas-envio/nueva?id=${saved.id}`);
+                    }
+                }
             } catch (err) {
-                console.error('Error al guardar borrador en localStorage:', err);
+                console.error('Error durante el autoguardado:', err);
+            } finally {
+                setIsAutoSaving(false);
+                isSavingInProgress.current = false;
             }
-        }, 400);
+        }, 600);
 
         return () => clearTimeout(timer);
-    }, [form]);
+    }, [form, currentNoteId, saveDeliveryNote]);
 
     // Field Updaters
     const updateField = (field: keyof typeof form, value: unknown) => {
@@ -168,10 +251,11 @@ export function useDeliveryFormLogic() {
 
     // Construct live DeliveryNote object for PDF preview
     const previewNote: DeliveryNote = {
-        id: 'preview-temp-id',
+        id: currentNoteId || 'preview-temp-id',
         user_id: '',
         delivery_number: deliveryNumber,
         date: form.date,
+        status: noteStatus,
         retiro_entrega: form.retiro_entrega,
         retiro_telefono: form.retiro_telefono,
         retiro_direccion: form.retiro_direccion,
@@ -213,7 +297,7 @@ export function useDeliveryFormLogic() {
         }
     };
 
-    // Finalize: Save to DB + Auto Download PDF + Reset Draft
+    // Finalize: Update status to 'completed' + Auto Download PDF + Reset
     const handleSaveAndFinalize = async (e?: React.FormEvent) => {
         if (e) e.preventDefault();
 
@@ -224,46 +308,52 @@ export function useDeliveryFormLogic() {
             return;
         }
 
-        const newNote = await createNote({
-            date: form.date,
-            retiro_entrega: form.retiro_entrega,
-            retiro_telefono: form.retiro_telefono,
-            retiro_direccion: form.retiro_direccion,
-            retiro_unidad: form.retiro_unidad,
-            entrega_entrega: form.entrega_entrega,
-            entrega_telefono: form.entrega_telefono,
-            entrega_direccion: form.entrega_direccion,
-            items: validItems,
-            firma_entrega_nombre: form.firma_entrega_nombre,
-            firma_entrega_data: form.firma_entrega_data,
-            firma_recibe_nombre: form.firma_recibe_nombre,
-            firma_recibe_data: form.firma_recibe_data,
-            firma_piloto_nombre: form.firma_piloto_nombre,
-            firma_piloto_data: form.firma_piloto_data,
-        });
+        const completedNote = await saveDeliveryNote(
+            currentNoteId,
+            {
+                date: form.date,
+                status: 'completed',
+                retiro_entrega: form.retiro_entrega,
+                retiro_telefono: form.retiro_telefono,
+                retiro_direccion: form.retiro_direccion,
+                retiro_unidad: form.retiro_unidad,
+                entrega_entrega: form.entrega_entrega,
+                entrega_telefono: form.entrega_telefono,
+                entrega_direccion: form.entrega_direccion,
+                items: validItems,
+                firma_entrega_nombre: form.firma_entrega_nombre,
+                firma_entrega_data: form.firma_entrega_data,
+                firma_recibe_nombre: form.firma_recibe_nombre,
+                firma_recibe_data: form.firma_recibe_data,
+                firma_piloto_nombre: form.firma_piloto_nombre,
+                firma_piloto_data: form.firma_piloto_data,
+            },
+            'completed'
+        );
 
-        if (newNote) {
+        if (completedNote) {
+            showToast('success', `Nota de envío ${completedNote.delivery_number} guardada con éxito`);
+            
             // 1. Trigger automatic download of the PDF
-            await triggerPdfDownload(newNote);
+            await triggerPdfDownload(completedNote);
 
-            // 2. Clear draft from localStorage
-            localStorage.removeItem(DRAFT_STORAGE_KEY);
-
-            // 3. Reset form
+            // 2. Reset state for next note
+            setCurrentNoteId(null);
             setForm({
                 ...initialFormState,
                 date: getTodayGuatemala(),
             });
-
-            // 4. Fetch fresh next delivery number
+            window.history.replaceState(null, '', '/notas-envio/nueva');
             fetchNextNumber();
         }
     };
 
     return {
+        currentNoteId,
         form,
         deliveryNumber,
         isSaving,
+        isAutoSaving,
         activeSignatureModal,
         isPdfPreviewOpen,
         previewNote,

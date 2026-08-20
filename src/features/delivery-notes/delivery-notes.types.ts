@@ -10,6 +10,7 @@ export interface DeliveryNote {
     user_id: string;
     delivery_number: string;
     date: string;
+    status: 'draft' | 'completed';
     
     // Retiro
     retiro_entrega: string | null;
@@ -42,16 +43,17 @@ export interface DeliveryNote {
 
 export interface CreateDeliveryNoteInput {
     date: string;
-    retiro_entrega: string;
-    retiro_telefono: string;
-    retiro_direccion: string;
-    retiro_unidad: string;
+    status?: 'draft' | 'completed';
+    retiro_entrega?: string | null;
+    retiro_telefono?: string | null;
+    retiro_direccion?: string | null;
+    retiro_unidad?: string | null;
     
-    entrega_entrega: string;
-    entrega_telefono: string;
-    entrega_direccion: string;
+    entrega_entrega?: string | null;
+    entrega_telefono?: string | null;
+    entrega_direccion?: string | null;
     
-    items: DeliveryItem[];
+    items?: DeliveryItem[];
     
     firma_entrega_nombre?: string | null;
     firma_entrega_data?: string | null;

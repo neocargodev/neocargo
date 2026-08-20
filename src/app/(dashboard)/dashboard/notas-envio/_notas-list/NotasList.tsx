@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Search, Download, AlertCircle, FileText, Loader2, Trash2 } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { Search, Download, AlertCircle, FileText, Loader2, Trash2, Pencil, MapPin, Truck } from 'lucide-react';
 import { Card } from '@/components/ui/card/Card';
 import { Modal } from '@/components/ui/modal/Modal';
 import { IconButton } from '@/components/ui/button/IconButton/IconButton';
@@ -9,6 +10,7 @@ import { useNotasListLogic } from './NotasList.logic';
 import './NotasList.styles.css';
 
 export function NotasList() {
+    const router = useRouter();
     const {
         notes,
         isLoading,
@@ -41,12 +43,16 @@ export function NotasList() {
         }
     };
 
+    const handleEditNote = (noteId: string) => {
+        router.push(`/notas-envio/nueva?id=${noteId}`);
+    };
+
     return (
         <div className="notas-list-wrapper">
             <div className="notas-list-header-row">
                 <div>
                     <h1 className="notas-list-title">Notas de Envío</h1>
-                    <p className="notas-list-subtitle">Listado histórico de traslados y entregas</p>
+                    <p className="notas-list-subtitle">Historial de traslados, borradores y entregas</p>
                 </div>
             </div>
 
@@ -56,7 +62,7 @@ export function NotasList() {
                     <Search className="search-icon" size={18} />
                     <input
                         type="text"
-                        placeholder="Buscar por número de envío, contacto, dirección..."
+                        placeholder="Buscar por número, contacto, destino..."
                         className="search-input"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
@@ -64,7 +70,7 @@ export function NotasList() {
                 </div>
             </div>
 
-            {/* Table Container */}
+            {/* Table / Card Container */}
             <Card className="notas-list-card">
                 {isLoading ? (
                     <div className="notas-list-loading">
@@ -87,68 +93,184 @@ export function NotasList() {
                         </p>
                     </div>
                 ) : (
-                    <div className="notas-table-container">
-                        <table className="notas-table">
-                            <thead>
-                                <tr>
-                                    <th>Fecha</th>
-                                    <th>Número de envío</th>
-                                    <th>Retiro (Origen)</th>
-                                    <th>Entrega (Destino)</th>
-                                    <th>Unidad</th>
-                                    <th className="th-center">Acciones</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {notes.map((note) => (
-                                    <tr key={note.id}>
-                                        <td className="font-semibold">{formatDate(note.date)}</td>
-                                        <td className="font-bold text-primary">{note.delivery_number}</td>
-                                        <td>
-                                            <div className="flex flex-col">
-                                                <span className="font-medium">{note.retiro_entrega}</span>
-                                                <span className="text-muted text-xs">{note.retiro_direccion}</span>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div className="flex flex-col">
-                                                <span className="font-medium">{note.entrega_entrega}</span>
-                                                <span className="text-muted text-xs">{note.entrega_direccion}</span>
-                                            </div>
-                                        </td>
-                                        <td className="text-muted">{note.retiro_unidad}</td>
-                                        <td className="td-center">
-                                            <div className="table-actions-cell">
-                                                <button
-                                                    type="button"
-                                                    onClick={() => handleDownloadPdf(note)}
-                                                    className="notas-list-download-btn"
-                                                    disabled={downloadingNoteId === note.id}
-                                                    aria-label={`Descargar PDF de nota ${note.delivery_number}`}
-                                                >
-                                                    {downloadingNoteId === note.id ? (
-                                                        <Loader2 className="animate-spin" size={15} />
-                                                    ) : (
-                                                        <Download size={15} />
-                                                    )}
-                                                    <span>{downloadingNoteId === note.id ? 'Generando...' : 'Descargar'}</span>
-                                                </button>
-
-                                                <IconButton
-                                                    icon={Trash2}
-                                                    variant="danger"
-                                                    size="sm"
-                                                    title="Eliminar nota de envío"
-                                                    ariaLabel="Eliminar nota de envío"
-                                                    onClick={() => openDeleteModal(note)}
-                                                />
-                                            </div>
-                                        </td>
+                    <>
+                        {/* ── Desktop Table View ── */}
+                        <div className="notas-table-container">
+                            <table className="notas-table">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Número</th>
+                                        <th>Estado</th>
+                                        <th>Retiro (Origen)</th>
+                                        <th>Entrega (Destino)</th>
+                                        <th>Unidad</th>
+                                        <th className="th-center">Acciones</th>
                                     </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
+                                </thead>
+                                <tbody>
+                                    {notes.map((note) => (
+                                        <tr
+                                            key={note.id}
+                                            onClick={() => handleEditNote(note.id)}
+                                            className="notas-table-row"
+                                        >
+                                            <td className="font-semibold">{formatDate(note.date)}</td>
+                                            <td className="font-bold text-primary">{note.delivery_number}</td>
+                                            <td>
+                                                <span className={`nota-status-badge nota-status-badge--${note.status || 'draft'}`}>
+                                                    {note.status === 'completed' ? 'Completada' : 'Borrador'}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <div className="flex flex-col">
+                                                    <span className="font-medium">{note.retiro_entrega || '-'}</span>
+                                                    <span className="text-muted text-xs">{note.retiro_direccion || ''}</span>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div className="flex flex-col">
+                                                    <span className="font-medium">{note.entrega_entrega || '-'}</span>
+                                                    <span className="text-muted text-xs">{note.entrega_direccion || ''}</span>
+                                                </div>
+                                            </td>
+                                            <td className="text-muted">{note.retiro_unidad || '-'}</td>
+                                            <td className="td-center" onClick={(e) => e.stopPropagation()}>
+                                                <div className="table-actions-cell">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleEditNote(note.id)}
+                                                        className="notas-list-edit-btn"
+                                                        title="Editar nota"
+                                                        aria-label="Editar nota"
+                                                    >
+                                                        <Pencil size={14} />
+                                                        <span>Editar</span>
+                                                    </button>
+
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleDownloadPdf(note)}
+                                                        className="notas-list-download-btn"
+                                                        disabled={downloadingNoteId === note.id}
+                                                        aria-label={`Descargar PDF de nota ${note.delivery_number}`}
+                                                    >
+                                                        {downloadingNoteId === note.id ? (
+                                                            <Loader2 className="animate-spin" size={14} />
+                                                        ) : (
+                                                            <Download size={14} />
+                                                        )}
+                                                        <span>Descargar</span>
+                                                    </button>
+
+                                                    <IconButton
+                                                        icon={Trash2}
+                                                        variant="danger"
+                                                        size="sm"
+                                                        title="Eliminar nota"
+                                                        ariaLabel="Eliminar nota de envío"
+                                                        onClick={() => openDeleteModal(note)}
+                                                    />
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        {/* ── Mobile Responsive Card View (Like Quotes in Mobile) ── */}
+                        <div className="notas-mobile-cards-list">
+                            {notes.map((note) => (
+                                <div
+                                    key={note.id}
+                                    className="notas-mobile-card"
+                                    onClick={() => handleEditNote(note.id)}
+                                >
+                                    {/* Card Top Row */}
+                                    <div className="notas-mobile-card__header">
+                                        <div className="flex items-center gap-2">
+                                            <span className="notas-mobile-card__number">{note.delivery_number}</span>
+                                            <span className={`nota-status-badge nota-status-badge--${note.status || 'draft'}`}>
+                                                {note.status === 'completed' ? 'Completada' : 'Borrador'}
+                                            </span>
+                                        </div>
+                                        <span className="notas-mobile-card__date">{formatDate(note.date)}</span>
+                                    </div>
+
+                                    {/* Card Content */}
+                                    <div className="notas-mobile-card__body">
+                                        <div className="notas-mobile-card__point">
+                                            <MapPin size={14} className="text-primary mt-0.5 shrink-0" />
+                                            <div className="flex flex-col">
+                                                <span className="notas-mobile-card__point-label">Retiro:</span>
+                                                <span className="notas-mobile-card__point-val">
+                                                    {note.retiro_entrega || 'Sin contacto'} {note.retiro_direccion ? `• ${note.retiro_direccion}` : ''}
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <div className="notas-mobile-card__point">
+                                            <MapPin size={14} className="text-success mt-0.5 shrink-0" />
+                                            <div className="flex flex-col">
+                                                <span className="notas-mobile-card__point-label">Entrega:</span>
+                                                <span className="notas-mobile-card__point-val">
+                                                    {note.entrega_entrega || 'Sin contacto'} {note.entrega_direccion ? `• ${note.entrega_direccion}` : ''}
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        {note.retiro_unidad && (
+                                            <div className="notas-mobile-card__point">
+                                                <Truck size={14} className="text-label-secondary mt-0.5 shrink-0" />
+                                                <div className="flex flex-col">
+                                                    <span className="notas-mobile-card__point-label">Unidad:</span>
+                                                    <span className="notas-mobile-card__point-val">{note.retiro_unidad}</span>
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    {/* Card Footer Actions */}
+                                    <div className="notas-mobile-card__footer" onClick={(e) => e.stopPropagation()}>
+                                        <div className="flex items-center gap-2 w-full">
+                                            <button
+                                                type="button"
+                                                onClick={() => handleEditNote(note.id)}
+                                                className="notas-mobile-btn notas-mobile-btn--edit"
+                                            >
+                                                <Pencil size={14} />
+                                                <span>Editar</span>
+                                            </button>
+
+                                            <button
+                                                type="button"
+                                                onClick={() => handleDownloadPdf(note)}
+                                                className="notas-mobile-btn notas-mobile-btn--download"
+                                                disabled={downloadingNoteId === note.id}
+                                            >
+                                                {downloadingNoteId === note.id ? (
+                                                    <Loader2 className="animate-spin" size={14} />
+                                                ) : (
+                                                    <Download size={14} />
+                                                )}
+                                                <span>Descargar</span>
+                                            </button>
+
+                                            <IconButton
+                                                icon={Trash2}
+                                                variant="danger"
+                                                size="sm"
+                                                title="Eliminar nota"
+                                                ariaLabel="Eliminar nota de envío"
+                                                onClick={() => openDeleteModal(note)}
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </>
                 )}
             </Card>
 
