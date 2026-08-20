@@ -1,15 +1,22 @@
 'use client';
 
 import React from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { Search, Download, AlertCircle, FileText, Loader2, Trash2, Pencil, MapPin, Truck } from 'lucide-react';
 import { Modal } from '@/components/ui/modal/Modal';
 import { IconButton } from '@/components/ui/button/IconButton/IconButton';
 import { useNotasListLogic } from './NotasList.logic';
 import './NotasList.styles.css';
 
-export function NotasList() {
+export interface NotasListProps {
+    allowDelete?: boolean;
+}
+
+export function NotasList({ allowDelete }: NotasListProps = {}) {
     const router = useRouter();
+    const pathname = usePathname();
+    const canDelete = allowDelete !== undefined ? allowDelete : Boolean(pathname?.startsWith('/dashboard'));
+
     const {
         notes,
         isLoading,
@@ -162,14 +169,16 @@ export function NotasList() {
                                                         <span>Descargar</span>
                                                     </button>
 
-                                                    <IconButton
-                                                        icon={Trash2}
-                                                        variant="danger"
-                                                        size="sm"
-                                                        title="Eliminar nota"
-                                                        ariaLabel="Eliminar nota de envío"
-                                                        onClick={() => openDeleteModal(note)}
-                                                    />
+                                                    {canDelete && (
+                                                        <IconButton
+                                                            icon={Trash2}
+                                                            variant="danger"
+                                                            size="sm"
+                                                            title="Eliminar nota"
+                                                            ariaLabel="Eliminar nota de envío"
+                                                            onClick={() => openDeleteModal(note)}
+                                                        />
+                                                    )}
                                                 </div>
                                             </td>
                                         </tr>
@@ -256,14 +265,16 @@ export function NotasList() {
                                                 <span>Descargar</span>
                                             </button>
 
-                                            <IconButton
-                                                icon={Trash2}
-                                                variant="danger"
-                                                size="sm"
-                                                title="Eliminar nota"
-                                                ariaLabel="Eliminar nota de envío"
-                                                onClick={() => openDeleteModal(note)}
-                                            />
+                                            {canDelete && (
+                                                <IconButton
+                                                    icon={Trash2}
+                                                    variant="danger"
+                                                    size="sm"
+                                                    title="Eliminar nota"
+                                                    ariaLabel="Eliminar nota de envío"
+                                                    onClick={() => openDeleteModal(note)}
+                                                />
+                                            )}
                                         </div>
                                     </div>
                                 </div>
@@ -274,23 +285,25 @@ export function NotasList() {
             </div>
 
             {/* Confirmation Modal */}
-            <Modal
-                isOpen={Boolean(noteToDelete)}
-                onClose={closeDeleteModal}
-                title="Eliminar Nota de Envío"
-                description="Esta acción es irreversible."
-                primaryActionLabel="Eliminar"
-                secondaryActionLabel="Cancelar"
-                primaryActionDestructive={true}
-                isPrimaryLoading={isDeleting}
-                onPrimaryAction={handleConfirmDelete}
-            >
-                <p className="delete-modal-text">
-                    ¿Estás seguro de que deseas eliminar la nota de envío{' '}
-                    <strong>{noteToDelete?.delivery_number}</strong>? Los datos y firmas
-                    se eliminarán permanentemente y no se podrán recuperar.
-                </p>
-            </Modal>
+            {canDelete && (
+                <Modal
+                    isOpen={Boolean(noteToDelete)}
+                    onClose={closeDeleteModal}
+                    title="Eliminar Nota de Envío"
+                    description="Esta acción es irreversible."
+                    primaryActionLabel="Eliminar"
+                    secondaryActionLabel="Cancelar"
+                    primaryActionDestructive={true}
+                    isPrimaryLoading={isDeleting}
+                    onPrimaryAction={handleConfirmDelete}
+                >
+                    <p className="delete-modal-text">
+                        ¿Estás seguro de que deseas eliminar la nota de envío{' '}
+                        <strong>{noteToDelete?.delivery_number}</strong>? Los datos y firmas
+                        se eliminarán permanentemente y no se podrán recuperar.
+                    </p>
+                </Modal>
+            )}
         </div>
     );
 }
