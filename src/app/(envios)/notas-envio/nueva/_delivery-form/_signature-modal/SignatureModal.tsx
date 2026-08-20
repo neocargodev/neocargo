@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState, useEffect } from 'react';
-import { RotateCcw, X, Check } from 'lucide-react';
+import { RotateCcw, X } from 'lucide-react';
 import { Portal } from '@/components/ui/portal/Portal';
 import type { SignatureModalProps } from './SignatureModal.types';
 import './SignatureModal.styles.css';
@@ -167,12 +167,9 @@ export function SignatureModal({
                     aria-modal="true"
                     onClick={(e) => e.stopPropagation()}
                 >
-                    {/* Header with Title and Reset Button */}
+                    {/* Header with Title and Reset Icon Button */}
                     <div className="signature-modal__header">
-                        <div className="signature-modal__title-box">
-                            <span className="signature-modal__title">{title}</span>
-                            <span className="signature-modal__subtitle">Dibuja la firma digital con tu dedo o puntero</span>
-                        </div>
+                        <span className="signature-modal__title">{title}</span>
 
                         <div className="signature-modal__header-actions">
                             <button
@@ -180,10 +177,10 @@ export function SignatureModal({
                                 onClick={handleClear}
                                 className="signature-modal__reset-btn"
                                 title="Restablecer firma"
+                                aria-label="Restablecer firma"
                                 disabled={isEmpty}
                             >
-                                <RotateCcw size={14} />
-                                <span>Restablecer</span>
+                                <RotateCcw size={16} />
                             </button>
 
                             <button
@@ -191,6 +188,7 @@ export function SignatureModal({
                                 onClick={onClose}
                                 className="signature-modal__close-btn"
                                 aria-label="Cerrar"
+                                title="Cerrar"
                             >
                                 <X size={18} />
                             </button>
@@ -232,8 +230,7 @@ export function SignatureModal({
                             disabled={isEmpty}
                             className="signature-modal__save-btn"
                         >
-                            <Check size={16} />
-                            <span>Guardar</span>
+                            Guardar
                         </button>
                     </div>
                 </div>

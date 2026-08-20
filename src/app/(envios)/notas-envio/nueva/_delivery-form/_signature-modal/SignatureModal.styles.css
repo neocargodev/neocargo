@@ -14,6 +14,7 @@
     animation: modal-fade-in 180ms ease-out forwards;
     touch-action: none;
     overscroll-behavior: contain;
+    pointer-events: auto; /* Required for Portal #portal-root */
 }
 
 @keyframes modal-fade-in {
@@ -38,6 +39,7 @@
     animation: modal-scale-in 200ms var(--spring-smooth) forwards;
     position: relative;
     z-index: 1000000;
+    pointer-events: auto;
 }
 
 @media (max-width: 768px) {
@@ -67,21 +69,10 @@
     background-color: var(--bg-secondary);
 }
 
-.signature-modal__title-box {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-
 .signature-modal__title {
     font-size: var(--text-base);
     font-weight: 700;
     color: var(--label-primary);
-}
-
-.signature-modal__subtitle {
-    font-size: var(--text-sm);
-    color: var(--label-secondary);
 }
 
 .signature-modal__header-actions {
@@ -93,14 +84,13 @@
 .signature-modal__reset-btn {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
     background-color: var(--fill-secondary);
     border: 1px solid var(--separator-opaque);
     color: var(--label-secondary);
-    font-size: var(--text-sm);
-    font-weight: 500;
     cursor: pointer;
-    padding: 6px 12px;
     border-radius: var(--radius-btn);
     transition: all var(--duration-fast) ease;
 }
@@ -153,6 +143,7 @@
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
+    pointer-events: auto;
 }
 
 .signature-modal__canvas {
@@ -163,6 +154,7 @@
     position: relative;
     z-index: 2;
     touch-action: none;
+    pointer-events: auto;
 }
 
 .signature-modal__guide-line {
@@ -208,6 +200,7 @@
     font-weight: 500;
     cursor: pointer;
     transition: all var(--duration-fast) ease;
+    pointer-events: auto;
 }
 
 .signature-modal__cancel-btn:hover {
@@ -226,9 +219,10 @@
     font-weight: 600;
     display: inline-flex;
     align-items: center;
-    gap: var(--spacing-2);
+    justify-content: center;
     cursor: pointer;
     transition: all var(--duration-normal) ease;
+    pointer-events: auto;
 }
 
 .signature-modal__save-btn:hover:not(:disabled) {

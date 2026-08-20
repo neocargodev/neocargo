@@ -118,7 +118,7 @@ export function NotasList() {
                                             <td className="font-bold text-primary">{note.delivery_number}</td>
                                             <td>
                                                 <span className={`nota-status-badge nota-status-badge--${note.status || 'draft'}`}>
-                                                    {note.status === 'completed' ? 'Completada' : 'Borrador'}
+                                                    {note.status === 'completed' ? 'Descargada' : 'Borrador'}
                                                 </span>
                                             </td>
                                             <td>
@@ -191,7 +191,7 @@ export function NotasList() {
                                         <div className="flex items-center gap-2">
                                             <span className="notas-mobile-card__number">{note.delivery_number}</span>
                                             <span className={`nota-status-badge nota-status-badge--${note.status || 'draft'}`}>
-                                                {note.status === 'completed' ? 'Completada' : 'Borrador'}
+                                                {note.status === 'completed' ? 'Descargada' : 'Borrador'}
                                             </span>
                                         </div>
                                         <span className="notas-mobile-card__date">{formatDate(note.date)}</span>
