@@ -3,7 +3,6 @@
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import { Search, Download, AlertCircle, FileText, Loader2, Trash2, Pencil, MapPin, Truck } from 'lucide-react';
-import { Card } from '@/components/ui/card/Card';
 import { Modal } from '@/components/ui/modal/Modal';
 import { IconButton } from '@/components/ui/button/IconButton/IconButton';
 import { useNotasListLogic } from './NotasList.logic';
@@ -70,8 +69,8 @@ export function NotasList() {
                 </div>
             </div>
 
-            {/* Table / Card Container */}
-            <Card className="notas-list-card">
+            {/* List Content (Each item is individual without outer mother container) */}
+            <div className="notas-list-content">
                 {isLoading ? (
                     <div className="notas-list-loading">
                         <Loader2 className="animate-spin" size={32} />
@@ -179,7 +178,7 @@ export function NotasList() {
                             </table>
                         </div>
 
-                        {/* ── Mobile Responsive Card View (Like Quotes in Mobile) ── */}
+                        {/* ── Mobile Responsive Card View (Each note is an individual card) ── */}
                         <div className="notas-mobile-cards-list">
                             {notes.map((note) => (
                                 <div
@@ -272,7 +271,7 @@ export function NotasList() {
                         </div>
                     </>
                 )}
-            </Card>
+            </div>
 
             {/* Confirmation Modal */}
             <Modal
