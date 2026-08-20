@@ -3,94 +3,7 @@
 .delivery-form-container {
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
-    background-color: var(--bg-primary);
-}
-
-.delivery-form-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: var(--spacing-3) var(--page-margin);
-    background-color: var(--bg-tertiary);
-    border-bottom: 1px solid var(--separator-opaque);
-}
-
-@media (max-width: 768px) {
-    .delivery-form-header {
-        padding: var(--spacing-3) var(--page-margin-mb);
-    }
-}
-
-.delivery-form-logo-wrap {
-    display: flex;
-    align-items: center;
-}
-
-.delivery-form-logo {
-    object-fit: contain;
-}
-
-.delivery-form-toolbar-actions {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-2);
-}
-
-.dashboard-theme-toggle {
-    height: 38px;
-    border-radius: 999px;
-    padding: 3px;
-    display: flex;
-    align-items: center;
-    background-color: var(--color-fill-secondary);
-    border: 1px solid var(--separator-opaque);
-}
-
-.theme-toggle-btn {
-    position: relative;
-    z-index: 10;
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 999px;
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    transition: color var(--duration-fast) ease;
-}
-
-.theme-toggle-active-pill {
-    position: absolute;
-    inset: 0;
-    background-color: var(--bg-tertiary);
-    border-radius: 999px;
-    border: 1px solid var(--separator-opaque);
-    z-index: -1;
-    box-shadow: var(--box-shadow-secondary);
-}
-
-.delivery-form-icon-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 999px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--bg-tertiary);
-    border: 1px solid var(--separator-opaque);
-    color: var(--label-primary);
-    cursor: pointer;
-    box-shadow: var(--box-shadow-secondary);
-    transition: all var(--duration-fast) ease;
-}
-
-.delivery-form-icon-btn:hover {
-    background-color: var(--state-rose-bg);
-    color: var(--danger);
-    border-color: color-mix(in srgb, var(--danger) 30%, transparent);
+    width: 100%;
 }
 
 .delivery-form-main {
@@ -365,7 +278,7 @@
 }
 
 /* ═══════════════════════════════════════════════
-   SIGNATURE CARDS
+   SIGNATURE CARDS WITH MODAL AND PENCIL
    ═══════════════════════════════════════════════ */
 .signatures-grid {
     display: grid;
@@ -390,25 +303,114 @@
     gap: var(--spacing-3);
 }
 
-/* ═══════════════════════════════════════════════
-   SUBMIT AND ACTION BUTTONS
-   ═══════════════════════════════════════════════ */
-.form-submit-row {
+.signature-box-header {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    width: 100%;
-    margin-top: var(--spacing-2);
-    margin-bottom: var(--spacing-8);
 }
 
-.form-submit-btn {
+.signature-role-label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--label-secondary);
+}
+
+.signature-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.signature-icon-action-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-btn);
+    background-color: var(--fill-secondary);
+    border: 1px solid var(--separator-opaque);
+    color: var(--label-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--duration-fast) ease;
+}
+
+.signature-icon-action-btn:hover {
+    color: var(--primary);
+    background-color: var(--state-blue-bg);
+    border-color: color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+.signature-icon-action-btn--danger:hover {
+    color: var(--danger);
+    background-color: var(--state-rose-bg);
+    border-color: color-mix(in srgb, var(--danger) 30%, transparent);
+}
+
+.signature-open-btn {
+    width: 100%;
+    height: 96px;
+    background-color: var(--fill-secondary);
+    border: 1.5px dashed var(--separator-opaque);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-2);
+    color: var(--primary);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--duration-fast) ease;
+}
+
+.signature-open-btn:hover {
+    background-color: var(--state-blue-bg);
+    border-color: var(--primary);
+}
+
+.signature-preview-box {
+    width: 100%;
+    height: 96px;
+    background-color: var(--fill-secondary);
+    border: 1px solid var(--separator-opaque);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-2);
+    cursor: pointer;
+    transition: border-color var(--duration-fast) ease;
+}
+
+.signature-preview-box:hover {
+    border-color: var(--primary);
+}
+
+.signature-preview-img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* ═══════════════════════════════════════════════
+   BOTTOM ACTION BUTTONS (PREVISUALIZAR + GUARDAR)
+   ═══════════════════════════════════════════════ */
+.delivery-form-bottom-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-3);
+    margin-top: var(--spacing-4);
+    margin-bottom: var(--spacing-8);
+    width: 100%;
+}
+
+.form-action-btn {
     height: var(--control-height-standard);
-    min-width: 260px;
-    padding: 0 var(--spacing-8);
-    background-color: var(--primary);
-    color: white;
-    border: none;
+    width: 100%;
+    max-width: 320px;
     border-radius: var(--radius-btn);
     font-size: var(--text-base);
     font-weight: 600;
@@ -419,233 +421,31 @@
     cursor: pointer;
     transition: all var(--duration-normal) ease;
     text-decoration: none;
+    border: none;
 }
 
-@media (max-width: 768px) {
-    .form-submit-btn {
-        width: 100%;
-        max-width: 320px;
-    }
-}
-
-.form-submit-btn:hover:not(:disabled) {
-    background-color: var(--primary-600);
-    box-shadow: 0 4px 16px color-mix(in srgb, var(--primary) 35%, transparent);
-}
-
-.form-submit-btn:active:not(:disabled) {
-    background-color: var(--primary-700);
-}
-
-.form-submit-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-/* ═══════════════════════════════════════════════
-   PREVIEW MODE STYLES
-   ═══════════════════════════════════════════════ */
-.preview-stack {
-    animation: fade-slide-in 250ms var(--spring-smooth);
-}
-
-@keyframes fade-slide-in {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.preview-field-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-2);
-}
-
-.preview-field-item {
-    display: flex;
-    gap: var(--spacing-2);
-    font-size: var(--text-sm);
-    align-items: baseline;
-}
-
-.preview-field-label {
-    color: var(--label-secondary);
-    font-weight: 500;
-    min-width: 80px;
-}
-
-.preview-field-value {
-    color: var(--label-primary);
-    font-weight: 600;
-    flex: 1;
-}
-
-.preview-items-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-3);
-}
-
-.preview-item-box {
-    background-color: var(--bg-tertiary);
-    border: 1px solid var(--separator-opaque);
-    border-radius: var(--radius-lg);
-    padding: var(--spacing-3) var(--spacing-4);
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-1);
-}
-
-.preview-item-qty {
-    font-size: var(--text-sm);
-    font-weight: 700;
-    color: var(--primary);
-}
-
-.preview-item-desc {
-    font-size: var(--text-sm);
-    color: var(--label-primary);
-    line-height: 1.5;
-}
-
-.preview-signature-box {
-    background-color: var(--bg-tertiary);
-    border: 1px solid var(--separator-opaque);
-    border-radius: var(--radius-2xl);
-    padding: var(--spacing-4);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: var(--spacing-2);
-}
-
-.preview-signature-role {
-    font-size: var(--text-base);
-    font-weight: 600;
-    color: var(--primary);
-}
-
-.preview-signature-img {
-    height: 70px;
-    max-width: 100%;
-    object-fit: contain;
+.form-action-btn--preview {
     background-color: var(--fill-secondary);
     border: 1px solid var(--separator-opaque);
-    border-radius: var(--radius-md);
-    padding: var(--spacing-1);
-}
-
-.preview-no-signature {
-    height: 70px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: var(--text-sm);
-    color: var(--label-tertiary);
-    font-style: italic;
-    background-color: var(--fill-secondary);
-    border: 1px solid var(--separator-opaque);
-    border-radius: var(--radius-md);
-    width: 100%;
-}
-
-.preview-signature-name {
-    font-size: var(--text-sm);
-    font-weight: 600;
     color: var(--label-primary);
 }
 
-.preview-actions-stack {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--spacing-3);
-    margin-top: var(--spacing-2);
-    margin-bottom: var(--spacing-8);
-    width: 100%;
-}
-
-.form-secondary-btn {
-    height: var(--control-height-standard);
-    min-width: 260px;
-    padding: 0 var(--spacing-8);
-    background-color: var(--fill-secondary);
-    color: var(--label-primary);
-    border: 1px solid var(--separator-opaque);
-    border-radius: var(--radius-btn);
-    font-size: var(--text-base);
-    font-weight: 500;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--spacing-2);
-    cursor: pointer;
-    transition: all var(--duration-fast) ease;
-    text-decoration: none;
-}
-
-@media (max-width: 768px) {
-    .form-secondary-btn {
-        width: 100%;
-        max-width: 320px;
-    }
-}
-
-.form-secondary-btn:hover:not(:disabled) {
+.form-action-btn--preview:hover {
     background-color: var(--overlay);
     border-color: rgba(17, 17, 17, 0.15);
 }
 
-.form-secondary-btn:disabled {
-    opacity: 0.5;
+.form-action-btn--save {
+    background-color: var(--primary);
+    color: white;
+}
+
+.form-action-btn--save:hover:not(:disabled) {
+    background-color: var(--primary-600);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+.form-action-btn--save:disabled {
+    opacity: 0.6;
     cursor: not-allowed;
-}
-
-/* ═══════════════════════════════════════════════
-   SUCCESS & FINAL STATE STYLES
-   ═══════════════════════════════════════════════ */
-.success-card-container {
-    align-items: center;
-    text-align: center;
-    padding: var(--spacing-12) var(--spacing-6);
-}
-
-.success-card-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    max-width: 480px;
-    margin: 0 auto;
-    gap: var(--spacing-3);
-}
-
-.success-icon-pulsing {
-    color: var(--success);
-    margin-bottom: var(--spacing-2);
-    animation: pulse-success 1.5s infinite ease-in-out;
-}
-
-@keyframes pulse-success {
-    0%, 100% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.06);
-        filter: drop-shadow(0 0 10px rgba(20, 123, 68, 0.4));
-    }
-}
-
-.success-actions-stack {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--spacing-3);
-    width: 100%;
-    margin-top: var(--spacing-6);
 }

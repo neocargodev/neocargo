@@ -53,12 +53,12 @@ export interface CreateDeliveryNoteInput {
     
     items: DeliveryItem[];
     
-    firma_entrega_nombre: string;
-    firma_entrega_data: string; // Base64
+    firma_entrega_nombre?: string | null;
+    firma_entrega_data?: string | null;
     
-    firma_recibe_nombre: string;
-    firma_recibe_data: string; // Base64
+    firma_recibe_nombre?: string | null;
+    firma_recibe_data?: string | null;
     
-    firma_piloto_nombre: string;
-    firma_piloto_data: string; // Base64
+    firma_piloto_nombre?: string | null;
+    firma_piloto_data?: string | null;
 }

@@ -7,33 +7,67 @@ export const getDeliveryNoteStyles = (isColor: boolean) => {
 
     return StyleSheet.create({
         page: {
-            padding: '24 24 20 24',
+            padding: '0 0 0 0',
             backgroundColor: '#FFFFFF',
             color: '#111827',
             fontFamily: 'Helvetica',
             fontSize: 7,
+            position: 'relative',
         },
-        
+
+        // ── Decorative Top & Bottom Stripes ──
+        topStripe: {
+            width: '100%',
+            height: 10,
+            objectFit: 'fill',
+            marginBottom: 10,
+        },
+        bottomStripe: {
+            width: '100%',
+            height: 8,
+            objectFit: 'fill',
+            marginTop: 4,
+            marginBottom: 6,
+        },
+
+        // ── Main Page Content Wrapper with Margins ──
+        pageContent: {
+            padding: '0 24 0 24',
+            flex: 1,
+            justifyContent: 'space-between',
+        },
+
         // ── Header Layout (Symmetrical 2-Column Grid) ──
         headerRow: {
             flexDirection: 'row',
             justifyContent: 'space-between',
             alignItems: 'flex-start',
-            marginBottom: 12,
+            marginBottom: 8,
         },
         headerLeft: {
-            width: 170,
+            width: 175,
         },
         logoImg: {
             width: 115,
-            height: 34,
+            height: 32,
             objectFit: 'contain',
             marginBottom: 4,
         },
+        contactRow: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            marginBottom: 2.5,
+        },
+        contactIcon: {
+            width: 11,
+            height: 11,
+            objectFit: 'contain',
+            marginRight: 4,
+        },
         contactText: {
             fontSize: 6.5,
-            color: '#4B5563',
-            marginBottom: 1.5,
+            color: '#374151',
+            fontWeight: 'normal',
         },
         headerRight: {
             width: 130,
@@ -90,11 +124,11 @@ export const getDeliveryNoteStyles = (isColor: boolean) => {
             color: '#111827',
         },
 
-        // ── Retiro & Entrega (Symmetrical 48% Columns) ──
+        // ── Retiro & Entrega (Symmetrical 48.5% Columns) ──
         addressSection: {
             flexDirection: 'row',
             justifyContent: 'space-between',
-            marginBottom: 8,
+            marginBottom: 6,
         },
         addressCol: {
             width: '48.5%',
@@ -103,16 +137,16 @@ export const getDeliveryNoteStyles = (isColor: boolean) => {
             backgroundColor: brandColor,
             color: '#FFFFFF',
             borderRadius: 10,
-            padding: '3 10',
+            padding: '2.5 10',
             fontSize: 7,
             fontWeight: 'bold',
             textAlign: 'center',
-            marginBottom: 6,
+            marginBottom: 5,
             alignSelf: 'flex-start',
         },
         fieldRow: {
             flexDirection: 'row',
-            marginBottom: 3.5,
+            marginBottom: 3,
             borderBottomWidth: 0.5,
             borderBottomColor: '#E5E7EB',
             paddingBottom: 1.5,
@@ -134,8 +168,8 @@ export const getDeliveryNoteStyles = (isColor: boolean) => {
             flexDirection: 'row',
             borderBottomWidth: 0.5,
             borderBottomColor: '#E5E7EB',
-            paddingBottom: 2.5,
-            marginBottom: 10,
+            paddingBottom: 2,
+            marginBottom: 8,
             alignItems: 'center',
         },
         unidadLabel: {
@@ -155,14 +189,14 @@ export const getDeliveryNoteStyles = (isColor: boolean) => {
             borderColor: borderColor,
             borderRadius: 6,
             overflow: 'hidden',
-            marginBottom: 10,
+            marginBottom: 8,
             flex: 1,
-            minHeight: 185,
+            minHeight: 180,
         },
         tableHeader: {
             flexDirection: 'row',
             backgroundColor: brandColor,
-            padding: '4 8',
+            padding: '3.5 8',
             alignItems: 'center',
         },
         tableHeaderCell: {
@@ -185,8 +219,8 @@ export const getDeliveryNoteStyles = (isColor: boolean) => {
             flexDirection: 'row',
             borderBottomWidth: 0.5,
             borderBottomColor: '#E5E7EB',
-            padding: '3 8',
-            minHeight: 14.5,
+            padding: '2.5 8',
+            minHeight: 14,
             alignItems: 'center',
         },
         tableCell: {
@@ -210,8 +244,8 @@ export const getDeliveryNoteStyles = (isColor: boolean) => {
             flexDirection: 'row',
             justifyContent: 'space-between',
             alignItems: 'flex-end',
-            marginTop: 8,
-            marginBottom: 12,
+            marginTop: 6,
+            marginBottom: 8,
         },
         signatureCol: {
             width: '31%',
@@ -221,7 +255,7 @@ export const getDeliveryNoteStyles = (isColor: boolean) => {
             width: '100%',
             borderTopWidth: 0.8,
             borderTopColor: '#6B7280',
-            marginTop: 18,
+            marginTop: 16,
             alignItems: 'center',
             paddingTop: 3,
         },
@@ -229,7 +263,7 @@ export const getDeliveryNoteStyles = (isColor: boolean) => {
             height: 26,
             width: 80,
             objectFit: 'contain',
-            marginBottom: -16,
+            marginBottom: -15,
             zIndex: 5,
         },
         signatureLabel: {
@@ -252,14 +286,12 @@ export const getDeliveryNoteStyles = (isColor: boolean) => {
 
         // ── Footer ──
         footer: {
-            borderTopWidth: 0.5,
-            borderTopColor: '#E5E7EB',
-            paddingTop: 5,
             alignItems: 'center',
+            paddingBottom: 14,
         },
         footerLogo: {
-            width: 58,
-            height: 16,
+            width: 75,
+            height: 20,
             objectFit: 'contain',
             marginBottom: 2,
         },

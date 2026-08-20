@@ -1,0 +1,99 @@
+@reference "../../../globals.css";
+
+/* Floating Responsive Bottom Toolbar */
+.envios-toolbar-wrapper {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-3) var(--spacing-4);
+    padding-bottom: calc(var(--spacing-3) + env(safe-area-inset-bottom, 0px));
+    z-index: 50;
+    pointer-events: none;
+}
+
+.envios-toolbar {
+    pointer-events: auto;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-glass-highlight);
+    border-radius: var(--radius-btn);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), 0 2px 8px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 4px 6px;
+    display: flex;
+    align-items: center;
+}
+
+.envios-toolbar__items {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.envios-toolbar__item {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: 8px 16px;
+    height: 42px;
+    border-radius: var(--radius-btn);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--label-secondary);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    transition: color var(--duration-fast) ease;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.envios-toolbar__icon-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+.envios-toolbar__label {
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 480px) {
+    .envios-toolbar__label {
+        display: none;
+    }
+    .envios-toolbar__item {
+        padding: 8px 14px;
+    }
+}
+
+.envios-toolbar__item:hover:not(.envios-toolbar__item--active) {
+    color: var(--label-primary);
+}
+
+.envios-toolbar__item--active {
+    color: white;
+}
+
+.envios-toolbar__active-pill {
+    position: absolute;
+    inset: 0;
+    background-color: var(--primary);
+    border-radius: var(--radius-btn);
+    z-index: 1;
+    box-shadow: 0 2px 10px color-mix(in srgb, var(--primary) 40%, transparent);
+}
+
+.envios-toolbar__item--logout:hover {
+    color: var(--danger);
+}
