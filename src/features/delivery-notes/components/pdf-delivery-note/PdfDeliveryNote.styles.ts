@@ -20,19 +20,16 @@ export const getDeliveryNoteStyles = (isColor: boolean) => {
             width: '100%',
             height: 10,
             objectFit: 'fill',
-            marginBottom: 10,
         },
         bottomStripe: {
             width: '100%',
-            height: 8,
+            height: 10,
             objectFit: 'fill',
-            marginTop: 4,
-            marginBottom: 6,
         },
 
         // ── Main Page Content Wrapper with Margins ──
         pageContent: {
-            padding: '0 24 0 24',
+            padding: '8 24 4 24',
             flex: 1,
             justifyContent: 'space-between',
         },
@@ -287,7 +284,7 @@ export const getDeliveryNoteStyles = (isColor: boolean) => {
         // ── Footer ──
         footer: {
             alignItems: 'center',
-            paddingBottom: 14,
+            paddingBottom: 2,
         },
         footerLogo: {
             width: 75,

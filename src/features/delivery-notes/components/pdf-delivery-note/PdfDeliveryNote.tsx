@@ -204,9 +204,6 @@ export const PdfDeliveryNote = ({ note }: PdfDeliveryNoteProps) => {
                         </View>
                     </View>
 
-                    {/* ── Bottom Decorative Stripe ── */}
-                    <Image src={stripePath} style={styles.bottomStripe} />
-
                     {/* ── Footer ── */}
                     <View style={styles.footer}>
                         <Image src={footerLogoPath} style={styles.footerLogo} />
@@ -220,6 +217,9 @@ export const PdfDeliveryNote = ({ note }: PdfDeliveryNoteProps) => {
                         )}
                     </View>
                 </View>
+
+                {/* ── Bottom Decorative Stripe (at the very bottom of the page) ── */}
+                <Image src={stripePath} style={styles.bottomStripe} />
             </View>
         );
     };
