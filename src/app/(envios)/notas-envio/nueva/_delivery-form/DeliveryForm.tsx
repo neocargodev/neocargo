@@ -13,6 +13,8 @@ import {
     Download
 } from 'lucide-react';
 import { FormField } from '@/components/ui/form-field/FormField';
+import { SearchableSelect } from '@/components/ui/select/SearchableSelect/SearchableSelect';
+import { DEFAULT_VEHICLE_OPTIONS } from '@/features/delivery-notes/delivery-notes.constants';
 import { HorizontalStepper } from '@/components/ui/horizontal-stepper/HorizontalStepper';
 import { SignatureModal } from './_signature-modal/SignatureModal';
 import { useDeliveryFormLogic } from './DeliveryForm.logic';
@@ -172,21 +174,24 @@ export function DeliveryForm() {
                     </div>
 
                     {/* ── Card 4: Datos de Unidad ── */}
-                    <div className="delivery-section-card">
+                    <div className="delivery-section-card relative z-20">
                         <h2 className="address-section-title">Datos de Unidad</h2>
-                        <FormField
-                            label="Vehículo / Placas / Furgón"
-                            type="text"
-                            placeholder="Placas, tipo de cabezal, furgón o vehículo"
-                            value={form.retiro_unidad}
-                            onChange={(e) => updateField('retiro_unidad', e.target.value)}
-                            disabled={isReadOnly}
-                            required
-                        />
+                        <div className="form-field-container">
+                            <label className="form-field-label">Vehículo / Placas / Furgón</label>
+                            <SearchableSelect
+                                placeholder="Placas, tipo de cabezal, furgón o vehículo..."
+                                value={form.retiro_unidad}
+                                options={DEFAULT_VEHICLE_OPTIONS}
+                                onChange={(val) => updateField('retiro_unidad', val)}
+                                allowFreeText
+                                disabled={isReadOnly}
+                                required
+                            />
+                        </div>
                     </div>
 
                     {/* ── Card 5: Artículos de Envío ── */}
-                    <div className="delivery-section-card">
+                    <div className="delivery-section-card relative z-10">
                         <div className="section-header-row">
                             <h2 className="address-section-title">Artículos de Envío</h2>
                             <span className="items-count-badge">

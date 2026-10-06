@@ -16,8 +16,10 @@ export function SearchableSelect({
     isLoading = false,
     specialOption,
     disabled = false,
+    required = false,
     creatable = false,
-    onCreateNew
+    onCreateNew,
+    allowFreeText = false
 }: SearchableSelectProps) {
     const {
         isOpen,
@@ -56,28 +58,50 @@ export function SearchableSelect({
     };
 
     return (
-        <div className={`searchable-select flex flex-col gap-2 relative transition-all duration-300 ${isSpecialSelected ? 'opacity-40 grayscale' : ''} ${className}`} ref={containerRef}>
+        <div className={`searchable-select flex flex-col gap-2 relative transition-all duration-300 ${isSpecialSelected ? 'opacity-40 grayscale' : ''} ${disabled ? 'opacity-50 pointer-events-none' : ''} ${className}`} ref={containerRef}>
             <div className="relative w-full">
                 <input
                     type="text"
                     className="searchable-select__input"
                     placeholder={selectedOption ? selectedOption.label : placeholder}
-                    value={isOpen ? searchQuery : (selectedOption ? selectedOption.label : value || '')}
+                    value={
+                        allowFreeText
+                            ? (isOpen && searchQuery !== '' ? searchQuery : (selectedOption ? selectedOption.label : value || ''))
+                            : (isOpen ? searchQuery : (selectedOption ? selectedOption.label : value || ''))
+                    }
                     onChange={(e) => {
-                        setSearchQuery(e.target.value);
+                        const nextVal = e.target.value;
+                        setSearchQuery(nextVal);
                         setIsOpen(true);
-                        if (value) {
-                            onChange('', ''); // clear selected value on typing
+                        if (allowFreeText) {
+                            onChange(nextVal, nextVal);
+                        } else {
+                            if (value) {
+                                onChange('', ''); // clear selected value on typing
+                            }
                         }
                     }}
-                    onFocus={() => setIsOpen(true)}
+                    onFocus={() => {
+                        if (!disabled && !isLoading) {
+                            setIsOpen(true);
+                        }
+                    }}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            setIsOpen(false);
+                        }
+                    }}
                     disabled={isLoading || disabled}
+                    required={required}
                 />
 
                 <button
                     type="button"
+                    disabled={isLoading || disabled}
                     onMouseDown={(e) => {
                         e.preventDefault();
+                        if (disabled || isLoading) return;
                         setIsOpen(!isOpen);
                     }}
                     className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-label-tertiary border-none bg-transparent outline-none flex items-center justify-center p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
@@ -136,7 +160,7 @@ export function SearchableSelect({
                                 ))
                             ) : !showCreateOption ? (
                                 <div className="searchable-select__empty">
-                                    No se encontraron resultados
+                                    {allowFreeText ? 'Se guardará el texto escrito' : 'No se encontraron resultados'}
                                 </div>
                             ) : null}
                             {showCreateOption && (

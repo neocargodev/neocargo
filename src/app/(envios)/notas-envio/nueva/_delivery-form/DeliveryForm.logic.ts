@@ -47,7 +47,7 @@ export function useDeliveryFormLogic() {
 
     const [currentNoteId, setCurrentNoteId] = useState<string | null>(noteIdParam);
     const [form, setForm] = useState(initialFormState);
-    const [deliveryNumber, setDeliveryNumber] = useState('NE-0001');
+    const [deliveryNumber, setDeliveryNumber] = useState('ENV-300-2026');
     const [noteStatus, setNoteStatus] = useState<'draft' | 'completed'>('draft');
     const [activeSignatureModal, setActiveSignatureModal] = useState<'entrega' | 'recibe' | 'piloto' | null>(null);
     const [isAutoSaving, setIsAutoSaving] = useState(false);
