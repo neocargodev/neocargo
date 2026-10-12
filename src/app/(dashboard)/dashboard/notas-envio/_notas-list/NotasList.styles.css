@@ -179,7 +179,7 @@
     font-weight: 600;
     color: var(--label-secondary);
     padding: var(--spacing-4);
-    background-color: var(--fill-primary);
+    background-color: var(--bg-tertiary);
     border-bottom: 1px solid var(--separator-opaque);
 }
 
