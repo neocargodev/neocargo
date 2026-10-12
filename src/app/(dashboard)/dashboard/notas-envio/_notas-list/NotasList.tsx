@@ -75,8 +75,17 @@ export function NotasList({ allowDelete }: NotasListProps = {}) {
     };
 
     const handleRowClick = (note: DeliveryNote) => {
-        handleOpenPreviewTab(note);
+        if (note.status === 'completed') {
+            handleOpenPreviewTab(note);
+        } else {
+            if (isDashboard) {
+                router.push(`/dashboard/notas-envio/${note.id}/edit`);
+            } else {
+                router.push(`/notas-envio/nueva?id=${note.id}`);
+            }
+        }
     };
+
 
     return (
         <div className="notas-list-wrapper">
