@@ -131,13 +131,13 @@ export function NotasList({ allowDelete }: NotasListProps = {}) {
                             <table className="notas-table">
                                 <thead>
                                     <tr>
-                                        <th>Fecha</th>
-                                        <th>Número</th>
-                                        <th>Estado</th>
-                                        <th>Retiro (Origen)</th>
-                                        <th>Entrega (Destino)</th>
-                                        <th>Unidad</th>
-                                        <th className="th-center">Acciones</th>
+                                        <th className="notas-col-fecha">Fecha</th>
+                                        <th className="notas-col-numero">Número</th>
+                                        <th className="notas-col-estado">Estado</th>
+                                        <th className="notas-col-retiro">Retiro (Origen)</th>
+                                        <th className="notas-col-entrega">Entrega (Destino)</th>
+                                        <th className="notas-col-unidad">Unidad</th>
+                                        <th className="th-center notas-col-acciones">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -147,27 +147,43 @@ export function NotasList({ allowDelete }: NotasListProps = {}) {
                                             onClick={() => handleRowClick(note)}
                                             className="notas-table-row"
                                         >
-                                            <td className="font-semibold">{formatDate(note.date)}</td>
-                                            <td className="font-bold text-primary">{note.delivery_number}</td>
-                                            <td>
+                                            <td className="notas-col-fecha font-semibold">{formatDate(note.date)}</td>
+                                            <td className="notas-col-numero font-bold text-primary">{note.delivery_number}</td>
+                                            <td className="notas-col-estado">
                                                 <span className={`nota-status-badge nota-status-badge--${note.status || 'draft'}`}>
                                                     {note.status === 'completed' ? 'Descargada' : 'Borrador'}
                                                 </span>
                                             </td>
-                                            <td>
-                                                <div className="flex flex-col">
-                                                    <span className="font-medium">{note.retiro_entrega || '-'}</span>
-                                                    <span className="text-muted text-xs">{note.retiro_direccion || ''}</span>
+                                            <td className="notas-col-retiro">
+                                                <div className="notas-cell-location">
+                                                    <span className="font-medium text-truncate" title={note.retiro_entrega || ''}>
+                                                        {note.retiro_entrega || '-'}
+                                                    </span>
+                                                    {note.retiro_direccion && (
+                                                        <span className="text-muted text-xs text-truncate" title={note.retiro_direccion}>
+                                                            {note.retiro_direccion}
+                                                        </span>
+                                                    )}
                                                 </div>
                                             </td>
-                                            <td>
-                                                <div className="flex flex-col">
-                                                    <span className="font-medium">{note.entrega_entrega || '-'}</span>
-                                                    <span className="text-muted text-xs">{note.entrega_direccion || ''}</span>
+                                            <td className="notas-col-entrega">
+                                                <div className="notas-cell-location">
+                                                    <span className="font-medium text-truncate" title={note.entrega_entrega || ''}>
+                                                        {note.entrega_entrega || '-'}
+                                                    </span>
+                                                    {note.entrega_direccion && (
+                                                        <span className="text-muted text-xs text-truncate" title={note.entrega_direccion}>
+                                                            {note.entrega_direccion}
+                                                        </span>
+                                                    )}
                                                 </div>
                                             </td>
-                                            <td className="text-muted">{note.retiro_unidad || '-'}</td>
-                                            <td className="td-center" onClick={(e) => e.stopPropagation()}>
+                                            <td className="notas-col-unidad text-muted">
+                                                <span className="notas-cell-unit" title={note.retiro_unidad || ''}>
+                                                    {note.retiro_unidad || '-'}
+                                                </span>
+                                            </td>
+                                            <td className="td-center notas-col-acciones" onClick={(e) => e.stopPropagation()}>
                                                 <div className="table-actions-cell">
                                                     {note.status === 'completed' ? (
                                                         <>
@@ -287,7 +303,7 @@ export function NotasList({ allowDelete }: NotasListProps = {}) {
 
                                     {/* Card Footer Actions */}
                                     <div className="notas-mobile-card__footer" onClick={(e) => e.stopPropagation()}>
-                                        <div className="flex items-center gap-2 w-full">
+                                        <div className="notas-mobile-actions">
                                             {note.status === 'completed' ? (
                                                 <>
                                                     <button

@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function NotasEnvioMiniDashboardPage() {
     return (
-        <main className="max-w-[960px] mx-auto px-4 md:px-8 py-6">
+        <main className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <NotasList />
         </main>
     );
