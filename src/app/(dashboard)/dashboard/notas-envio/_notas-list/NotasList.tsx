@@ -151,7 +151,7 @@ export function NotasList({ allowDelete }: NotasListProps = {}) {
                                 <tbody>
                                     {notes.map((note) => {
                                         const menuOptions: ActionMenuOption[] = [];
-                                        if (canEdit) {
+                                        if (canEdit && note.status === 'completed') {
                                             menuOptions.push({
                                                 label: 'Editar',
                                                 icon: Pencil,
@@ -211,27 +211,40 @@ export function NotasList({ allowDelete }: NotasListProps = {}) {
                                                 </td>
                                                 <td className="td-center notas-col-acciones" onClick={(e) => e.stopPropagation()}>
                                                     <div className="table-actions-cell">
-                                                        <IconButton
-                                                            icon={previewingNoteId === note.id ? Loader2 : Eye}
-                                                            variant="default"
-                                                            size="md"
-                                                            onClick={() => handleOpenPreviewTab(note)}
-                                                            disabled={previewingNoteId === note.id}
-                                                            title="Previsualizar nota en nueva pestaña"
-                                                            ariaLabel="Previsualizar nota"
-                                                            className={previewingNoteId === note.id ? 'animate-spin' : ''}
-                                                        />
+                                                        {note.status === 'completed' ? (
+                                                            <>
+                                                                <IconButton
+                                                                    icon={previewingNoteId === note.id ? Loader2 : Eye}
+                                                                    variant="default"
+                                                                    size="md"
+                                                                    onClick={() => handleOpenPreviewTab(note)}
+                                                                    disabled={previewingNoteId === note.id}
+                                                                    title="Previsualizar nota en nueva pestaña"
+                                                                    ariaLabel="Previsualizar nota"
+                                                                    className={previewingNoteId === note.id ? 'animate-spin' : ''}
+                                                                />
 
-                                                        <IconButton
-                                                            icon={downloadingNoteId === note.id ? Loader2 : Download}
-                                                            variant="default"
-                                                            size="md"
-                                                            onClick={() => handleDownloadPdf(note)}
-                                                            disabled={downloadingNoteId === note.id}
-                                                            title="Descargar PDF"
-                                                            ariaLabel={`Descargar PDF de nota ${note.delivery_number}`}
-                                                            className={downloadingNoteId === note.id ? 'animate-spin' : ''}
-                                                        />
+                                                                <IconButton
+                                                                    icon={downloadingNoteId === note.id ? Loader2 : Download}
+                                                                    variant="default"
+                                                                    size="md"
+                                                                    onClick={() => handleDownloadPdf(note)}
+                                                                    disabled={downloadingNoteId === note.id}
+                                                                    title="Descargar PDF"
+                                                                    ariaLabel={`Descargar PDF de nota ${note.delivery_number}`}
+                                                                    className={downloadingNoteId === note.id ? 'animate-spin' : ''}
+                                                                />
+                                                            </>
+                                                        ) : (
+                                                            <IconButton
+                                                                icon={Pencil}
+                                                                variant="default"
+                                                                size="md"
+                                                                onClick={() => router.push(isDashboard ? `/dashboard/notas-envio/${note.id}/edit` : `/notas-envio/nueva?id=${note.id}`)}
+                                                                title={isDashboard ? "Editar nota" : "Continuar nota"}
+                                                                ariaLabel={isDashboard ? "Editar nota" : "Continuar nota"}
+                                                            />
+                                                        )}
 
                                                         {menuOptions.length > 0 && (
                                                             <ActionMenu options={menuOptions} align="right" />
@@ -249,7 +262,7 @@ export function NotasList({ allowDelete }: NotasListProps = {}) {
                         <div className="notas-mobile-cards-list">
                             {notes.map((note) => {
                                 const menuOptions: ActionMenuOption[] = [];
-                                if (canEdit) {
+                                if (canEdit && note.status === 'completed') {
                                     menuOptions.push({
                                         label: 'Editar',
                                         icon: Pencil,
@@ -318,27 +331,40 @@ export function NotasList({ allowDelete }: NotasListProps = {}) {
                                     {/* Card Footer Actions */}
                                     <div className="notas-mobile-card__footer" onClick={(e) => e.stopPropagation()}>
                                         <div className="notas-mobile-actions">
-                                            <IconButton
-                                                icon={previewingNoteId === note.id ? Loader2 : Eye}
-                                                variant="default"
-                                                size="md"
-                                                onClick={() => handleOpenPreviewTab(note)}
-                                                disabled={previewingNoteId === note.id}
-                                                title="Previsualizar nota en nueva pestaña"
-                                                ariaLabel="Previsualizar nota"
-                                                className={previewingNoteId === note.id ? 'animate-spin' : ''}
-                                            />
+                                            {note.status === 'completed' ? (
+                                                <>
+                                                    <IconButton
+                                                        icon={previewingNoteId === note.id ? Loader2 : Eye}
+                                                        variant="default"
+                                                        size="md"
+                                                        onClick={() => handleOpenPreviewTab(note)}
+                                                        disabled={previewingNoteId === note.id}
+                                                        title="Previsualizar nota en nueva pestaña"
+                                                        ariaLabel="Previsualizar nota"
+                                                        className={previewingNoteId === note.id ? 'animate-spin' : ''}
+                                                    />
 
-                                            <IconButton
-                                                icon={downloadingNoteId === note.id ? Loader2 : Download}
-                                                variant="default"
-                                                size="md"
-                                                onClick={() => handleDownloadPdf(note)}
-                                                disabled={downloadingNoteId === note.id}
-                                                title="Descargar PDF"
-                                                ariaLabel={`Descargar PDF de nota ${note.delivery_number}`}
-                                                className={downloadingNoteId === note.id ? 'animate-spin' : ''}
-                                            />
+                                                    <IconButton
+                                                        icon={downloadingNoteId === note.id ? Loader2 : Download}
+                                                        variant="default"
+                                                        size="md"
+                                                        onClick={() => handleDownloadPdf(note)}
+                                                        disabled={downloadingNoteId === note.id}
+                                                        title="Descargar PDF"
+                                                        ariaLabel={`Descargar PDF de nota ${note.delivery_number}`}
+                                                        className={downloadingNoteId === note.id ? 'animate-spin' : ''}
+                                                    />
+                                                </>
+                                            ) : (
+                                                <IconButton
+                                                    icon={Pencil}
+                                                    variant="default"
+                                                    size="md"
+                                                    onClick={() => router.push(isDashboard ? `/dashboard/notas-envio/${note.id}/edit` : `/notas-envio/nueva?id=${note.id}`)}
+                                                    title={isDashboard ? "Editar nota" : "Continuar nota"}
+                                                    ariaLabel={isDashboard ? "Editar nota" : "Continuar nota"}
+                                                />
+                                            )}
 
                                             {menuOptions.length > 0 && (
                                                 <ActionMenu options={menuOptions} align="right" />
