@@ -5,6 +5,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import { Search, Download, AlertCircle, FileText, Loader2, Trash2, Pencil, MapPin, Truck, Eye } from 'lucide-react';
 import { Modal } from '@/components/ui/modal/Modal';
 import { IconButton } from '@/components/ui/button/IconButton/IconButton';
+import { ActionMenu, ActionMenuOption } from '@/components/ui/action-menu';
 import type { DeliveryNote } from '@/features/delivery-notes/delivery-notes.types';
 import { useNotasListLogic } from './NotasList.logic';
 import './NotasList.styles.css';
@@ -16,7 +17,9 @@ export interface NotasListProps {
 export function NotasList({ allowDelete }: NotasListProps = {}) {
     const router = useRouter();
     const pathname = usePathname();
-    const canDelete = allowDelete !== undefined ? allowDelete : Boolean(pathname?.startsWith('/dashboard'));
+    const isDashboard = Boolean(pathname?.startsWith('/dashboard'));
+    const canEdit = isDashboard;
+    const canDelete = allowDelete !== undefined ? allowDelete : isDashboard;
 
     const {
         notes,
@@ -72,11 +75,7 @@ export function NotasList({ allowDelete }: NotasListProps = {}) {
     };
 
     const handleRowClick = (note: DeliveryNote) => {
-        if (note.status === 'completed') {
-            handleOpenPreviewTab(note);
-        } else {
-            router.push(`/notas-envio/nueva?id=${note.id}`);
-        }
+        handleOpenPreviewTab(note);
     };
 
     return (
@@ -141,117 +140,123 @@ export function NotasList({ allowDelete }: NotasListProps = {}) {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {notes.map((note) => (
-                                        <tr
-                                            key={note.id}
-                                            onClick={() => handleRowClick(note)}
-                                            className="notas-table-row"
-                                        >
-                                            <td className="notas-col-fecha font-semibold">{formatDate(note.date)}</td>
-                                            <td className="notas-col-numero font-bold text-primary">{note.delivery_number}</td>
-                                            <td className="notas-col-estado">
-                                                <span className={`nota-status-badge nota-status-badge--${note.status || 'draft'}`}>
-                                                    {note.status === 'completed' ? 'Descargada' : 'Borrador'}
-                                                </span>
-                                            </td>
-                                            <td className="notas-col-retiro">
-                                                <div className="notas-cell-location">
-                                                    <span className="font-medium text-truncate" title={note.retiro_entrega || ''}>
-                                                        {note.retiro_entrega || '-'}
-                                                    </span>
-                                                    {note.retiro_direccion && (
-                                                        <span className="text-muted text-xs text-truncate" title={note.retiro_direccion}>
-                                                            {note.retiro_direccion}
-                                                        </span>
-                                                    )}
-                                                </div>
-                                            </td>
-                                            <td className="notas-col-entrega">
-                                                <div className="notas-cell-location">
-                                                    <span className="font-medium text-truncate" title={note.entrega_entrega || ''}>
-                                                        {note.entrega_entrega || '-'}
-                                                    </span>
-                                                    {note.entrega_direccion && (
-                                                        <span className="text-muted text-xs text-truncate" title={note.entrega_direccion}>
-                                                            {note.entrega_direccion}
-                                                        </span>
-                                                    )}
-                                                </div>
-                                            </td>
-                                            <td className="notas-col-unidad text-muted">
-                                                <span className="notas-cell-unit" title={note.retiro_unidad || ''}>
-                                                    {note.retiro_unidad || '-'}
-                                                </span>
-                                            </td>
-                                            <td className="td-center notas-col-acciones" onClick={(e) => e.stopPropagation()}>
-                                                <div className="table-actions-cell">
-                                                    {note.status === 'completed' ? (
-                                                        <>
-                                                            <button
-                                                                type="button"
-                                                                onClick={() => handleOpenPreviewTab(note)}
-                                                                disabled={previewingNoteId === note.id}
-                                                                className="notas-list-preview-btn"
-                                                                title="Previsualizar nota en nueva pestaña"
-                                                                aria-label="Previsualizar nota"
-                                                            >
-                                                                {previewingNoteId === note.id ? (
-                                                                    <Loader2 className="animate-spin" size={14} />
-                                                                ) : (
-                                                                    <Eye size={14} />
-                                                                )}
-                                                                <span>Previsualizar</span>
-                                                            </button>
+                                    {notes.map((note) => {
+                                        const menuOptions: ActionMenuOption[] = [];
+                                        if (canEdit) {
+                                            menuOptions.push({
+                                                label: 'Editar',
+                                                icon: Pencil,
+                                                onClick: () => router.push(`/notas-envio/nueva?id=${note.id}`),
+                                            });
+                                        }
+                                        if (canDelete) {
+                                            menuOptions.push({
+                                                label: 'Eliminar',
+                                                icon: Trash2,
+                                                onClick: () => openDeleteModal(note),
+                                                danger: true,
+                                            });
+                                        }
 
-                                                            <button
-                                                                type="button"
-                                                                onClick={() => handleDownloadPdf(note)}
-                                                                className="notas-list-download-btn"
-                                                                disabled={downloadingNoteId === note.id}
-                                                                aria-label={`Descargar PDF de nota ${note.delivery_number}`}
-                                                            >
-                                                                {downloadingNoteId === note.id ? (
-                                                                    <Loader2 className="animate-spin" size={14} />
-                                                                ) : (
-                                                                    <Download size={14} />
-                                                                )}
-                                                                <span>Descargar</span>
-                                                            </button>
-                                                        </>
-                                                    ) : (
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => router.push(`/notas-envio/nueva?id=${note.id}`)}
-                                                            className="notas-list-edit-btn"
-                                                            title="Editar nota"
-                                                            aria-label="Editar nota"
-                                                        >
-                                                            <Pencil size={14} />
-                                                            <span>Editar</span>
-                                                        </button>
-                                                    )}
-
-                                                    {canDelete && (
+                                        return (
+                                            <tr
+                                                key={note.id}
+                                                onClick={() => handleRowClick(note)}
+                                                className="notas-table-row"
+                                            >
+                                                <td className="notas-col-fecha font-semibold">{formatDate(note.date)}</td>
+                                                <td className="notas-col-numero font-bold text-primary">{note.delivery_number}</td>
+                                                <td className="notas-col-estado">
+                                                    <span className={`nota-status-badge nota-status-badge--${note.status || 'draft'}`}>
+                                                        {note.status === 'completed' ? 'Descargada' : 'Borrador'}
+                                                    </span>
+                                                </td>
+                                                <td className="notas-col-retiro">
+                                                    <div className="notas-cell-location">
+                                                        <span className="font-medium text-truncate" title={note.retiro_entrega || ''}>
+                                                            {note.retiro_entrega || '-'}
+                                                        </span>
+                                                        {note.retiro_direccion && (
+                                                            <span className="text-muted text-xs text-truncate" title={note.retiro_direccion}>
+                                                                {note.retiro_direccion}
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                </td>
+                                                <td className="notas-col-entrega">
+                                                    <div className="notas-cell-location">
+                                                        <span className="font-medium text-truncate" title={note.entrega_entrega || ''}>
+                                                            {note.entrega_entrega || '-'}
+                                                        </span>
+                                                        {note.entrega_direccion && (
+                                                            <span className="text-muted text-xs text-truncate" title={note.entrega_direccion}>
+                                                                {note.entrega_direccion}
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                </td>
+                                                <td className="notas-col-unidad text-muted">
+                                                    <span className="notas-cell-unit" title={note.retiro_unidad || ''}>
+                                                        {note.retiro_unidad || '-'}
+                                                    </span>
+                                                </td>
+                                                <td className="td-center notas-col-acciones" onClick={(e) => e.stopPropagation()}>
+                                                    <div className="table-actions-cell">
                                                         <IconButton
-                                                            icon={Trash2}
-                                                            variant="danger"
-                                                            size="sm"
-                                                            title="Eliminar nota"
-                                                            ariaLabel="Eliminar nota de envío"
-                                                            onClick={() => openDeleteModal(note)}
+                                                            icon={previewingNoteId === note.id ? Loader2 : Eye}
+                                                            variant="default"
+                                                            size="md"
+                                                            onClick={() => handleOpenPreviewTab(note)}
+                                                            disabled={previewingNoteId === note.id}
+                                                            title="Previsualizar nota en nueva pestaña"
+                                                            ariaLabel="Previsualizar nota"
+                                                            className={previewingNoteId === note.id ? 'animate-spin' : ''}
                                                         />
-                                                    )}
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    ))}
+
+                                                        <IconButton
+                                                            icon={downloadingNoteId === note.id ? Loader2 : Download}
+                                                            variant="default"
+                                                            size="md"
+                                                            onClick={() => handleDownloadPdf(note)}
+                                                            disabled={downloadingNoteId === note.id}
+                                                            title="Descargar PDF"
+                                                            ariaLabel={`Descargar PDF de nota ${note.delivery_number}`}
+                                                            className={downloadingNoteId === note.id ? 'animate-spin' : ''}
+                                                        />
+
+                                                        {menuOptions.length > 0 && (
+                                                            <ActionMenu options={menuOptions} align="right" />
+                                                        )}
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        );
+                                    })}
                                 </tbody>
                             </table>
                         </div>
 
                         {/* ── Mobile Responsive Card View ── */}
                         <div className="notas-mobile-cards-list">
-                            {notes.map((note) => (
+                            {notes.map((note) => {
+                                const menuOptions: ActionMenuOption[] = [];
+                                if (canEdit) {
+                                    menuOptions.push({
+                                        label: 'Editar',
+                                        icon: Pencil,
+                                        onClick: () => router.push(`/notas-envio/nueva?id=${note.id}`),
+                                    });
+                                }
+                                if (canDelete) {
+                                    menuOptions.push({
+                                        label: 'Eliminar',
+                                        icon: Trash2,
+                                        onClick: () => openDeleteModal(note),
+                                        danger: true,
+                                    });
+                                }
+
+                                return (
                                 <div
                                     key={note.id}
                                     className="notas-mobile-card"
@@ -304,61 +309,36 @@ export function NotasList({ allowDelete }: NotasListProps = {}) {
                                     {/* Card Footer Actions */}
                                     <div className="notas-mobile-card__footer" onClick={(e) => e.stopPropagation()}>
                                         <div className="notas-mobile-actions">
-                                            {note.status === 'completed' ? (
-                                                <>
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => handleOpenPreviewTab(note)}
-                                                        disabled={previewingNoteId === note.id}
-                                                        className="notas-mobile-btn notas-mobile-btn--preview"
-                                                    >
-                                                        {previewingNoteId === note.id ? (
-                                                            <Loader2 className="animate-spin" size={14} />
-                                                        ) : (
-                                                            <Eye size={14} />
-                                                        )}
-                                                        <span>Previsualizar</span>
-                                                    </button>
+                                            <IconButton
+                                                icon={previewingNoteId === note.id ? Loader2 : Eye}
+                                                variant="default"
+                                                size="md"
+                                                onClick={() => handleOpenPreviewTab(note)}
+                                                disabled={previewingNoteId === note.id}
+                                                title="Previsualizar nota en nueva pestaña"
+                                                ariaLabel="Previsualizar nota"
+                                                className={previewingNoteId === note.id ? 'animate-spin' : ''}
+                                            />
 
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => handleDownloadPdf(note)}
-                                                        className="notas-mobile-btn notas-mobile-btn--download"
-                                                        disabled={downloadingNoteId === note.id}
-                                                    >
-                                                        {downloadingNoteId === note.id ? (
-                                                            <Loader2 className="animate-spin" size={14} />
-                                                        ) : (
-                                                            <Download size={14} />
-                                                        )}
-                                                        <span>Descargar</span>
-                                                    </button>
-                                                </>
-                                            ) : (
-                                                <button
-                                                    type="button"
-                                                    onClick={() => router.push(`/notas-envio/nueva?id=${note.id}`)}
-                                                    className="notas-mobile-btn notas-mobile-btn--edit"
-                                                >
-                                                    <Pencil size={14} />
-                                                    <span>Editar</span>
-                                                </button>
-                                            )}
+                                            <IconButton
+                                                icon={downloadingNoteId === note.id ? Loader2 : Download}
+                                                variant="default"
+                                                size="md"
+                                                onClick={() => handleDownloadPdf(note)}
+                                                disabled={downloadingNoteId === note.id}
+                                                title="Descargar PDF"
+                                                ariaLabel={`Descargar PDF de nota ${note.delivery_number}`}
+                                                className={downloadingNoteId === note.id ? 'animate-spin' : ''}
+                                            />
 
-                                            {canDelete && (
-                                                <IconButton
-                                                    icon={Trash2}
-                                                    variant="danger"
-                                                    size="sm"
-                                                    title="Eliminar nota"
-                                                    ariaLabel="Eliminar nota de envío"
-                                                    onClick={() => openDeleteModal(note)}
-                                                />
+                                            {menuOptions.length > 0 && (
+                                                <ActionMenu options={menuOptions} align="right" />
                                             )}
                                         </div>
                                     </div>
                                 </div>
-                            ))}
+                            );
+                            })}
                         </div>
                     </>
                 )}

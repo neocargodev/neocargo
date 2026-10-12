@@ -42,7 +42,14 @@ export default async function RootLayout({
   await connection();
 
   return (
-    <html lang="es" suppressHydrationWarning>
+    <html lang="es" data-theme="light" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);if(t==='dark')document.documentElement.classList.add('dark');else document.documentElement.classList.remove('dark');}catch(e){}`,
+          }}
+        />
+      </head>
       <body
         className={`${montserrat.variable} ${montserrat.className} antialiased`}
         suppressHydrationWarning

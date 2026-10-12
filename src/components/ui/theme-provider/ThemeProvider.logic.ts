@@ -1,10 +1,10 @@
 import { useEffect, useCallback, useSyncExternalStore } from 'react';
 import { Theme } from './ThemeProvider.types';
 
-/** Always start with 'dark' so SSR and client hydration match. */
-const SERVER_DEFAULT: Theme = 'dark';
+/** Always start with 'light' so SSR and first visit match light mode. */
+const SERVER_DEFAULT: Theme = 'light';
 
-/* ── Tiny external store backed by localStorage ────────────── */
+/* ── Tiny external store backed by localStorage (per-device) ── */
 const themeListeners = new Set<() => void>();
 
 function subscribeTheme(cb: () => void) {
@@ -13,6 +13,7 @@ function subscribeTheme(cb: () => void) {
 }
 
 function getThemeSnapshot(): Theme {
+    if (typeof window === 'undefined') return SERVER_DEFAULT;
     const stored = localStorage.getItem('theme');
     return stored === 'light' || stored === 'dark' ? stored : SERVER_DEFAULT;
 }
@@ -22,7 +23,9 @@ function getServerThemeSnapshot(): Theme {
 }
 
 function writeTheme(value: Theme) {
-    localStorage.setItem('theme', value);
+    if (typeof window !== 'undefined') {
+        localStorage.setItem('theme', value);
+    }
     themeListeners.forEach(cb => cb());
 }
 /* ───────────────────────────────────────────────────────────── */
