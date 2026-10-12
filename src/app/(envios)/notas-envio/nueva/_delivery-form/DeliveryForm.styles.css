@@ -462,3 +462,35 @@
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+.delivery-form-bottom-actions--admin {
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: var(--spacing-4);
+}
+
+.delivery-form-bottom-actions--admin .form-action-btn {
+    max-width: 220px;
+}
+
+@media (max-width: 640px) {
+    .delivery-form-bottom-actions--admin {
+        flex-direction: column-reverse;
+    }
+    
+    .delivery-form-bottom-actions--admin .form-action-btn {
+        max-width: 100%;
+    }
+}
+
+.form-action-btn--cancel {
+    background-color: var(--fill-tertiary);
+    border: 1px solid var(--separator-opaque);
+    color: var(--label-secondary);
+}
+
+.form-action-btn--cancel:hover {
+    background-color: var(--fill-secondary);
+    color: var(--label-primary);
+}
+

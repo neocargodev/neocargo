@@ -27,3 +27,9 @@ export interface DeliveryFormState {
     firma_piloto_nombre: string;
     firma_piloto_data: string | null;
 }
+
+export interface DeliveryFormProps {
+    noteId?: string;
+    mode?: 'driver' | 'admin';
+}
+

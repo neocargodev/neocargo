@@ -6,12 +6,15 @@ import { useSupabase } from '@/hooks/useSupabase';
 import { useCreateDeliveryNote } from '@/features/delivery-notes/delivery-notes.hooks';
 import { showToast } from '@/components/ui/toast/Toast';
 import type { DeliveryItem, DeliveryNote } from '@/features/delivery-notes/delivery-notes.types';
+import type { DeliveryFormProps } from './DeliveryForm.types';
 
-export function useDeliveryFormLogic() {
+export function useDeliveryFormLogic(props?: DeliveryFormProps) {
+    const { noteId: propNoteId, mode = 'driver' } = props || {};
+    const isAdmin = mode === 'admin';
     const supabase = useSupabase();
     const searchParams = useSearchParams();
     const router = useRouter();
-    const noteIdParam = searchParams.get('id');
+    const noteIdParam = propNoteId || searchParams.get('id');
 
     const { saveDeliveryNote, isLoading: isSaving } = useCreateDeliveryNote();
 
@@ -132,7 +135,7 @@ export function useDeliveryFormLogic() {
     };
 
     useEffect(() => {
-        if (noteStatus === 'completed') {
+        if (noteStatus === 'completed' && !isAdmin) {
             return;
         }
 
@@ -153,7 +156,7 @@ export function useDeliveryFormLogic() {
             try {
                 const saved = await saveDeliveryNote(currentNoteId, {
                     date: form.date,
-                    status: 'draft',
+                    status: noteStatus,
                     retiro_entrega: form.retiro_entrega,
                     retiro_telefono: form.retiro_telefono,
                     retiro_direccion: form.retiro_direccion,
@@ -168,13 +171,15 @@ export function useDeliveryFormLogic() {
                     firma_recibe_data: form.firma_recibe_data,
                     firma_piloto_nombre: form.firma_piloto_nombre,
                     firma_piloto_data: form.firma_piloto_data,
-                }, 'draft');
+                }, noteStatus);
 
                 if (saved) {
                     if (!currentNoteId) {
                         setCurrentNoteId(saved.id);
                         setDeliveryNumber(saved.delivery_number);
-                        window.history.replaceState(null, '', `/notas-envio/nueva?id=${saved.id}`);
+                        if (!isAdmin) {
+                            window.history.replaceState(null, '', `/notas-envio/nueva?id=${saved.id}`);
+                        }
                     }
                 }
             } catch (err) {
@@ -186,7 +191,7 @@ export function useDeliveryFormLogic() {
         }, 600);
 
         return () => clearTimeout(timer);
-    }, [form, currentNoteId, noteStatus, saveDeliveryNote]);
+    }, [form, currentNoteId, noteStatus, saveDeliveryNote, isAdmin]);
 
     // Field Updaters
     const updateField = (field: keyof typeof form, value: unknown) => {
@@ -310,7 +315,9 @@ export function useDeliveryFormLogic() {
         }
     };
 
-    // Finalize: Update status to 'completed' + Auto Download PDF + Redirect to /notas-envio
+    // Finalize / Save:
+    // - If Admin: preserves current status ('completed' or 'draft'), updates Supabase, redirects to /dashboard/notas-envio
+    // - If Driver: updates status to 'completed', auto-downloads PDF, redirects to /notas-envio
     const handleSaveAndFinalize = async (e?: React.FormEvent) => {
         if (e) e.preventDefault();
 
@@ -321,11 +328,13 @@ export function useDeliveryFormLogic() {
             return;
         }
 
-        const completedNote = await saveDeliveryNote(
+        const targetStatus = isAdmin ? noteStatus : 'completed';
+
+        const savedNote = await saveDeliveryNote(
             currentNoteId,
             {
                 date: form.date,
-                status: 'completed',
+                status: targetStatus,
                 retiro_entrega: form.retiro_entrega,
                 retiro_telefono: form.retiro_telefono,
                 retiro_direccion: form.retiro_direccion,
@@ -341,26 +350,30 @@ export function useDeliveryFormLogic() {
                 firma_piloto_nombre: form.firma_piloto_nombre,
                 firma_piloto_data: form.firma_piloto_data,
             },
-            'completed'
+            targetStatus
         );
 
-        if (completedNote) {
-            showToast('success', `Nota de envío ${completedNote.delivery_number} guardada con éxito`);
-            
-            // 1. Trigger automatic download of the PDF
-            await triggerPdfDownload(completedNote);
-
-            // 2. Redirect to /notas-envio
-            router.push('/notas-envio');
+        if (savedNote) {
+            if (isAdmin) {
+                showToast('success', `Nota de envío ${savedNote.delivery_number} actualizada con éxito`);
+                router.push('/dashboard/notas-envio');
+            } else {
+                showToast('success', `Nota de envío ${savedNote.delivery_number} guardada con éxito`);
+                // 1. Trigger automatic download of the PDF
+                await triggerPdfDownload(savedNote);
+                // 2. Redirect to /notas-envio
+                router.push('/notas-envio');
+            }
         }
     };
 
     return {
+        isAdmin,
         currentNoteId,
         form,
         deliveryNumber,
         noteStatus,
-        isReadOnly: noteStatus === 'completed',
+        isReadOnly: isAdmin ? false : noteStatus === 'completed',
         isSaving,
         isAutoSaving,
         isPreviewing,
@@ -375,6 +388,8 @@ export function useDeliveryFormLogic() {
         handleSaveSignature,
         handleOpenPreviewTab,
         handleSaveAndFinalize,
+        handleCancel: () => router.push('/dashboard/notas-envio'),
         handleManualDownload: () => triggerPdfDownload(previewNote),
     };
 }
+

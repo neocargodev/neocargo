@@ -18,12 +18,15 @@ import { DEFAULT_VEHICLE_OPTIONS } from '@/features/delivery-notes/delivery-note
 import { HorizontalStepper } from '@/components/ui/horizontal-stepper/HorizontalStepper';
 import { SignatureModal } from './_signature-modal/SignatureModal';
 import { useDeliveryFormLogic } from './DeliveryForm.logic';
+import type { DeliveryFormProps } from './DeliveryForm.types';
 import './DeliveryForm.styles.css';
 
-export function DeliveryForm() {
+export function DeliveryForm(props?: DeliveryFormProps) {
     const {
+        isAdmin,
         form,
         deliveryNumber,
+        noteStatus,
         isReadOnly,
         isSaving,
         isAutoSaving,
@@ -38,8 +41,9 @@ export function DeliveryForm() {
         handleSaveSignature,
         handleOpenPreviewTab,
         handleSaveAndFinalize,
+        handleCancel,
         handleManualDownload,
-    } = useDeliveryFormLogic();
+    } = useDeliveryFormLogic(props);
 
     return (
         <div className="delivery-form-container">
@@ -51,9 +55,13 @@ export function DeliveryForm() {
                             <div className="delivery-form-title-wrap">
                                 <div className="flex items-center gap-3">
                                     <h1 className="delivery-form-title">
-                                        {isReadOnly ? 'Nota de Envío' : 'Nueva Nota de Envío'}
+                                        {isAdmin ? 'Editar Nota de Envío' : isReadOnly ? 'Nota de Envío' : 'Nueva Nota de Envío'}
                                     </h1>
-                                    {isReadOnly ? (
+                                    {isAdmin ? (
+                                        <span className={`nota-status-badge nota-status-badge--${noteStatus}`}>
+                                            {noteStatus === 'completed' ? 'Descargada' : 'Borrador'}
+                                        </span>
+                                    ) : isReadOnly ? (
                                         <span className="nota-status-badge nota-status-badge--completed">
                                             Descargada (Solo Lectura)
                                         </span>
@@ -74,7 +82,9 @@ export function DeliveryForm() {
                                     )}
                                 </div>
                                 <p className="delivery-form-subtitle">
-                                    {isReadOnly
+                                    {isAdmin
+                                        ? 'Modifica los datos del traslado de carga'
+                                        : isReadOnly
                                         ? 'Esta nota de envío ha sido finalizada y descargada'
                                         : 'Ingresa los datos del traslado de carga'}
                                 </p>
@@ -434,31 +444,30 @@ export function DeliveryForm() {
                     </div>
 
                     {/* ── Action Buttons: Previsualizar + Guardar / Descargar ── */}
-                    <div className="delivery-form-bottom-actions">
-                        <button
-                            type="button"
-                            onClick={handleOpenPreviewTab}
-                            disabled={isPreviewing}
-                            className="form-action-btn form-action-btn--preview"
-                        >
-                            {isPreviewing ? (
-                                <Loader2 className="animate-spin" size={18} />
-                            ) : (
-                                <Eye size={18} />
-                            )}
-                            <span>Previsualizar</span>
-                        </button>
-
-                        {isReadOnly ? (
+                    {isAdmin ? (
+                        <div className="delivery-form-bottom-actions delivery-form-bottom-actions--admin">
                             <button
                                 type="button"
-                                onClick={handleManualDownload}
-                                className="form-action-btn form-action-btn--save"
+                                onClick={handleCancel}
+                                className="form-action-btn form-action-btn--cancel"
                             >
-                                <Download size={18} />
-                                <span>Descargar PDF</span>
+                                <span>Cancelar</span>
                             </button>
-                        ) : (
+
+                            <button
+                                type="button"
+                                onClick={handleOpenPreviewTab}
+                                disabled={isPreviewing}
+                                className="form-action-btn form-action-btn--preview"
+                            >
+                                {isPreviewing ? (
+                                    <Loader2 className="animate-spin" size={18} />
+                                ) : (
+                                    <Eye size={18} />
+                                )}
+                                <span>Previsualizar</span>
+                            </button>
+
                             <button
                                 type="submit"
                                 disabled={isSaving}
@@ -467,17 +476,62 @@ export function DeliveryForm() {
                                 {isSaving ? (
                                     <>
                                         <Loader2 className="animate-spin" size={18} />
-                                        <span>Guardando y Descargando...</span>
+                                        <span>Guardando...</span>
                                     </>
                                 ) : (
                                     <>
                                         <Save size={18} />
-                                        <span>Guardar</span>
+                                        <span>Guardar cambios</span>
                                     </>
                                 )}
                             </button>
-                        )}
-                    </div>
+                        </div>
+                    ) : (
+                        <div className="delivery-form-bottom-actions">
+                            <button
+                                type="button"
+                                onClick={handleOpenPreviewTab}
+                                disabled={isPreviewing}
+                                className="form-action-btn form-action-btn--preview"
+                            >
+                                {isPreviewing ? (
+                                    <Loader2 className="animate-spin" size={18} />
+                                ) : (
+                                    <Eye size={18} />
+                                )}
+                                <span>Previsualizar</span>
+                            </button>
+
+                            {isReadOnly ? (
+                                <button
+                                    type="button"
+                                    onClick={handleManualDownload}
+                                    className="form-action-btn form-action-btn--save"
+                                >
+                                    <Download size={18} />
+                                    <span>Descargar PDF</span>
+                                </button>
+                            ) : (
+                                <button
+                                    type="submit"
+                                    disabled={isSaving}
+                                    className="form-action-btn form-action-btn--save"
+                                >
+                                    {isSaving ? (
+                                        <>
+                                            <Loader2 className="animate-spin" size={18} />
+                                            <span>Guardando y Descargando...</span>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <Save size={18} />
+                                            <span>Guardar</span>
+                                        </>
+                                    )}
+                                </button>
+                            )}
+                        </div>
+                    )}
                 </form>
             </main>
 

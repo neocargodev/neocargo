@@ -146,7 +146,7 @@ export function NotasList({ allowDelete }: NotasListProps = {}) {
                                             menuOptions.push({
                                                 label: 'Editar',
                                                 icon: Pencil,
-                                                onClick: () => router.push(`/notas-envio/nueva?id=${note.id}`),
+                                                onClick: () => router.push(`/dashboard/notas-envio/${note.id}/edit`),
                                             });
                                         }
                                         if (canDelete) {
@@ -244,7 +244,7 @@ export function NotasList({ allowDelete }: NotasListProps = {}) {
                                     menuOptions.push({
                                         label: 'Editar',
                                         icon: Pencil,
-                                        onClick: () => router.push(`/notas-envio/nueva?id=${note.id}`),
+                                        onClick: () => router.push(`/dashboard/notas-envio/${note.id}/edit`),
                                     });
                                 }
                                 if (canDelete) {
