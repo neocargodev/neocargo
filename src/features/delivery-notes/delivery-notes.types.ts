@@ -27,14 +27,14 @@ export interface DeliveryNote {
     items: DeliveryItem[];
     
     // Signatures
-    firma_entrega_nombre: string | null;
-    firma_entrega_data: string | null;
+    firma_entrega_nombre?: string | null;
+    firma_entrega_data?: string | null;
     
-    firma_recibe_nombre: string | null;
-    firma_recibe_data: string | null;
+    firma_recibe_nombre?: string | null;
+    firma_recibe_data?: string | null;
     
-    firma_piloto_nombre: string | null;
-    firma_piloto_data: string | null;
+    firma_piloto_nombre?: string | null;
+    firma_piloto_data?: string | null;
     
     created_at: string;
     updated_at: string;

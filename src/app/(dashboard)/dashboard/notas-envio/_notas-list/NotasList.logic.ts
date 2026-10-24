@@ -5,9 +5,10 @@ import { useDeliveryNotes } from '@/features/delivery-notes/delivery-notes.hooks
 import type { DeliveryNote } from '@/features/delivery-notes/delivery-notes.types';
 
 export function useNotasListLogic() {
-    const { notes, isLoading, error, refresh, deleteNote } = useDeliveryNotes();
+    const { notes, isLoading, error, refresh, deleteNote, getNoteById } = useDeliveryNotes();
     const [searchQuery, setSearchQuery] = useState('');
     const [downloadingNoteId, setDownloadingNoteId] = useState<string | null>(null);
+    const [previewingNoteId, setPreviewingNoteId] = useState<string | null>(null);
     const [noteToDelete, setNoteToDelete] = useState<DeliveryNote | null>(null);
     const [isDeleting, setIsDeleting] = useState(false);
 
@@ -25,15 +26,26 @@ export function useNotasListLogic() {
         );
     }, [notes, searchQuery]);
 
+    // Helper to ensure full note data (including signatures) is loaded on demand
+    const resolveFullNote = async (note: DeliveryNote): Promise<DeliveryNote> => {
+        if (note.firma_entrega_data || note.firma_recibe_data || note.firma_piloto_data) {
+            return note;
+        }
+        const fullNote = await getNoteById(note.id);
+        return fullNote || note;
+    };
+
     // Download note PDF on-demand
     const handleDownloadPdf = async (note: DeliveryNote) => {
         setDownloadingNoteId(note.id);
         try {
+            const noteToRender = await resolveFullNote(note);
+
             // Dynamically import react-pdf to keep initial load lightweight
             const { pdf } = await import('@react-pdf/renderer');
             const { PdfDeliveryNote } = await import('@/features/delivery-notes/components/pdf-delivery-note/PdfDeliveryNote');
             
-            const doc = PdfDeliveryNote({ note });
+            const doc = PdfDeliveryNote({ note: noteToRender });
             const blob = await pdf(doc).toBlob();
             
             const url = URL.createObjectURL(blob);
@@ -48,6 +60,27 @@ export function useNotasListLogic() {
             console.error('Error al descargar el PDF:', err);
         } finally {
             setDownloadingNoteId(null);
+        }
+    };
+
+    // Open PDF preview directly in a new browser tab on-demand
+    const handleOpenPreviewTab = async (note: DeliveryNote) => {
+        setPreviewingNoteId(note.id);
+        try {
+            const noteToRender = await resolveFullNote(note);
+
+            const { pdf } = await import('@react-pdf/renderer');
+            const { PdfDeliveryNote } = await import('@/features/delivery-notes/components/pdf-delivery-note/PdfDeliveryNote');
+            
+            const doc = PdfDeliveryNote({ note: noteToRender });
+            const blob = await pdf(doc).toBlob();
+            
+            const url = URL.createObjectURL(blob);
+            window.open(url, '_blank');
+        } catch (err) {
+            console.error('Error al previsualizar el PDF:', err);
+        } finally {
+            setPreviewingNoteId(null);
         }
     };
 
@@ -81,6 +114,8 @@ export function useNotasListLogic() {
         setSearchQuery,
         downloadingNoteId,
         handleDownloadPdf,
+        previewingNoteId,
+        handleOpenPreviewTab,
         noteToDelete,
         isDeleting,
         openDeleteModal,

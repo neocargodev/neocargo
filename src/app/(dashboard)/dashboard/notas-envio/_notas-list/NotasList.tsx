@@ -29,14 +29,14 @@ export function NotasList({ allowDelete }: NotasListProps = {}) {
         setSearchQuery,
         downloadingNoteId,
         handleDownloadPdf,
+        previewingNoteId,
+        handleOpenPreviewTab,
         noteToDelete,
         isDeleting,
         openDeleteModal,
         closeDeleteModal,
         handleConfirmDelete,
     } = useNotasListLogic();
-
-    const [previewingNoteId, setPreviewingNoteId] = useState<string | null>(null);
 
     // Format Date: e.g., DD/MM/YYYY
     const formatDate = (dateStr: string) => {
@@ -52,25 +52,6 @@ export function NotasList({ allowDelete }: NotasListProps = {}) {
             });
         } catch {
             return dateStr;
-        }
-    };
-
-    // Open PDF preview directly in a new browser tab
-    const handleOpenPreviewTab = async (note: DeliveryNote) => {
-        setPreviewingNoteId(note.id);
-        try {
-            const { pdf } = await import('@react-pdf/renderer');
-            const { PdfDeliveryNote } = await import('@/features/delivery-notes/components/pdf-delivery-note/PdfDeliveryNote');
-            
-            const doc = PdfDeliveryNote({ note });
-            const blob = await pdf(doc).toBlob();
-            
-            const url = URL.createObjectURL(blob);
-            window.open(url, '_blank');
-        } catch (err) {
-            console.error('Error al previsualizar el PDF:', err);
-        } finally {
-            setPreviewingNoteId(null);
         }
     };
 

@@ -21,7 +21,7 @@ export function useDeliveryNotes() {
 
             const { data, error: dbError } = await supabase
                 .from('delivery_notes')
-                .select('*')
+                .select('id, user_id, delivery_number, date, status, retiro_entrega, retiro_telefono, retiro_direccion, retiro_unidad, entrega_entrega, entrega_telefono, entrega_direccion, items, firma_entrega_nombre, firma_recibe_nombre, firma_piloto_nombre, created_at, updated_at, deleted_at')
                 .eq('user_id', user.id)
                 .is('deleted_at', null)
                 .order('created_at', { ascending: false });
@@ -33,6 +33,9 @@ export function useDeliveryNotes() {
                 ...note,
                 status: (note.status as 'draft' | 'completed') || 'completed',
                 items: Array.isArray(note.items) ? note.items : [],
+                firma_entrega_data: null,
+                firma_recibe_data: null,
+                firma_piloto_data: null,
             }));
 
             setNotes(normalizedData);
@@ -40,6 +43,26 @@ export function useDeliveryNotes() {
             setError(getErrorMessage(err));
         } finally {
             setIsLoading(false);
+        }
+    }, [supabase]);
+
+    const getNoteById = useCallback(async (id: string): Promise<DeliveryNote | null> => {
+        try {
+            const { data, error: dbError } = await supabase
+                .from('delivery_notes')
+                .select('*')
+                .eq('id', id)
+                .single();
+
+            if (dbError) throw dbError;
+            return {
+                ...data,
+                status: (data.status as 'draft' | 'completed') || 'completed',
+                items: Array.isArray(data.items) ? data.items : [],
+            } as DeliveryNote;
+        } catch (err: unknown) {
+            console.error('Error al obtener la nota de entrega:', err);
+            return null;
         }
     }, [supabase]);
 
@@ -71,6 +94,7 @@ export function useDeliveryNotes() {
         isLoading,
         error,
         refresh: fetchNotes,
+        getNoteById,
         deleteNote,
     };
 }
