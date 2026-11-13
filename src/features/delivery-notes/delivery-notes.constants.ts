@@ -14,8 +14,8 @@ export const DEFAULT_VEHICLE_OPTIONS: SelectOption[] = [
         label: 'CAMION JAC 1.5 TONELADAS - PC071CBB',
     },
     {
-        value: 'CAMION DONGFENG 3.4 TONELADAS - PC084CFJ',
-        label: 'CAMION DONGFENG 3.4 TONELADAS - PC084CFJ',
+        value: 'CAMION DONGFENG 3.4 TONELADAS - PC0842CFJ',
+        label: 'CAMION DONGFENG 3.4 TONELADAS - PC0842CFJ',
     },
     {
         value: 'MOTO HAOJUE 150 - M0006MYC',
